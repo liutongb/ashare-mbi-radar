@@ -19,11 +19,21 @@ from v95_3_calendar import iso_day, iso_now, normalize_day
 from v95_3_state import sha256_file
 
 FROZEN_VERSION = "v95.2.1"
+FROZEN_REPORT_VERSION = "v90(9)"
+FROZEN_METRIC_VERSION = "v95.3"
 FROZEN_GIT_SHA = "a9961fa78c183afdfd3a8bfca9bf9b487a68772d"
 ONLINE_PAGE = "https://workbuddy.link/p/vS5MfRso7c5HvIYSNBbfwx"
+ONLINE_NODE_ID = "vS5MfRso7c5HvIYSNBbfwx"
+ONLINE_STATIC_BASE = "https://workbuddy-space-static.codebuddy.work/page/" + ONLINE_NODE_ID
+DATA_READY_DEADLINE_HHMM = "17:23"
 CACHE_FILES = ("arr.npy", "ext.npy", "raw_close.npy", "meta.json", "names.json",
                "summary.json", "update_log.txt", "ext_fetch_log.txt", "radar_data.js",
                "radar_data.new.js")
+GENERATOR_SOURCE_FILES = (
+    "_v95_audit.py", "radar_ind_v2.py", "radar_update.py", "radar_update_v2.py",
+    "radar_v90_stats.py", "radar_v95_exec.py", "test_v95.py",
+    "test_v95_1_orders.py", "test_v95_2_orders.py",
+)
 REGIME_ENUM = {"Bull Expansion", "Narrow Leadership", "Bear / Deterioration",
                "Early Recovery", "Bear", "Deterioration", "Bull"}
 SWING_ENUM = {"Oversold", "Breadth Recovery", "Confirmed Thrust"}
@@ -368,4 +378,213 @@ def evaluate_day(expected_day, inp, prev_manifest=None, page_status=None):
         "industry": ind, "output_service": out, "diff": diff,
         "p0": p0, "p1": p1, "blocking_p1": blocking, "passed": passed,
         "checked_at": iso_now(),
+    }
+
+
+def _parse_data_js_text(txt):
+    return json.loads(txt.split("window.RADAR_DATA = ", 1)[1].rstrip(";"))
+
+
+def probe_online_published(node_id=ONLINE_NODE_ID, timeout=25):
+    """读取线上已发布版本的 radar_data.js（按 contentVersion 直链），不修改线上内容。"""
+    import glob
+    import subprocess
+    import sys
+    from v95_3_state import sha256_file  # noqa: F401  (保留导入一致性)
+
+    candidates = sorted(glob.glob(
+        r"C:\Users\Jerry\AppData\Local\Programs\WorkBuddy\versions\*\resources"
+        r"\app.asar.unpacked\resources\plugins\workbuddy-builtin\skills\library\space_api.py"),
+        reverse=True)
+    api = os.environ.get("WORKBUDDY_LIBRARY_SPACE_API", candidates[0] if candidates else "")
+    out = {"probe_ok": False, "http_status": None, "as_of": None,
+           "programVersion": None, "reportVersion": None, "metricSpecVersion": None,
+           "frozenGitSha": None, "content_version": None, "sha256": None,
+           "checked_at": iso_now()}
+    try:
+        if not api or not os.path.isfile(api):
+            raise RuntimeError("space_api_unavailable")
+        p = subprocess.run([sys.executable, api, "space.workspace.node-info", "--node-id", node_id],
+                           capture_output=True, text=True, timeout=timeout)
+        info = json.loads(p.stdout.strip().splitlines()[0])
+        ver = info.get("data", {}).get("contentVersion")
+        if ver:
+            out["content_version"] = str(ver)
+    except Exception as e:
+        out["node_info_error"] = type(e).__name__
+    try:
+        ver = out["content_version"] or os.environ.get("WORKBUDDY_ONLINE_CONTENT_VERSION")
+        if not ver:
+            raise RuntimeError("content_version_unavailable")
+        url = ONLINE_STATIC_BASE + "/" + str(ver) + "/radar_data.js"
+        req = urllib.request.Request(url, headers={
+            "User-Agent": "mbi-v95.3-verify", "Referer": ONLINE_PAGE})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            raw = r.read()
+            out["http_status"] = r.status
+        d = _parse_data_js_text(raw.decode("utf-8"))
+        vi = d.get("v90", {}).get("versionInfo", {})
+        out.update({
+            "probe_ok": True, "as_of": d.get("as_of"),
+            "programVersion": vi.get("programVersion"),
+            "reportVersion": vi.get("reportVersion"),
+            "metricSpecVersion": vi.get("metricSpecVersion"),
+            "frozenGitSha": vi.get("frozenGitSha"),
+            "sha256": hashlib.sha256(raw).hexdigest(),
+            "bytes": len(raw), "checked_at": iso_now(),
+        })
+    except Exception as e:
+        out["fetch_error"] = type(e).__name__
+    return out
+
+
+def source_files_sha256(root):
+    """每日实际参与生成数据的核心源码 SHA256（不含元数据文件）。"""
+    return {f: sha256_file(os.path.join(root, f))
+            if os.path.isfile(os.path.join(root, f)) else None
+            for f in GENERATOR_SOURCE_FILES}
+
+
+def check_data_ready(expected_day, inp, online=None, frozen_source_sha=None):
+    """明确的 data_ready 闸门：本地缓存 + 当日正式输出 + 线上发布 + 冻结源码一致。
+
+    任一不满足则 data_ready=False，禁止进入计算或判定 DAY_PASSED。
+    """
+    d = normalize_day(expected_day)
+    d_iso = iso_day(d)
+    local, online_chk, reasons = {}, {}, []
+    missing = [k for k, v in inp.get("files", {}).items() if v is None]
+    local["cache_files_complete"] = (len(missing) == 0)
+    if missing:
+        reasons.append("CACHE_INCOMPLETE:" + ",".join(missing))
+    axis = [normalize_day(x) for x in inp.get("axis", [])]
+    last = axis[-1] if axis else None
+    local["axis_last"] = iso_day(last)
+    local["axis_date_matches"] = (last == d)
+    if last != d:
+        reasons.append("DATA_DATE_MISMATCH:%s" % (iso_day(last),))
+    s = inp.get("summary") or {}
+    local["summary_date_matches"] = (s.get("date") == d_iso)
+    if s.get("date") != d_iso:
+        reasons.append("SUMMARY_DATE_MISMATCH:%s" % (s.get("date"),))
+    rd = inp.get("radar_data") or {}
+    vi = (rd.get("v90") or {}).get("versionInfo", {})
+    local["output_as_of_matches"] = (rd.get("as_of") == d_iso and vi.get("dataAsOf") == d_iso)
+    if not local["output_as_of_matches"]:
+        reasons.append("OUTPUT_DATE_MISMATCH:%s/%s" % (rd.get("as_of"), vi.get("dataAsOf")))
+    local["output_version_matches"] = (
+        vi.get("programVersion") == FROZEN_VERSION
+        and vi.get("reportVersion") == FROZEN_REPORT_VERSION
+        and vi.get("metricSpecVersion") == FROZEN_METRIC_VERSION)
+    if not local["output_version_matches"]:
+        reasons.append("OUTPUT_VERSION_MISMATCH:%s/%s/%s" % (
+            vi.get("programVersion"), vi.get("reportVersion"), vi.get("metricSpecVersion")))
+    arr, ext = inp.get("arr.npy"), inp.get("ext.npy")
+    if ext is not None and hasattr(ext, "shape") and ext.shape[0] >= 1:
+        amt = np.asarray(ext[:, ext.shape[1] - 1, 0], dtype=np.float64)
+        cov = int((np.isfinite(amt) & (amt > 0)).sum())
+        local["amount_coverage"] = cov
+        local["amount_coverage_positive"] = cov > 0
+        if cov <= 0:
+            reasons.append("AMOUNT_COVERAGE_ZERO")
+    else:
+        local["amount_coverage_positive"] = False
+        reasons.append("EXT_MATRIX_UNAVAILABLE")
+    codes = inp.get("codes", [])
+    local["codes_unique"] = (len(codes) == len(set(codes)))
+    if not local["codes_unique"]:
+        reasons.append("DUPLICATE_CODES")
+    q = check_data_quality(d, inp)
+    blocking_p0 = [x["code"] for x in q["checks"]["p0"]]
+    retryable_codes = ("DATA_DATE_MISMATCH", "VERSION_MISMATCH", "OUTPUT_DATE_MISMATCH",
+                       "CACHE_INCOMPLETE", "DUPLICATE_CODES", "DATA_ROLLBACK",
+                       "SUMMARY_DATE_MISMATCH", "OUTPUT_VERSION_MISMATCH",
+                       "AMOUNT_COVERAGE_ZERO", "EXT_MATRIX_UNAVAILABLE")
+    retryable_p0 = [c for c in blocking_p0 if c in retryable_codes]
+    fatal_p0 = [c for c in blocking_p0 if c not in retryable_codes]
+    local["blocking_p0"] = blocking_p0
+    local["retryable_p0"] = retryable_p0
+    local["fatal_p0"] = fatal_p0
+    if blocking_p0:
+        reasons.extend("P0:" + c for c in blocking_p0)
+    src = source_files_sha256(inp["root"])
+    local["source_files_sha256"] = src
+    local["frozen_source_sha256"] = frozen_source_sha or {}
+    if frozen_source_sha:
+        drift = [f for f, h in frozen_source_sha.items() if src.get(f) != h]
+        local["generator_source_matches_frozen"] = (len(drift) == 0)
+        local["generator_source_drift"] = drift
+        if drift:
+            reasons.append("GENERATOR_SOURCE_DRIFT:" + ",".join(drift))
+    else:
+        local["generator_source_matches_frozen"] = None
+        local["generator_source_drift"] = []
+    local_ready = all(v is not False for k, v in local.items()
+                      if k in ("cache_files_complete", "axis_date_matches", "summary_date_matches",
+                               "output_as_of_matches", "output_version_matches",
+                               "amount_coverage_positive", "codes_unique")
+                      ) and not blocking_p0 and local.get("generator_source_matches_frozen") is not False
+    if online is not None:
+        online_chk = dict(online)
+        online_chk["http_ok"] = (online.get("http_status") == 200 and online.get("probe_ok") is True)
+        online_chk["date_matches"] = (online.get("as_of") == d_iso)
+        online_chk["version_matches"] = (
+            online.get("programVersion") == FROZEN_VERSION
+            and online.get("reportVersion") == FROZEN_REPORT_VERSION
+            and online.get("metricSpecVersion") == FROZEN_METRIC_VERSION)
+        if not online_chk["http_ok"]:
+            reasons.append("ONLINE_PROBE_FAIL")
+        if not online_chk["date_matches"]:
+            reasons.append("ONLINE_DATE_MISMATCH:%s" % (online.get("as_of"),))
+        if not online_chk["version_matches"]:
+            reasons.append("ONLINE_VERSION_MISMATCH:%s/%s/%s" % (
+                online.get("programVersion"), online.get("reportVersion"),
+                online.get("metricSpecVersion")))
+        online_ready = bool(online_chk["http_ok"] and online_chk["date_matches"] and online_chk["version_matches"])
+    else:
+        online_ready = None
+    fatal = bool(fatal_p0 or local.get("generator_source_matches_frozen") is False)
+    return {
+        "trading_date": d_iso,
+        "data_ready": bool(local_ready and (online_ready is not False) and not fatal),
+        "fatal": fatal,
+        "fatal_reasons": (["P0:" + c for c in fatal_p0]
+                          + (["GENERATOR_SOURCE_DRIFT"] if local.get("generator_source_matches_frozen") is False else [])),
+        "local_ready": local_ready,
+        "online_ready": online_ready,
+        "local_checks": local,
+        "online_checks": online_chk,
+        "reasons": reasons,
+        "checked_at": iso_now(),
+    }
+
+
+def build_runtime_manifest(expected_day, inp, frozen_sha, config_sha,
+                           data_ready_report=None, online=None, now_fn=None):
+    """每日独立运行时版本清单：证明当天实际运行代码/输入/输出与冻结基线一致。"""
+    now_fn = now_fn or iso_now
+    d_iso = iso_day(expected_day)
+    src = source_files_sha256(inp["root"])
+    frozen_src = ((data_ready_report or {}).get("local_checks") or {}).get("frozen_source_sha256") or {}
+    drift = [f for f, h in frozen_src.items() if src.get(f) != h] if frozen_src else []
+    data_js = inp.get("data_js_path")
+    out_sha = sha256_file(data_js) if data_js and os.path.isfile(data_js) else None
+    online_sha = (online or {}).get("sha256")
+    return {
+        "trading_date": d_iso,
+        "generator_git_sha": frozen_sha,
+        "generator_version": FROZEN_VERSION,
+        "metric_version": FROZEN_METRIC_VERSION,
+        "config_sha256": config_sha,
+        "source_files_sha256": src,
+        "source_matches_frozen": (len(drift) == 0) if frozen_src else None,
+        "source_drift_files": drift,
+        "input_data_sha256": inp.get("input_version_id"),
+        "output_data_sha256": out_sha,
+        "online_published_sha256": online_sha,
+        "online_matches_local_output": (online_sha == out_sha) if (online_sha and out_sha) else None,
+        "online_frozen_git_sha_field": (online or {}).get("frozenGitSha"),
+        "data_ready": (data_ready_report or {}).get("data_ready"),
+        "execution_timestamp": now_fn(),
+        "note": "SHA 绑定以冻结源码与 config_sha256 为准；线上 JSON frozenGitSha 元数据可能被 16:00 生产刷新覆盖，不作为唯一判据",
     }

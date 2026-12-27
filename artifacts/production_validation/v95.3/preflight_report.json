@@ -1,12 +1,12 @@
 {
-  "report_version": "v95.3-preflight-1",
+  "report_version": "v95.3-preflight-3",
   "task_book": "妙法 MBI v95.3：三交易日自动化生产验证任务书",
   "target_frozen_version": "v95.2.1",
-  "check_time": "2026-12-27T23:51:03+08:00",
+  "check_time": "2026-12-28T00:07:23+08:00",
   "timezone": "Asia/Shanghai",
-  "allow_start_validation": false,
-  "decision": "STOP_AND_REPORT",
-  "decision_reason": "按任务书第二阶段闸门：线上页面最后推送仍为 v95 基线（2026-12-25 16:09，1829787 bytes），与冻结版本 v95.2.1 不一致；且线上产物无 Git SHA 绑定。须先由用户批准同步线上版本并绑定冻结 SHA，才可启动三交易日验证。不得自行覆盖生产版本。",
+  "allow_start_validation": true,
+  "decision": "ACTIVE_VALIDATION_AWAITING_TRADING_DAYS",
+  "decision_reason": "线上版本阻断已解除（v95.2.1 / v90(9) / v95.3，Git SHA a9961fa78c183afdfd3a8bfca9bf9b487a68772d 绑定，线上与本地字节一致）；16:17 主触发与 17:23 补偿触发已注册并共用 v95_3_verify.py --run-once、state.json、verify.lock、心跳与 events.jsonl。目标交易日 2026-12-28/29/30 已写入状态机，等待收盘后自动执行。",
   "environment": {
     "os": "win32 / Windows_NT",
     "python_default": "3.13.14",
@@ -145,13 +145,23 @@
     "online_page": {
       "url": "https://workbuddy.link/p/vS5MfRso7c5HvIYSNBbfwx",
       "http_status": 200,
-      "http_check_time": "2026-12-27T23:51:03+08:00",
-      "last_push_time": "2026-12-25T16:09:02+08:00",
-      "last_push_log": "push_log.txt: baseVersion=126, work file bytes=1829787",
+      "http_check_time": "2026-12-28T00:06:29+08:00",
+      "last_push_time": "2026-12-28T00:06:29+08:00",
+      "last_push_log": "page contentVersion=149; commit=KS_PAGE_EDIT_FINALIZED; publish=KS_PAGE_PUBLISH",
       "local_radar_data_bytes": 2108392,
-      "version_assessment": "v95 基线（未推送 v95.2.1 数据产物）",
-      "matches_frozen_version": false,
-      "git_sha_bound": false
+      "version_assessment": "v95.2.1 / v90(9) / v95.3 metricSpec",
+      "matches_frozen_version": true,
+      "git_sha_bound": true,
+      "work_file_bytes": 2108450,
+      "published_radar_data_sha256": "800f4e2a043dc328f07840d50e44a815b4af62bbb3624d8ccaf27a835edd4e99",
+      "local_radar_data_sha256": "800f4e2a043dc328f07840d50e44a815b4af62bbb3624d8ccaf27a835edd4e99",
+      "bytes_match_frozen_baseline": true,
+      "frozen_git_sha": "a9961fa78c183afdfd3a8bfca9bf9b487a68772d",
+      "data_as_of": "2026-12-25",
+      "required_keys_present": 10,
+      "backup": "artifacts/production_validation/v95.3/backup_online_v95/ (v95 旧版四文件 + backup_manifest.json)",
+      "verification": "artifacts/production_validation/v95.3/online_sync/online_verification.json",
+      "semantic_diff": "artifacts/production_validation/v95.3/online_sync/semantic_diff.json"
     }
   },
   "config_sha256": {
@@ -198,6 +208,25 @@
         "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=15;BYMINUTE=10",
         "status": "PAUSED",
         "note": "历史同类持久化状态机参考实现"
+      },
+      "v95_3_validation": {
+        "main": {
+          "id": "f45fb6b0-6e54-4bf0-a1fc-5eba6e9a58e3",
+          "name": "MBI v95.3 三交易日验证·16:17 主触发",
+          "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=16;BYMINUTE=17",
+          "next_run_at": "2026-12-28T16:17:00+08:00",
+          "status": "ACTIVE"
+        },
+        "compensation": {
+          "id": "024f0ba9-f76a-4fe0-a5db-3b24daa4db0f",
+          "name": "MBI v95.3 三交易日验证·17:23 漏触发补偿",
+          "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=17;BYMINUTE=23",
+          "next_run_at": "2026-12-28T17:23:00+08:00",
+          "status": "ACTIVE"
+        },
+        "shared_entry": "v95_3_verify.py --run-once",
+        "shared_state": "state.json + events.jsonl + verify.lock + heartbeat",
+        "idempotent": true
       }
     },
     "windows_scheduled_tasks_matching_mbi": [],
@@ -305,19 +334,14 @@
     "manual_recovery_entry": "python v95_3_verify.py --status / --run-once / --recover"
   },
   "unresolved_issues": [
-    "线上页面数据与冻结版本 v95.2.1 不一致（仍为 v95 基线，且未绑定 Git SHA）",
     "2026-12-25 成交额覆盖率仅 3888/5220（前四日约 5201~5204），与 v95.1/v95.2 审计中 1203 只 MA250/PIT 差异相关，属已知数据质量问题",
     "本地生产目录不是 Git 仓库；版本一致性通过 GitHub blob SHA 逐文件比对保证",
     "当前未发现独立雷达 API/Dashboard 进程，只有线上静态 Library 页面；API 检查需适配为页面可达性 + JSON 产物可解析"
   ],
-  "blockers": [
-    "BLOCKER-1：线上版本 ≠ v95.2.1，按任务书必须停止验证并报告，不得自动覆盖生产版本",
-    "BLOCKER-2：三交易日验证状态机尚未启用（本轮先交付 preflight + 架构 + 测试证据，等待批准）"
-  ],
+  "blockers": [],
   "next_steps": [
-    "1. 审阅 preflight_report.json 与自动化架构设计、测试结果",
-    "2. 批准是否将线上页面数据同步至冻结版本 v95.2.1（本 Agent 不自动推送）",
-    "3. 批准启用 v95.3 持久化验证调度（非整点 16:17，补偿检查 17:23），从下一实际交易日 2026-12-28 起算",
-    "4. 三个交易日后由自动报告给出 DAY_PASSED / COMPLETED 结论"
+    "16:17 主触发自动执行 2026-12-28 验证；17:23 补偿检查漏触发",
+    "2026-12-29、2026-12-30 依交易日历自动推进",
+    "三日后输出 three_day_summary.json / three_day_validation_report.md / three_day_anomalies.json / three_day_manifest.json"
   ]
 }

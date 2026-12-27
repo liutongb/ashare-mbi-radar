@@ -1,0 +1,176 @@
+{
+  "top_level_added": [],
+  "top_level_removed": [],
+  "total_key_changes": 1199,
+  "versionInfo_changes": [
+    [
+      "CHANGED",
+      "v90.versionInfo.featureTagsNote",
+      "页面内 v91 / v92 / v93 / v94 / v95 标签为功能引入版本溯源，不代表当前程序版本；当前程序版本统一为 v95，对应报告 v90(7)、 -> 页面内 v91 / v92 / v93 / v94 / v95 标签为功能引入版本溯源，不代表当前程序版本；当前程序版本统一为 v95.2.1，对应报告 v90"
+    ],
+    [
+      "ADDED",
+      "v90.versionInfo.frozenGitSha",
+      "a9961fa78c183afdfd3a8bfca9bf9b487a68772d"
+    ],
+    [
+      "CHANGED",
+      "v90.versionInfo.generatedAt",
+      "2026-12-27T22:54:57+08:00 -> 2026-12-27T23:39:41+08:00"
+    ],
+    [
+      "CHANGED",
+      "v90.versionInfo.metricSpecVersion",
+      "v95.1 -> v95.3"
+    ],
+    [
+      "CHANGED",
+      "v90.versionInfo.programVersion",
+      "v95 -> v95.2.1"
+    ],
+    [
+      "CHANGED",
+      "v90.versionInfo.reportVersion",
+      "v90(7) -> v90(9)"
+    ],
+    [
+      "CHANGED",
+      "v90.versionInfo.report_generated_at",
+      "2026-12-27T22:54:57+08:00 -> 2026-12-27T23:39:41+08:00"
+    ],
+    [
+      "CHANGED",
+      "v90.versionInfo.summary_exported_at",
+      "2026-12-27T22:54:57+08:00 -> 2026-12-27T23:39:41+08:00"
+    ]
+  ],
+  "non_versionInfo_changes_count": 1190,
+  "non_versionInfo_changes_sample": [
+    [
+      "ADDED",
+      "pitUniverseAudit.adjustmentSummary.companyActionVerified",
+      false
+    ],
+    [
+      "CHANGED",
+      "pitUniverseAudit.adjustmentSummary.conclusion",
+      "主指标用 qfq 前复权；v95 成交模拟已切换未复权买卖价。qfq 收益与 raw 收益在 126 日存在实质差异，说明公司行为对长周期收益有影响；但现金分红 -> 主指标用 qfq 前复权；v95.1 成交模拟用未复权价逐笔记账。qfq 收益与 raw 收益在 126 日存在实质差异；复权因子跳变幅度仅为公司行为代理；现金"
+    ],
+    [
+      "ADDED",
+      "pitUniverseAudit.adjustmentSummary.purposiveSampleRet126AbsDiff",
+      "dict"
+    ],
+    [
+      "ADDED",
+      "pitUniverseAudit.adjustmentSummary.randomSampleMethod",
+      "分层随机抽样：按 板块 × 因子变化幅度 分格，格内以 numpy RandomState(20261227) 无放回随机抽最多3只；固定种子可复现；用于观察一般股票的复权影响（与目的性样本分开披露）"
+    ],
+    [
+      "ADDED",
+      "pitUniverseAudit.adjustmentSummary.randomSampleMissing",
+      5
+    ],
+    [
+      "ADDED",
+      "pitUniverseAudit.adjustmentSummary.randomSampleRet126AbsDiff",
+      "dict"
+    ],
+    [
+      "ADDED",
+      "pitUniverseAudit.adjustmentSummary.randomSampleStocks",
+      36
+    ],
+    [
+      "ADDED",
+      "pitUniverseAudit.adjustmentSummary.randomSamplesByBoard",
+      "dict"
+    ],
+    [
+      "ADDED",
+      "pitUniverseAudit.adjustmentSummary.randomSamplesBySeverity",
+      "dict"
+    ],
+    [
+      "ADDED",
+      "pitUniverseAudit.adjustmentSummary.randomSeed",
+      20261227
+    ],
+    [
+      "CHANGED",
+      "pitUniverseAudit.adjustmentSummary.sampleMethod",
+      "按 板块 × 因子变化幅度（small≤2% / medium≤15% / large>15%）分层，每格最多3只，优先跳变次数多者；非全样本推断 -> 目的性抽样：按 板块 × 因子变化幅度（small≤2% / medium≤15% / large>15%）分层，每格最多3只，优先跳变次数多者；非随机、不代表"
+    ],
+    [
+      "CHANGED",
+      "pitUniverseAudit.reason",
+      "meta.json 的 codes 仅含 2026-12-25 抓取时在市股票（5220 只）；384 日窗口内已退市股票无法从现有缓存补回，2822 日长历史 -> meta.json 的 codes 仅含 2026-12-25 抓取时在市股票（5220 只）；384 日窗口内已退市股票无法从现有缓存补回，2822 日长历史"
+    ],
+    [
+      "CHANGED",
+      "pitUniverseAudit.reconciliation.definitions.ma250_valid",
+      "当日有有效 qfq 收盘（live）且最近 250 个交易日窗口内有效 bar≥250 -> 当日 valid_price(qfq_close)（isfinite & >0）且最近 250 个交易日窗口内有效 bar≥250"
+    ],
+    [
+      "CHANGED",
+      "pitUniverseAudit.reconciliation.definitions.pit_valid",
+      "当日有有效收盘且成交额>0（traded，非停牌）且最近 250 日窗口有效 bar≥250 -> 当日有效收盘且成交额>0（traded，非停牌/无成交）且最近 250 日窗口有效 bar≥250"
+    ],
+    [
+      "ADDED",
+      "pitUniverseAudit.reconciliation.diff_by_board",
+      "dict"
+    ],
+    [
+      "ADDED",
+      "pitUniverseAudit.reconciliation.diff_list_file",
+      "v95_1_pit_diff.csv"
+    ],
+    [
+      "ADDED",
+      "pitUniverseAudit.reconciliation.diff_list_rows",
+      1203
+    ],
+    [
+      "ADDED",
+      "pitUniverseAudit.reconciliation.diff_list_written",
+      true
+    ],
+    [
+      "CHANGED",
+      "pitUniverseAudit.reconciliation.explanation",
+      "v94 报告的 4717 vs 3822（差 895）来自两个口径差异：MA250 用 live & 滚动250窗口，v94 PIT 用 traded & 累计 -> MA250 用 live & 滚动250窗口，PIT 用 traded & 滚动250窗口；4717 vs 3514 差 1203 只全部为「有有效收盘但成交额"
+    ],
+    [
+      "ADDED",
+      "pitUniverseAudit.reconciliation.identity_checks.breakdown_sums_to_diff",
+      true
+    ],
+    [
+      "ADDED",
+      "pitUniverseAudit.reconciliation.live_not_traded_split",
+      "dict"
+    ],
+    [
+      "ADDED",
+      "pitUniverseAudit.reconciliation.live_not_traded_total",
+      1316
+    ],
+    [
+      "ADDED",
+      "pitUniverseAudit.reconciliation.ma250_only_breakdown.category_definitions",
+      "dict"
+    ],
+    [
+      "ADDED",
+      "pitUniverseAudit.reconciliation.ma250_only_breakdown.invalid_price_or_bad_data",
+      0
+    ],
+    [
+      "ADDED",
+      "pitUniverseAudit.reconciliation.ma250_only_breakdown.other",
+      0
+    ]
+  ],
+  "has_database_sdk": false
+}

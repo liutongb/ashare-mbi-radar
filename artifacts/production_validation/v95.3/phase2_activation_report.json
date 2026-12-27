@@ -1,0 +1,70 @@
+{
+  "report_version": "v95.3-phase2-activation-1",
+  "created_at": "2026-12-28T00:08:31+08:00",
+  "decision": "PHASE2_ACTIVATED_AWAITING_TRADING_DAYS",
+  "authorization": "用户批准按「先同步版本、后启用自动化」顺序进入 v95.3 第二阶段",
+  "phase1_online_sync": {
+    "backup": "backup_online_v95/",
+    "previous_version": "v95 / v90(7) / v95.1",
+    "new_version": "v95.2.1 / v90(9) / v95.3 metricSpec",
+    "frozen_git_sha": "a9961fa78c183afdfd3a8bfca9bf9b487a68772d",
+    "online_local_bytes_match": true,
+    "http_status": 200,
+    "data_as_of": "2026-12-25",
+    "page_content_version": 149,
+    "evidence": [
+      "online_sync_manifest.json",
+      "online_sync/online_verification.json",
+      "online_sync/semantic_diff.json",
+      "backup_online_v95/backup_manifest.json"
+    ]
+  },
+  "phase2_automations": {
+    "main": {
+      "id": "f45fb6b0-6e54-4bf0-a1fc-5eba6e9a58e3",
+      "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=16;BYMINUTE=17",
+      "next_run_at": "2026-12-28T16:17:00+08:00",
+      "status": "ACTIVE"
+    },
+    "compensation": {
+      "id": "024f0ba9-f76a-4fe0-a5db-3b24daa4db0f",
+      "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=17;BYMINUTE=23",
+      "next_run_at": "2026-12-28T17:23:00+08:00",
+      "status": "ACTIVE"
+    },
+    "shared": "v95_3_verify.py --run-once + state.json + events.jsonl + verify.lock + heartbeat",
+    "idempotent": true,
+    "preflight_blockers": []
+  },
+  "state": {
+    "state": "WAITING_FOR_TRADING_DAY",
+    "target_trading_days": [
+      "20261228",
+      "20261229",
+      "20261230"
+    ],
+    "passing_days": 0,
+    "failed_days": 0
+  },
+  "verification": {
+    "tests": "test_v95_3_verify.py: 31 PASS / 0 FAIL",
+    "gate_dryrun": "2026-12-28T10:00:00+08:00 -> waiting_for_trading_day (gate_passed=false)",
+    "source_code_unchanged": true,
+    "core_strategy_unchanged": true,
+    "regime_swing_thresholds_unchanged": true,
+    "historical_evidence_preserved": true
+  },
+  "expected_final_deliverables": [
+    "three_day_summary.json",
+    "three_day_validation_report.md",
+    "three_day_anomalies.json",
+    "three_day_manifest.json",
+    "day_1..3_runtime.log"
+  ],
+  "known_caveats": [
+    "16:00 收盘更新自动化会按同一冻结源码 radar_v90_stats.py 重新生成并推送当日 radar_data.js；programVersion/reportVersion/metricSpecVersion 保持 v95.2.1/v90(9)/v95.3，但 frozenGitSha 元数据字段可能消失。SHA 绑定证据以 preflight_report.json、online_sync_manifest.json 与冻结源码 blob SHA 为准，不因元数据字段消失判版本事故。",
+    "16:00 生产自动化与本验证自动化为顺序关系（16:00 采集推送 → 16:17 主验证 → 17:23 补偿），未改动 16:00 生产配置",
+    "MBI_PIT_3Day_Verify_Temp（15:10，ACTIVE）为历史参考任务，本轮未改动；如与生产采集冲突需另行批准处理",
+    "线上页面为 WorkBuddy Library 静态数据页，无独立 API 服务，check_output_service 以 HTTP 200 + JSON 产物校验替代"
+  ]
+}

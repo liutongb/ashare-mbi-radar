@@ -286,6 +286,73 @@ check("E.2 闸门未到不得提前判定通过",
       rg2["status"] == "waiting_for_trading_day" and rg2["gate_passed"] is False
       and ST.StateStore(ART3, CHK.FROZEN_GIT_SHA).load()["passing_days"] == 0)
 
+# F. data_ready 闸门 / 补偿截止 / 每日 runtime_manifest / 生成器源码漂移
+def _make_art_with_frozen(name, root):
+    d = os.path.join(TMP, name)
+    os.makedirs(d, exist_ok=True)
+    json.dump({"allow_start_validation": True, "blockers": [],
+               "config_sha256": {"source_files_sha256": CHK.source_files_sha256(root)}},
+              open(os.path.join(d, "preflight_report.json"), "w", encoding="utf-8"))
+    return d
+
+ART4 = _make_art_with_frozen("data_ready", ROOT2)
+make_root(ROOT2, "20261228")
+stale_online = {"probe_ok": True, "http_status": 200, "as_of": "2026-12-25",
+                "programVersion": CHK.FROZEN_VERSION, "reportVersion": "v90(9)",
+                "metricSpecVersion": "v95.3", "frozenGitSha": CHK.FROZEN_GIT_SHA,
+                "content_version": "149", "sha256": "a" * 64}
+inp_f = CHK.load_inputs(ROOT2)
+dr_f = CHK.check_data_ready("20261228", inp_f, online=stale_online,
+                            frozen_source_sha=CHK.source_files_sha256(ROOT2))
+check("F.1 线上发布落后一日时 data_ready=False 且本地就绪",
+      dr_f["data_ready"] is False and dr_f["local_ready"] is True
+      and dr_f["online_ready"] is False and "ONLINE_DATE_MISMATCH" in ",".join(dr_f["reasons"]), dr_f["reasons"])
+
+r_main = V.run_once(root=ROOT2, artifacts_dir=ART4, now="2026-12-28T16:17:00+08:00",
+                    page_probe=lambda: 200, input_loader=lambda _r: CHK.load_inputs(ROOT2),
+                    online_probe=lambda: stale_online, sleep_fn=lambda x: None)
+check("F.2 16:17 主触发数据未就绪只等待、不判失败不计算",
+      r_main["status"] == "waiting_data_ready"
+      and ST.StateStore(ART4, CHK.FROZEN_GIT_SHA).load()["passing_days"] == 0
+      and ST.StateStore(ART4, CHK.FROZEN_GIT_SHA).load()["state"] == "WAITING_FOR_TRADING_DAY", r_main)
+
+r_comp = V.run_once(root=ROOT2, artifacts_dir=ART4, now="2026-12-28T17:23:00+08:00",
+                    page_probe=lambda: 200, input_loader=lambda _r: CHK.load_inputs(ROOT2),
+                    online_probe=lambda: stale_online, sleep_fn=lambda x: None,
+                    is_compensation=True)
+st_comp = ST.StateStore(ART4, CHK.FROZEN_GIT_SHA).load()
+check("F.3 17:23 补偿超过最终截止仍不就绪：标记失败并暂停、不盲目重算",
+      r_comp["status"] == "fail" and r_comp["failure_class"] == "source_not_ready"
+      and st_comp["state"] == "PAUSED" and st_comp["passing_days"] == 0, r_comp)
+
+ART5 = _make_art_with_frozen("runtime_manifest", ROOT2)
+ready_online = dict(stale_online, as_of="2026-12-28", sha256="b" * 64)
+r_ok = V.run_once(root=ROOT2, artifacts_dir=ART5, now="2026-12-28T16:17:00+08:00",
+                  page_probe=lambda: 200, input_loader=lambda _r: CHK.load_inputs(ROOT2),
+                  online_probe=lambda: ready_online, sleep_fn=lambda x: None)
+rm = json.load(open(os.path.join(ART5, "runtime_manifest.json"), encoding="utf-8"))
+m5 = json.load(open(os.path.join(ART5, "day_1_manifest.json"), encoding="utf-8"))
+req_rm = ("trading_date", "generator_git_sha", "generator_version", "metric_version",
+          "config_sha256", "input_data_sha256", "output_data_sha256", "execution_timestamp")
+check("F.4 通过日生成 runtime_manifest.json 且逐日 manifest 绑定其 SHA256",
+      r_ok["status"] == "pass" and all(k in rm for k in req_rm)
+      and rm["source_matches_frozen"] is True
+      and m5["runtime_manifest_sha256"] == ST.sha256_file(os.path.join(ART5, "runtime_manifest.json")), rm)
+
+ART6 = _make_art_with_frozen("source_drift", ROOT2)
+drifted = dict(stale_online, as_of="2026-12-28")
+p6 = os.path.join(ART6, "preflight_report.json")
+j6 = json.load(open(p6, encoding="utf-8"))
+j6["config_sha256"]["source_files_sha256"]["radar_v95_exec.py"] = "deadbeef"
+json.dump(j6, open(p6, "w", encoding="utf-8"))
+r_drift = V.run_once(root=ROOT2, artifacts_dir=ART6, now="2026-12-28T16:17:00+08:00",
+                     page_probe=lambda: 200, input_loader=lambda _r: CHK.load_inputs(ROOT2),
+                     online_probe=lambda: drifted, sleep_fn=lambda x: None)
+check("F.5 生成器源码与冻结基线漂移立即 P0 失败并暂停",
+      r_drift["status"] == "fail" and r_drift["failure_class"] == "validation"
+      and "GENERATOR_SOURCE_DRIFT" in r_drift["reason"]
+      and ST.StateStore(ART6, CHK.FROZEN_GIT_SHA).load()["state"] == "PAUSED", r_drift)
+
 shutil.rmtree(TMP, ignore_errors=True)
 print("\nV95.3 VERIFICATION TESTS: %d PASS / %d FAIL" % (len(PASS), len(FAIL)))
 sys.exit(1 if FAIL else 0)

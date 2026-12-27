@@ -1,0 +1,25 @@
+{
+  "http_status": 200,
+  "published_radar_data_sha256": "800f4e2a043dc328f07840d50e44a815b4af62bbb3624d8ccaf27a835edd4e99",
+  "local_radar_data_sha256": "800f4e2a043dc328f07840d50e44a815b4af62bbb3624d8ccaf27a835edd4e99",
+  "bytes_match": true,
+  "as_of": "2026-12-25",
+  "required_keys": [
+    "generated_at",
+    "as_of",
+    "total_stocks",
+    "index",
+    "hist",
+    "p0p1",
+    "universe",
+    "quality",
+    "v90",
+    "v90meta"
+  ],
+  "programVersion": "v95.2.1",
+  "reportVersion": "v90(9)",
+  "metricSpecVersion": "v95.3",
+  "dataAsOf": "2026-12-25",
+  "generatedAt": "2026-12-27T23:39:41+08:00",
+  "frozenGitSha": "a9961fa78c183afdfd3a8bfca9bf9b487a68772d"
+}

@@ -59,3 +59,12 @@
 - `artifacts/production_validation/v95.3/implementation_plan.md`：持久化状态机 / 交易日历 / 执行锁 / 心跳与补偿调度 / 权限边界 / 批准事项。
 - `artifacts/production_validation/v95.3/v95_3_consistency_report.json`：12/12 一致性通过。
 - `source/v95_3_verify/`：独立编排模块与 31 项确定性故障注入测试（31 PASS / 0 FAIL）。状态机当前 `PRECHECK`、`0/3` 通过、`verification_completed=false`；须批准后才从 2026-12-28 起自动验证三个实际交易日。
+
+## v95.3：第二阶段启用与启动前最终安全检查（2026-12-28，0/3）
+
+- 线上页面已按批准从 v95 基线同步至冻结版本 `v95.2.1 / v90(9) / v95.3 指标口径`，旧版完整备份于 `backup_online_v95/`；线上已发布 `radar_data.js` 与本地冻结基线字节一致（SHA256 `800f4e2a043dc328f07840d50e44a815b4af62bbb3624d8ccaf27a835edd4e99`），绑定 Git SHA `a9961fa78c183afdfd3a8bfca9bf9b487a68772d`。验收见 `online_sync_manifest.json` 与 `online_sync/online_verification.json`。
+- 两个持久化自动化已启用（共用 `v95_3_verify.py --run-once`、state.json、verify.lock、心跳与幂等）：`16:17` 主触发（`f45fb6b0-6e54-4bf0-a1fc-5eba6e9a58e3`）、`17:23` 漏触发补偿（`024f0ba9-f76a-4fe0-a5db-3b24daa4db0f`，带 `--compensation`）；配置见 `automations_config.json`。目标交易日 2026-12-28 / 12-29 / 12-30 已写入状态机，当前 `WAITING_FOR_TRADING_DAY`、`0/3`。
+- 每日 `data_ready` 闸门：本地缓存/summary/radar_data.js 日期与版本 + 线上已发布数据日期与版本 + 成交额覆盖 + 冻结源码 SHA256；未就绪时有界等待（3 次×180 秒）不计算不判通过，补偿超过最终截止 17:23 仍不就绪则 `DAY_FAILED + PAUSED`，不盲目重算。
+- 每日独立 `runtime_manifest.json`：记录 `trading_date`、`generator_git_sha`、`generator_version`、`metric_version`、`config_sha256`、9 个核心源码 SHA256、`input_data_sha256`、`output_data_sha256`、`online_published_sha256`、`execution_timestamp`，其 SHA256 绑定进当日 `day_N_manifest.json`；不依赖线上 JSON 的 `frozenGitSha` 单字段判版本。
+- `pre_activation_safety_report.json`：TIMEZONE_CHECK / DATA_READY_CHECK / RUNTIME_VERSION_CHECK / LEGACY_AUTOMATION_CONFLICT_CHECK 四项通过、0 个 P0；旧任务 `MBI_PIT_3Day_Verify_Temp` 为 `PAUSED` 且目录/状态/锁/发布入口完全隔离（状态漂移列 P1 观察）。
+- `test_v95_3_verify.py` 扩展至 **36 PASS / 0 FAIL**（新增 F.1~F.5：线上日期闸门、主触发等待、补偿截止、runtime_manifest、生成器源码漂移）。未修改 v95.2.1 核心交易策略、Regime/Swing 阈值与 16:00 生产采集配置；未重出 PDF。

@@ -73,6 +73,15 @@ def _preflight_blocking(artifacts_dir):
     return list(r.get("blockers", []))
 
 
+def load_frozen_source_sha(artifacts_dir):
+    """从 preflight_report.json 读取冻结源码 SHA256 集合（每日版本审计基准）。"""
+    p = os.path.join(artifacts_dir, "preflight_report.json")
+    if not os.path.exists(p):
+        return {}
+    r = json.load(open(p, encoding="utf-8"))
+    return ((r.get("config_sha256") or {}).get("source_files_sha256") or {})
+
+
 def _write_json(path, obj):
     return ST.atomic_write_json(path, obj)
 
@@ -105,6 +114,8 @@ def _write_day_artifacts(artifacts_dir, day_index, result, inp, logpath,
         "artifacts": {k: ST.sha256_file(paths[k]) for k in ("data_quality", "validation", "diff", "runtime_log")
                       if os.path.exists(paths[k])},
         "artifact_names": names,
+        "runtime_manifest_sha256": (ST.sha256_file(os.path.join(artifacts_dir, "runtime_manifest.json"))
+                                    if os.path.exists(os.path.join(artifacts_dir, "runtime_manifest.json")) else None),
         "p0_count": len(result["p0"]),
         "p1_count": len(result["p1"]),
         "blocking_p1_count": len(result["blocking_p1"]),
@@ -227,7 +238,10 @@ def generate_final_report(artifacts_dir, store, now_fn=None):
 def run_once(root=DEFAULT_ROOT, artifacts_dir=DEFAULT_ARTIFACTS, now=None,
              page_probe=None, input_loader=None, approve_online_mismatch=False,
              sleep_fn=time.sleep, gate_hhmm=CAL.DEFAULT_GATE_HHMM,
-             max_data_attempts=3, max_compute_attempts=2, stale_after_sec=900):
+             max_data_attempts=3, max_compute_attempts=2, stale_after_sec=900,
+             online_probe=None, is_compensation=False,
+             data_retry_interval_sec=180,
+             final_data_deadline_hhmm=CHK.DATA_READY_DEADLINE_HHMM):
     now = CAL.now_cst(now)
     now_fn = lambda: CAL.iso_now(now)
     store = ST.StateStore(artifacts_dir, CHK.FROZEN_GIT_SHA, CHK.FROZEN_VERSION,
@@ -280,32 +294,70 @@ def run_once(root=DEFAULT_ROOT, artifacts_dir=DEFAULT_ARTIFACTS, now=None,
         names = _day_files(day_index)
         logger = RuntimeLogger(os.path.join(artifacts_dir, names["runtime_log"]), now_fn=now_fn)
         loader = input_loader or CHK.load_inputs
+        frozen_src = load_frozen_source_sha(artifacts_dir)
+        config_sha = st.get("config_sha256") or _config_sha256(root)
         total_retries = 0
         calc = None
-        # Step 1 COLLECTING（数据源未就绪有限重试）
+        dr = None
+        online_info = None
+        # Step 1 COLLECTING（明确 data_ready 闸门：本地+线上+冻结源码，有限重试与等待）
         for attempt in range(1, max_data_attempts + 1):
             store.transition("COLLECTING", "collecting_start", day=day,
-                             detail={"attempt": attempt, "expected_date": CAL.iso_day(day)})
+                             detail={"attempt": attempt, "expected_date": CAL.iso_day(day),
+                                     "is_compensation": is_compensation})
             store.heartbeat()
             inp = loader(root)
-            q = CHK.check_data_quality(day, inp)
-            ready = not any(x["code"] in PREFLIGHT_BLOCK_CODES for x in q["checks"]["p0"])
-            logger.log("COLLECTING", "attempt=%d ready=%s p0=%s" % (
-                attempt, ready, [x["code"] for x in q["checks"]["p0"]]))
+            online_info = online_probe() if online_probe is not None else None
+            dr = CHK.check_data_ready(day, inp, online=online_info, frozen_source_sha=frozen_src)
+            ready = dr["data_ready"]
+            drift = dr["local_checks"].get("generator_source_drift") or []
+            logger.log("COLLECTING", "attempt=%d ready=%s is_compensation=%s reasons=%s" % (
+                attempt, ready, is_compensation, dr["reasons"]))
+            if dr.get("fatal_reasons"):
+                reason = ",".join(dr["fatal_reasons"])
+                store.mark_day_failed(day, reason, retries=total_retries, index=day_index)
+                store.transition("PAUSED", "fatal_data_or_generator_drift", day=day, detail=reason)
+                logger.log("DAY_FAILED", reason)
+                return {"status": "fail", "failure_class": "validation", "reason": reason,
+                        "trading_date": CAL.iso_day(day), "day_index": day_index}
             if ready:
                 break
             total_retries += 1
             if attempt < max_data_attempts:
                 store.record_attempt(day, total_retries)
-                sleep_fn(0)
+                store.transition("WAITING_FOR_TRADING_DAY", "waiting_data_ready", day=day,
+                                 detail={"attempt": attempt, "reasons": dr["reasons"],
+                                         "local_ready": dr["local_ready"],
+                                         "online_ready": dr["online_ready"],
+                                         "is_compensation": is_compensation})
+                sleep_fn(data_retry_interval_sec)
         else:
-            reason = "source_not_ready_after_%d_attempts" % max_data_attempts
+            reason = "data_not_ready_after_%d_attempts:%s" % (
+                max_data_attempts, ",".join(dr["reasons"]))
             store.record_attempt(day, total_retries)
-            store.mark_day_failed(day, reason, retries=total_retries, index=day_index)
-            store.transition("PAUSED", "data_collection_failed", day=day, detail=reason)
-            logger.log("DAY_FAILED", reason)
-            return {"status": "fail", "failure_class": "source_not_ready", "reason": reason,
-                    "trading_date": CAL.iso_day(day)}
+            hh, mm = (int(x) for x in final_data_deadline_hhmm.split(":"))
+            past_deadline = (now.hour, now.minute) >= (hh, mm)
+            if is_compensation and past_deadline:
+                store.mark_day_failed(day, reason, retries=total_retries, index=day_index)
+                store.transition("PAUSED", "data_collection_failed", day=day,
+                                 detail={"reason": reason, "final_deadline": final_data_deadline_hhmm})
+                logger.log("DAY_FAILED", reason)
+                return {"status": "fail", "failure_class": "source_not_ready",
+                        "reason": reason, "trading_date": CAL.iso_day(day),
+                        "final_deadline": final_data_deadline_hhmm}
+            store.transition("WAITING_FOR_TRADING_DAY", "waiting_data_ready", day=day,
+                             detail={"reason": reason, "is_compensation": is_compensation,
+                                     "final_deadline": final_data_deadline_hhmm})
+            logger.log("WAITING_DATA_READY", reason)
+            return {"status": "waiting_data_ready", "failure_class": "source_not_ready",
+                    "reason": reason, "trading_date": CAL.iso_day(day),
+                    "is_compensation": is_compensation,
+                    "final_deadline": final_data_deadline_hhmm}
+        rm = CHK.build_runtime_manifest(day, inp, st.get("frozen_sha", CHK.FROZEN_GIT_SHA),
+                                        config_sha, dr, online_info, now_fn=now_fn)
+        _write_json(os.path.join(artifacts_dir, "runtime_manifest.json"), rm)
+        logger.log("DATA_READY", "runtime_manifest=%s source_matches_frozen=%s" % (
+            rm["generator_git_sha"], rm["source_matches_frozen"]))
         # Step 2~4 COMPUTING（宽度 / Regime+Swing / 行业）
         for attempt in range(1, max_compute_attempts + 1):
             store.transition("COMPUTING", "computing_start", day=day, detail={"attempt": attempt})
@@ -374,6 +426,8 @@ def main(argv=None):
     ap.add_argument("--preflight", action="store_true")
     ap.add_argument("--set-targets", default=None)
     ap.add_argument("--run-once", action="store_true")
+    ap.add_argument("--compensation", action="store_true",
+                    help="17:23 漏触发补偿模式：共用同一状态机，超过最终截止仍 data_not_ready 才标记失败暂停")
     ap.add_argument("--approve-online-version-mismatch", action="store_true")
     ap.add_argument("--recover", action="store_true")
     ap.add_argument("--report", action="store_true")
@@ -396,7 +450,9 @@ def main(argv=None):
         print(json.dumps({"target_trading_days": ds}, ensure_ascii=False))
     if a.run_once:
         r = run_once(root=a.root, artifacts_dir=a.artifacts, now=a.now,
-                     approve_online_mismatch=a.approve_online_version_mismatch)
+                     approve_online_mismatch=a.approve_online_version_mismatch,
+                     online_probe=CHK.probe_online_published,
+                     is_compensation=a.compensation)
         print(json.dumps(r, ensure_ascii=False))
     if a.recover:
         print(json.dumps(recover(a.artifacts, a.root), ensure_ascii=False))

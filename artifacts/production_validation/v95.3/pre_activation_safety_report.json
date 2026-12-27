@@ -1,0 +1,151 @@
+{
+  "report_version": "v95.3-pre-activation-safety-1",
+  "created_at": "2026-12-28T00:14:43+08:00",
+  "timezone": "Asia/Shanghai",
+  "overall_status": "PASS_NO_P0",
+  "allow_keep_automations_active": true,
+  "allow_advance_waiting_to_collecting_before_gate": false,
+  "passing_days": 0,
+  "state": "WAITING_FOR_TRADING_DAY",
+  "frozen_git_sha": "a9961fa78c183afdfd3a8bfca9bf9b487a68772d",
+  "frozen_version": "v95.2.1",
+  "TIMEZONE_CHECK": {
+    "status": "PASS",
+    "severity": "P0",
+    "system_timezone": "中国标准时间 UTC+08:00 (offset 28800)",
+    "platform_next_run_main": "2026-12-28T16:17:00+08:00 (UTC 08:17) -> 2026-12-28T16:17:00+08:00",
+    "platform_next_run_compensation": "2026-12-28T17:23:00+08:00 (UTC 09:23) -> 2026-12-28T17:23:00+08:00",
+    "calendar_source": "C:/new_tdx_mock/vipdoc/sh/lday/sh000300.day (last 20261225, sha256 1e73c42f...) + SSE-2027 上证函〔2026〕4229号",
+    "target_trading_days": {
+      "2026-12-28": true,
+      "2026-12-29": true,
+      "2026-12-30": true
+    },
+    "weekend_check": {
+      "2026-12-26": false,
+      "2026-12-27": false
+    },
+    "gate_check": {
+      "16:16": [
+        "20261225",
+        true,
+        false
+      ],
+      "16:17": [
+        "20261228",
+        true,
+        true
+      ],
+      "17:23": [
+        "20261228",
+        true,
+        true
+      ]
+    },
+    "conclusion": "16:17/17:23 均为 Asia/Shanghai 非整点触发；三个目标日均为 A 股实际交易日；日历覆盖到 2027-12-31，超出则 fail-closed"
+  },
+  "DATA_READY_CHECK": {
+    "status": "PASS",
+    "severity": "P0",
+    "producer": "16:00 A股择时雷达·收盘更新与推送 (99d84ce2-bc01-4ff9-9558-e54ed53afd14)",
+    "data_ready_definition": [
+      "本地缓存 arr/ext/raw_close/meta/names/summary/logs/radar_data 完整",
+      "meta axis 末日 == 期望交易日且无回退",
+      "summary.date == 期望交易日",
+      "radar_data.as_of 与 v90.versionInfo.dataAsOf == 期望交易日",
+      "programVersion=v95.2.1 / reportVersion=v90(9) / metricSpecVersion=v95.3",
+      "成交额有效覆盖 > 0，代码无重复",
+      "线上已发布 contentVersion 对应 radar_data.js 日期与版本 == 期望交易日与冻结版本",
+      "冻结源码 9 文件 SHA256 与基线一致"
+    ],
+    "main_trigger_behavior": "16:17 未就绪按 3 次有界等待（间隔 180 秒）后返回 waiting_data_ready；不计算、不判 DAY_PASSED、不误判失败",
+    "compensation_behavior": "17:23 共用同一 run_once（--compensation）；已就绪才补跑；超过最终截止 17:23 仍 data_not_ready 时标记 DAY_FAILED+PAUSED，保留现场，不盲目重算",
+    "fatal_vs_retryable": "Inf/负价/冻结源码漂移等 P0 立即 DAY_FAILED+PAUSED；日期/发布落后等属于 retryable，等待不重算",
+    "live_probe_now": {
+      "data_ready": false,
+      "local_ready": false,
+      "online_ready": false,
+      "fatal": false,
+      "reasons": [
+        "DATA_DATE_MISMATCH:2026-12-25",
+        "SUMMARY_DATE_MISMATCH:2026-12-25",
+        "OUTPUT_DATE_MISMATCH:2026-12-25/2026-12-25",
+        "P0:DATA_DATE_MISMATCH",
+        "ONLINE_DATE_MISMATCH:2026-12-25"
+      ],
+      "note": "当前为 2026-12-28 00:10，尚在 16:00 采集之前；data_ready=False 属预期，证明闸门不会用 12-25 旧数据冒充通过"
+    },
+    "tests": "test_v95_3_verify.py 36 PASS / 0 FAIL（含 F.1~F.5 data_ready/补偿截止/runtime_manifest/源码漂移）"
+  },
+  "RUNTIME_VERSION_CHECK": {
+    "status": "PASS",
+    "severity": "P0",
+    "artifact": "artifacts/production_validation/v95.3/runtime_manifest.json（每日生成，SHA256 绑定进 day_N_manifest.json）",
+    "fields": [
+      "trading_date",
+      "generator_git_sha",
+      "generator_version",
+      "metric_version",
+      "config_sha256",
+      "source_files_sha256",
+      "input_data_sha256",
+      "output_data_sha256",
+      "online_published_sha256",
+      "execution_timestamp"
+    ],
+    "daily_generator_verification": "每日重算生产目录 9 个核心源码 SHA256，与 preflight_report.json 冻结 source_files_sha256 逐文件比对；漂移立即 P0 DAY_FAILED+PAUSED",
+    "current_live_check": {
+      "source_matches_frozen": true,
+      "source_drift_files": [],
+      "online_content_version": "150",
+      "online_programVersion": "v95.2.1",
+      "online_metricSpecVersion": "v95.3",
+      "online_frozen_git_sha_field": "a9961fa78c183afdfd3a8bfca9bf9b487a68772d",
+      "online_sha256": "800f4e2a043dc328f07840d50e44a815b4af62bbb3624d8ccaf27a835edd4e99"
+    },
+    "note": "不依赖线上 JSON 的 frozenGitSha 单字段判版本；每日以 runtime_manifest + 冻结源码 SHA256 为权威证据"
+  },
+  "LEGACY_AUTOMATION_CONFLICT_CHECK": {
+    "status": "PASS",
+    "severity": "P1_WATCH",
+    "legacy_id": "1e01d4b0-450e-4901-b8cc-95f64cc500eb",
+    "legacy_name": "MBI_PIT_3Day_Verify_Temp",
+    "schedule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=15;BYMINUTE=10",
+    "current_status": "PAUSED (00:10 view+list 核实)",
+    "status_drift_observed": "00:08 list 曾显示 ACTIVE，00:10 view/list 均为 PAUSED，旧任务存在自身状态切换；保持监控且不删除",
+    "cwd": "C:/Users/Jerry/WorkBuddy/2026-10-28-18-17-47",
+    "script": "python/pit_three_day_verify.py (107066 bytes)",
+    "state_dir": "reports/pit_3day_verify",
+    "lock_module": "pit_lock.py / pit_collector.py",
+    "shared_with_v95_3": {
+      "state_json": false,
+      "verify_lock": false,
+      "audit_artifacts": false,
+      "production_radar_data": false,
+      "online_publish_entry": false,
+      "possible_shared_resource": "仅可能共用外部行情源/网络与平台调度资源；旧任务运行于 15:10，早于 16:00 采集"
+    },
+    "isolation_plan": [
+      "保持 PAUSED，不删除、不修改旧任务",
+      "三日验证期间（12/28~12/30）不重新启用旧任务",
+      "若发现旧任务被外部重新激活，先暂停 v95.3 两个自动化并核对是否出现并发采集/资源竞争，再决定是否恢复",
+      "v95.3 使用独立目录 artifacts/production_validation/v95.3 与独立锁 verify.lock，无文件级交叉"
+    ],
+    "conclusion": "无文件/状态/锁/线上发布入口冲突；状态漂移列为 P1 观察项，不阻断首次触发"
+  },
+  "code_changes": [
+    "v95_3_checks.py: 新增 check_data_ready / probe_online_published / source_files_sha256 / build_runtime_manifest",
+    "v95_3_verify.py: 接入 data_ready 闸门、--compensation 最终截止策略、runtime_manifest 生成与 SHA 绑定",
+    "v95_3_state.py: ALLOWED[COLLECTING] 增加 WAITING_FOR_TRADING_DAY",
+    "test_v95_3_verify.py: 新增 F.1~F.5，总计 36 PASS / 0 FAIL"
+  ],
+  "unchanged": [
+    "v95.2.1 核心交易策略",
+    "Regime / Swing Timing 阈值",
+    "16:00 生产采集配置",
+    "历史审计证据"
+  ],
+  "p0_count": 0,
+  "p1_watch_count": 1,
+  "final_statement": "四项检查均通过，可保持 16:17 主触发与 17:23 补偿触发 ACTIVE；在 16:17 闸门与 data_ready 通过前，state 不得由 WAITING_FOR_TRADING_DAY 推进到 COLLECTING，当前 0/3。"
+}
