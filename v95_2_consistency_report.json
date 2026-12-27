@@ -1,10 +1,10 @@
 {
-  "version": "v95.2",
+  "version": "v95.2.1",
   "checks": [
     {
-      "name": "版本 v95.2 / v90(9) / v95.3 在 README/Markdown/JSON 一致",
+      "name": "版本 v95.2.1 / v90(9) / v95.3 在 README/Markdown/JSON 一致",
       "pass": true,
-      "detail": "v95.2 / v90(9) / v95.3"
+      "detail": "v95.2.1 / v90(9) / v95.3"
     },
     {
       "name": "六项成交率 20 日全约束在 README/Markdown/JSON 一致",
@@ -44,7 +44,7 @@
     {
       "name": "逐笔勾稽（股数/金额/市值）与逐日 NAV=现金+持仓、现金非负全部通过",
       "pass": true,
-      "detail": "orders=39178 violations={\"shares_identity\": 0, \"negative_remaining\": 0, \"buy_amount\": 0, \"sell_amount\": 0, \"unresolved_mv\": 0, \"data_end_open_mv\": 0} minCash=3093288.41"
+      "detail": "orders=39178 violations={\"shares_identity\": 0, \"negative_remaining\": 0, \"buy_amount\": 0, \"sell_amount\": 0, \"unresolved_mv\": 0, \"data_end_open_mv\": 0, \"negative_open_position_days\": 0, \"negative_pending_exit_days\": 0, \"negative_data_end_open_days\": 0} minCash=3093288.41"
     },
     {
       "name": "MA250/PIT 对账与分类分解在 README/Markdown/JSON/CSV 一致",
@@ -84,15 +84,25 @@
     {
       "name": "时间字段统一 Asia/Shanghai + ISO 8601",
       "pass": true,
-      "detail": "{\"market_last_update_at\": \"2026-12-25T16:03:35+08:00\", \"report_generated_at\": \"2026-12-27T23:29:31+08:00\", \"summary_exported_at\": \"2026-12-27T23:29:31+08:00\"}"
+      "detail": "{\"market_last_update_at\": \"2026-12-25T16:03:35+08:00\", \"report_generated_at\": \"2026-12-27T23:39:41+08:00\", \"summary_exported_at\": \"2026-12-27T23:39:41+08:00\"}"
     },
     {
-      "name": "交付包源码清单完整（含 v95.2 订单模拟器与两套订单单测）",
+      "name": "v95.2.1 P0：DATA_END_OPEN 天数非负、OPEN_POSITION/PENDING_EXIT 分列且 README/Markdown/JSON 一致",
+      "pass": true,
+      "detail": "20日 op=0.0 pe=0.0 deo=0.0 navPct=1.684%"
+    },
+    {
+      "name": "v95.2.1 P1：金额加权分配完成率分子分母可追溯，与信号覆盖率并列且 README/Markdown/JSON 一致",
+      "pass": true,
+      "detail": "20日 intended=477000977.98 actual=473647342.67 shortfall=3353635.30 rate=0.992969 pct=99.30% cov=100.00%"
+    },
+    {
+      "name": "交付包源码清单完整（含 v95.2.1 订单模拟器与两套订单单测）",
       "pass": true,
       "detail": "[\"_v95_audit.py\", \"radar_ind_v2.py\", \"radar_update.py\", \"radar_update_v2.py\", \"radar_v90_stats.py\", \"radar_v95_exec.py\", \"test_v95.py\", \"test_v95_1_orders.py\", \"test_v95_2_orders.py\"]"
     }
   ],
-  "nPass": 18,
-  "nTotal": 18,
+  "nPass": 20,
+  "nTotal": 20,
   "allPass": true
 }

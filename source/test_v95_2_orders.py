@@ -260,13 +260,18 @@ op[0, 8] = 10.0
 raw[0, 8:] = 10.0
 r = run(op, raw, am, w=5, entries=[(8, IDX1)], fees=False, limits=False, liq=False)
 o = r["orders"][0]
-check("P0-3.1 数据末端尚未到退出日：DATA_END_OPEN / open_position，计入 open_position_count",
+check("P0-3.1 数据末端尚未到退出日：DATA_END_OPEN / open_position，持仓天数=末日-买入日=1（非负，不使用未来退出日）",
       o["status"] == "data_end_open" and o["open_phase"] == "open_position"
       and o["data_end_open_shares"] == o["filled_buy_shares"] and o["unresolved_shares"] == 0
       and near(o["data_end_open_market_value"], o["filled_buy_shares"] * 10.0, 0.05)
+      and o["open_position_days"] == 1 and o["pending_exit_days"] is None
+      and o["data_end_open_days"] == 1 and o["exitDay"] is None
       and r["agg"]["open_position_cnt"] == 1 and r["agg"]["data_end_open_cnt"] == 1
-      and r["agg"]["unresolved_exit_cnt"] == 0 and r["dataEndOpenDaysList"] == [9 - 13],
-      "status=%s/%s phase_cnt=%d" % (o["status"], o["open_phase"], r["agg"]["open_position_cnt"]))
+      and r["agg"]["unresolved_exit_cnt"] == 0
+      and r["openPositionDaysList"] == [1] and r["pendingExitDaysList"] == []
+      and r["dataEndOpenDaysList"] == [1]
+      and min(r["openPositionDaysList"] + r["pendingExitDaysList"] + r["dataEndOpenDaysList"]) >= 0,
+      "status=%s/%s days=%s opDays=%s" % (o["status"], o["open_phase"], o["data_end_open_days"], r["openPositionDaysList"]))
 
 # (b) PENDING_EXIT 相：已到退出日、在顺延窗口内、数据结束（T=11，w=5，exit_start=6，窗口 6..11，T-1=10）
 op, raw, am = make(T=11)
@@ -279,9 +284,11 @@ o = r["orders"][0]
 check("P0-3.2 数据末端仍在顺延窗口：DATA_END_OPEN / pending_exit，不混入 UNRESOLVED_EXIT",
       o["status"] == "data_end_open" and o["open_phase"] == "pending_exit"
       and o["unresolved_shares"] == 0 and o["data_end_open_shares"] == o["filled_buy_shares"]
-      and o["data_end_open_days"] == 10 - 6
+      and o["data_end_open_days"] == 10 - 6 and o["open_position_days"] is None
+      and o["pending_exit_days"] == 10 - 6
       and r["agg"]["pending_exit_cnt"] == 1 and r["agg"]["unresolved_exit_cnt"] == 0
-      and r["unresolvedDaysList"] == [] and r["dataEndOpenDaysList"] == [4],
+      and r["unresolvedDaysList"] == [] and r["pendingExitDaysList"] == [4]
+      and r["openPositionDaysList"] == [] and r["dataEndOpenDaysList"] == [4],
       "status=%s/%s pending=%d unres=%d" % (o["status"], o["open_phase"],
                                             r["agg"]["pending_exit_cnt"], r["agg"]["unresolved_exit_cnt"]))
 
@@ -331,6 +338,33 @@ check("P0-3.5 summarize_orders：六状态计数之和=targets，unresolved 与 
       and s["dataEndOpenMarketValue"] == 0 and s["dataEndOpenAvgDays"] == 0
       and "data_end_open_rate" in s and "signal_execution_coverage" in s,
       "counts=%s unresDays=%.1f" % (s["statusCounts"], s["unresolvedAvgDays"]))
+
+# (f) v95.2.1 P0：同一次模拟中同时存在 OPEN_POSITION 与 PENDING_EXIT（同批次内所有股票共享退出日，
+#     故两子状态在不同批次并存），分别按各自起点计时，不得相互污染
+opM, rawM, amM = make(T=10)
+for j in range(7, 10):
+    rawM[0, j] = np.nan
+    opM[0, j] = np.nan
+    amM[0, j] = np.nan
+rM = run(opM, rawM, amM, w=5, entries=[(2, IDX1), (6, IDX1)], fees=False, limits=False, liq=False)
+by_entry = {o["entryDay"]: o for o in rM["orders"]}
+o_pe, o_op = by_entry[2], by_entry[6]
+sm = E.summarize_orders(rM)
+check("P0-3.6 同次模拟 OPEN_POSITION(末日-买入日=3) 与 PENDING_EXIT(末日-退出起点=2) 并存、互不污染",
+      o_pe["status"] == "data_end_open" and o_pe["open_phase"] == "pending_exit" and o_pe["pending_exit_days"] == 2
+      and o_op["status"] == "data_end_open" and o_op["open_phase"] == "open_position" and o_op["open_position_days"] == 3
+      and rM["openPositionDaysList"] == [3] and rM["pendingExitDaysList"] == [2]
+      and sorted(rM["dataEndOpenDaysList"]) == [2, 3]
+      and min(rM["openPositionDaysList"] + rM["pendingExitDaysList"] + rM["dataEndOpenDaysList"]) >= 0,
+      "opDays=%s peDays=%s deoDays=%s" % (rM["openPositionDaysList"], rM["pendingExitDaysList"], rM["dataEndOpenDaysList"]))
+check("P0-3.7 summarize_orders 分开平均天数与市值占期末 NAV 比，口径说明齐全且无负数",
+      sm["openPositionAvgDays"] == 3.0 and sm["pendingExitAvgDays"] == 2.0 and sm["dataEndOpenAvgDays"] == 2.5
+      and sm["open_position_count"] == 1 and sm["pending_exit_count"] == 1 and sm["dataEndOpenCount"] == 2
+      and sm["dataEndOpenMarketValue"] > 0 and 0 < sm["dataEndOpenMarketValuePctOfNav"] < 100
+      and "合并均值" in sm["dataEndOpenAvgDaysScope"] and "分母" in sm["dataEndOpenValuePctDenominator"]
+      and min(sm["openPositionAvgDays"], sm["pendingExitAvgDays"], sm["dataEndOpenAvgDays"]) >= 0,
+      "op=%.1f pe=%.1f deo=%.1f navPct=%.3f" % (sm["openPositionAvgDays"], sm["pendingExitAvgDays"],
+                                                sm["dataEndOpenAvgDays"], sm["dataEndOpenMarketValuePctOfNav"]))
 
 # =====================================================================
 # P1 逐笔勾稽（股数 / 金额 / 市值 / 逐日 NAV / 现金）
@@ -388,7 +422,61 @@ check("P1.5 六项成交率均给出 numerator / denominator / denominator_defin
       and d["full_exit_rate"]["excluded_count"] == s["statusCounts"]["unresolved_exit"] + s["statusCounts"]["data_end_open"],
       {m: "%s/%s excl=%s" % (d[m]["numerator"], d[m]["denominator"], d[m]["excluded_count"]) for m in d})
 
-print("\nV95.2 ORDER TESTS: %d PASS / %d FAIL" % (len(PASS), len(FAIL)))
+# =====================================================================
+# v95.2.1 P1 金额加权分配完成率（分子分母可追溯、与信号覆盖率并列）
+# =====================================================================
+# 1 满额分配
+op, raw, am = make()
+r = run(op, raw, am, w=5, entries=[(1, IDX1)], fund=FUND)
+s = E.summarize_orders(r)
+check("P1.6 分配完成率（满额）：intended=actual=500000，shortfall=0，rate=1.0 / pct=100%",
+      near(r["agg"]["intended_allocation_total"], 200000.0)
+      and near(r["agg"]["actual_allocation_total"], 200000.0)
+      and near(r["agg"]["allocation_shortfall"], 0.0)
+      and near(s["intended_allocation_total"], 200000.0) and near(s["actual_allocation_total"], 200000.0)
+      and near(s["allocation_completion_rate"], 1.0, 1e-6) and near(s["allocation_completion_pct"], 100.0)
+      and near(s["allocation_shortfall"], 0.0) and near(s["signal_execution_coverage"], 100.0),
+      "intended=%.2f actual=%.2f rate=%.6f" % (s["intended_allocation_total"], s["actual_allocation_total"],
+                                                s["allocation_completion_rate"]))
+
+# 2 100% 信号覆盖但分配额不足（按金额加权，非批次百分比简单平均）
+# 第 1 日按 10 元建仓 500000 股数 50000；第 2 日起价格升至 11 元使 NAV 上升，
+# 第 3 日计划分配额 E_prev/2 高于剩余现金 250000 → 部分现金受限
+op, raw, am = make()
+raw[0, 2:] = 11.0
+op[0, 2:] = 11.0
+r = run(op, raw, am, w=2, entries=[(1, IDX1), (2, IDX1), (3, IDX1)], fund=FUND)
+s = E.summarize_orders(r)
+intended_t = s["intended_allocation_total"]
+actual_t = s["actual_allocation_total"]
+check("P1.7 分配完成率（部分现金受限）：信号覆盖 100% 但分配完成率 <100%，金额加权且 shortfall 可追溯",
+      s["signal_execution_coverage"] == 100.0 and s["capital_blocked_signal_count"] == 0
+      and s["cash_capped_batch_count"] == 1
+      and intended_t > actual_t > 0
+      and near(s["allocation_shortfall"], intended_t - actual_t, 0.02)
+      and near(s["allocation_completion_rate"], actual_t / intended_t, 1e-6)
+      and near(s["allocation_completion_pct"], round(100.0 * actual_t / intended_t, 2))
+      and 0.6 < s["allocation_completion_rate"] < 0.8
+      and actual_t < s["amounts"]["target_amount"] + 1e-6,
+      "intended=%.2f actual=%.2f shortfall=%.2f rate=%.6f pct=%.2f%%" % (
+          intended_t, actual_t, s["allocation_shortfall"], s["allocation_completion_rate"],
+          s["allocation_completion_pct"]))
+
+# 3 完全资金受限批次计入分母（不得从分母剔除）
+op, raw, am = make()
+r = run(op, raw, am, w=1, entries=[(1, IDX1), (2, IDX1)], fund=FUND)
+s = E.summarize_orders(r)
+check("P1.8 分配完成率（含 capital_blocked 批次）：完全受限批次的计划分配额计入分母，shortfall 与之相符",
+      s["capital_blocked_signal_count"] == 1 and s["cash_capped_batch_count"] == 0
+      and s["allocation_completion_rate"] < 0.6
+      and near(s["intended_allocation_total"], 2 * FUND, 1000.0)
+      and near(s["actual_allocation_total"], FUND, 1.0)
+      and near(s["allocation_shortfall"], s["intended_allocation_total"] - s["actual_allocation_total"], 0.02)
+      and near(s["capital_blocked_allocation"], FUND, 1.0),
+      "intended=%.2f actual=%.2f rate=%.6f" % (s["intended_allocation_total"], s["actual_allocation_total"],
+                                                s["allocation_completion_rate"]))
+
+print("\nV95.2.1 ORDER TESTS: %d PASS / %d FAIL" % (len(PASS), len(FAIL)))
 if FAIL:
     for n, dd in FAIL:
         print("  FAILED:", n, dd)

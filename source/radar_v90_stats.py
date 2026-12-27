@@ -2550,7 +2550,7 @@ def main():
         print("executionConstraints failed:", e)
     d["v90"] = {
         "versionInfo": {
-            "programVersion": "v95.2",
+            "programVersion": "v95.2.1",
             "reportVersion": "v90(9)",
             "metricSpecVersion": "v95.3",
             "dataAsOf": d.get("as_of"),
@@ -2571,7 +2571,7 @@ def main():
             "historyDays": T,
             "localStockDays": 384,
             "featureTagsNote": "页面内 v91 / v92 / v93 / v94 / v95 标签为功能引入版本溯源，不代表当前程序版本；"
-                               "当前程序版本统一为 v95.2，对应报告 v90(9)、指标口径 v95.3。",
+                               "当前程序版本统一为 v95.2.1，对应报告 v90(9)、指标口径 v95.3。",
             "changelog": [
                 "v93 P0-1：RS四象限数量N(只)与比例P(%)分列 + 四项程序断言",
                 "v93 P0-2：强势股组合有效样本审计（Rolling/Non-overlap/Event Cluster Bootstrap/年度/Regime/成本/NAV/MDD）",
@@ -2601,6 +2601,8 @@ def main():
                 "v95.2 P0-2：涨跌停参考价改为最近有效未复权收盘（跨停牌前向填充）+ 除权除息日 qfq_prev×复权因子；无可靠参考价标记 LIMIT_REFERENCE_UNAVAILABLE 并保守不成交",
                 "v95.2 P0-3：订单状态拆分 OPEN_POSITION/PENDING_EXIT/UNRESOLVED_EXIT/DATA_END_OPEN（+FILLED/PARTIAL/UNFILLED_BUY），数据末端持仓不再混入未解决退出；unresolvedDaysList 改逐笔记录",
                 "v95.2 P1：逐笔勾稽（股数/金额/未解决与末端市值）+ 逐日 NAV=现金+持仓自检 + 26 项确定性边界单测（test_v95_2_orders.py）",
+                "v95.2.1 P0：DATA_END_OPEN 天数按子状态分别计时（OPEN_POSITION=末日-买入日，PENDING_EXIT=末日-计划退出日），单独输出 openPositionAvgDays/pendingExitAvgDays 与合并均值说明，杜绝负持仓天数",
+                "v95.2.1 P1：新增金额加权 allocation_completion_rate（actual_allocation_total/intended_allocation_total）与占比，与 signal_execution_coverage 并列披露；逐笔勾稽新增天数非负检查 + 31 项确定性单测",
             ],
         },
         "dataIntegrity": {

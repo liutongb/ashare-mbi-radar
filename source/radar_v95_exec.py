@@ -1,5 +1,15 @@
 # -*- coding: utf-8 -*-
-"""v95.2：A股逐笔订单级成交约束模拟（股数 / 现金 / 持仓 / NAV 闭环）。
+"""v95.2.1：A股逐笔订单级成交约束模拟（股数 / 现金 / 持仓 / NAV 闭环）。
+
+v95.2.1 小修复（不改写买卖规则/持有期/参与率/冲击成本）：
+  P0 DATA_END_OPEN 持仓天数口径：OPEN_POSITION 用「数据末日 - 买入日」，
+       PENDING_EXIT 用「数据末日 - 计划退出日」，UNRESOLVED_EXIT 保持独立统计；
+       分别输出 openPositionDaysList / pendingExitDaysList 与对应平均天数，
+       dataEndOpenAvgDays 保留为两子状态合并均值，全部天数 >=0。
+  P1 金额加权分配完成率：intended_allocation_total / actual_allocation_total /
+       allocation_shortfall / allocation_completion_rate（比率）与
+       allocation_completion_pct（百分比）；actual_allocation 指按资金约束后
+       实际分配到批次的金额，不等同于实际成交金额。
 
 相对 v95.1 的变化（GPT 第二轮审查任务书 P0-1/P0-2/P0-3）：
   P0-1 资金受限信号不再静默丢弃：无可用现金时记录 capital_blocked（signal/entry 日、
@@ -209,7 +219,8 @@ def simulate_orders(open_raw, rawc, amt, lim, entries, w, *,
     exec_sig_n = exec_b = 0
     blk_sig_n = blk_b = 0
     cash_capped_b = 0
-    alloc_shortfall = 0.0
+    intended_alloc_total = 0.0   # v95.2.1 P1：所有原始信号批次的计划分配额合计（金额加权分母）
+    actual_alloc_total = 0.0     # v95.2.1 P1：资金约束后实际分配到批次的金额合计（非实际成交金额）
     blk_alloc = 0.0
     ref_bad_buy = 0
     ref_bad_sell = 0
@@ -223,6 +234,9 @@ def simulate_orders(open_raw, rawc, amt, lim, entries, w, *,
                 continue
             intended = E_prev / float(max(1, w))          # 按上日 NAV / w 的计划分配额
             alloc = min(cash, intended)                    # 现金硬约束
+            intended_alloc_total += float(intended)
+            if alloc > 1e-9:
+                actual_alloc_total += float(alloc)
             raw_sig_n += n_idx
             raw_sig_b += 1
             if alloc <= 1e-9:
@@ -245,7 +259,6 @@ def simulate_orders(open_raw, rawc, amt, lim, entries, w, *,
             exec_b += 1
             if alloc < intended - 1e-9:
                 cash_capped_b += 1
-                alloc_shortfall += float(intended - alloc)
             cash -= alloc
             tgt_amt = alloc / max(1, n_idx) / (1.0 + (base_cost if fees else 0.0))
             c = {
@@ -485,7 +498,10 @@ def simulate_orders(open_raw, rawc, amt, lim, entries, w, *,
         "capital_blocked_batch_count": int(blk_b),
         "capital_blocked_allocation": float(blk_alloc),
         "cash_capped_batch_count": int(cash_capped_b),
-        "allocation_shortfall": float(alloc_shortfall),
+        "intended_allocation_total": float(intended_alloc_total),
+        "actual_allocation_total": float(actual_alloc_total),
+        "allocation_shortfall": float(max(0.0, intended_alloc_total - actual_alloc_total)),
+        "allocation_completion_rate": float(actual_alloc_total / intended_alloc_total) if intended_alloc_total > 0 else 0.0,
         "limit_ref_unavailable_buy": int(ref_bad_buy),
         "limit_ref_unavailable_sell": int(ref_bad_sell),
     }
@@ -493,6 +509,8 @@ def simulate_orders(open_raw, rawc, amt, lim, entries, w, *,
     orders_out = []
     unres_days = []
     deo_days = []
+    op_days = []       # v95.2.1 P0：OPEN_POSITION 持仓天数（数据末日 - 买入日）
+    pe_days = []       # v95.2.1 P0：PENDING_EXIT 等待天数（数据末日 - 计划退出日）
     delay_days = []
     impact_bp_list = []
     turnover_list = []
@@ -549,7 +567,15 @@ def simulate_orders(open_raw, rawc, amt, lim, entries, w, *,
         for k in np.where(unres)[0]:
             unres_days.append(int(T - 1 - c["exit_start"]))
         for k in np.where(de_open)[0]:
-            deo_days.append(int(T - 1 - c["exit_start"]))
+            # v95.2.1 P0：按子状态分别计时，OPEN_POSITION 不得使用未来计划退出日，所有天数 >=0
+            if T - 1 < c["exit_start"]:
+                d_op = int(T - 1 - c["je"])
+                op_days.append(d_op)
+                deo_days.append(d_op)
+            else:
+                d_pe = int(T - 1 - c["exit_start"])
+                pe_days.append(d_pe)
+                deo_days.append(d_pe)
         for k in np.where(delayed)[0]:
             delay_days.append(int(c["exit_day"][k] - c["exit_start"]))
         # 冲击成本（占分配资金 bp）：买入冲击 + 卖出冲击
@@ -609,7 +635,11 @@ def simulate_orders(open_raw, rawc, amt, lim, entries, w, *,
                     "unresolved_days": int(T - 1 - c["exit_start"]) if status == "unresolved_exit" else None,
                     "data_end_open_shares": int(rem_k if status == "data_end_open" else 0),
                     "data_end_open_market_value": round(float(mv_end[k]), 2) if status == "data_end_open" else 0.0,
-                    "data_end_open_days": int(T - 1 - c["exit_start"]) if status == "data_end_open" else None,
+                    "data_end_open_days": (
+                        int(T - 1 - c["je"]) if phase == "open_position" else int(T - 1 - c["exit_start"])
+                    ) if status == "data_end_open" else None,
+                    "open_position_days": int(T - 1 - c["je"]) if phase == "open_position" else None,
+                    "pending_exit_days": int(T - 1 - c["exit_start"]) if phase == "pending_exit" else None,
                     "mark_price_end": mark_end,
                     "n_sell_days": int(len(c["sell_days"][k])) if c["sell_days"] is not None else 0,
                     "sell_days": c["sell_days"][k] if c["sell_days"] is not None else [],
@@ -660,6 +690,8 @@ def simulate_orders(open_raw, rawc, amt, lim, entries, w, *,
         "tPlus1Violations": int(t1_viol),
         "unresolvedDaysList": unres_days,
         "dataEndOpenDaysList": deo_days,
+        "openPositionDaysList": op_days,
+        "pendingExitDaysList": pe_days,
         "delayDaysList": delay_days,
         "impactBpList": impact_bp_list,
         "turnoverList": turnover_list,
@@ -760,6 +792,11 @@ def summarize_orders(res):
         "capital_blocked_batch_count": int(agg["capital_blocked_batch_count"]),
         "cash_capped_batch_count": int(agg["cash_capped_batch_count"]),
         "allocation_shortfall": round(float(agg["allocation_shortfall"]), 2),
+        # ---- v95.2.1 P1：金额加权分配完成率（实际分配金额 / 计划分配金额，非批次百分比简单平均） ----
+        "intended_allocation_total": round(float(agg["intended_allocation_total"]), 2),
+        "actual_allocation_total": round(float(agg["actual_allocation_total"]), 2),
+        "allocation_completion_rate": round(float(agg["allocation_completion_rate"]), 6),
+        "allocation_completion_pct": rate_pct(agg["actual_allocation_total"], agg["intended_allocation_total"]),
         # ---- 辅助 ----
         "unresolved_exit_rate_of_bought": rate_pct(unres_cnt, bought_n),
         "data_end_open_rate": rate_pct(deo_cnt, tgt),
@@ -773,9 +810,19 @@ def summarize_orders(res):
         "dataEndOpenCount": deo_cnt,
         "pending_exit_count": int(agg["pending_exit_cnt"]),
         "open_position_count": int(agg["open_position_cnt"]),
+        # v95.2.1 P0：OPEN_POSITION 与 PENDING_EXIT 分开计时，全部 >=0；合并均值注明范围
+        "openPositionAvgDays": round(float(np.mean(res["openPositionDaysList"])) if res["openPositionDaysList"] else 0.0, 1),
+        "pendingExitAvgDays": round(float(np.mean(res["pendingExitDaysList"])) if res["pendingExitDaysList"] else 0.0, 1),
         "dataEndOpenAvgDays": round(float(np.mean(res["dataEndOpenDaysList"])) if res["dataEndOpenDaysList"] else 0.0, 1),
+        "dataEndOpenAvgDaysScope": "open_position（数据末日-买入日）与 pending_exit（数据末日-计划退出日）两子状态合并均值，均非负",
         "dataEndOpenValuePct": round(float(np.mean(res["dataEndOpenValueList"])) if res["dataEndOpenValueList"] else 0.0, 3),
+        "dataEndOpenValuePctDenominator": "逐批「末端持仓市值 / 该批实际分配额」的均值（与 data_end_open_rate 的订单数分母、dataEndOpenMarketValuePctOfNav 的期末 NAV 分母不同，不得混用）",
         "dataEndOpenMarketValue": round(float(agg["data_end_open_market_value"]), 2),
+        "dataEndOpenMarketValuePctOfNav": round(
+            100.0 * float(agg["data_end_open_market_value"]) / max(1e-9, float(res["nav"][-1])), 3),
+        "unresolvedMarketValuePctOfNav": round(
+            100.0 * float(agg["unresolved_market_value"]) / max(1e-9, float(res["nav"][-1])), 3),
+        "endingNav": round(float(res["nav"][-1]), 2),
         # ---- v95.2 P0-2：涨跌停参考价 ----
         "limit_ref_unavailable_buy": int(agg["limit_ref_unavailable_buy"]),
         "limit_ref_unavailable_sell": int(agg["limit_ref_unavailable_sell"]),
@@ -807,7 +854,9 @@ def _order_reconciliation(orders):
     """v95.2 P1：逐笔订单勾稽报告（股数 / 金额 / 未解决市值 / 数据末端持仓市值）。"""
     tol = 0.02
     viol = {"shares_identity": 0, "negative_remaining": 0, "buy_amount": 0,
-            "sell_amount": 0, "unresolved_mv": 0, "data_end_open_mv": 0}
+            "sell_amount": 0, "unresolved_mv": 0, "data_end_open_mv": 0,
+            "negative_open_position_days": 0, "negative_pending_exit_days": 0,
+            "negative_data_end_open_days": 0}
     for o in orders:
         bs, ss, rem = o["filled_buy_shares"], o["filled_sell_shares"], o["remaining_shares"]
         if bs - ss != rem:
@@ -824,6 +873,13 @@ def _order_reconciliation(orders):
             viol["unresolved_mv"] += 1
         if abs(o["data_end_open_market_value"] - o["data_end_open_shares"] * o["mark_price_end"]) > tol:
             viol["data_end_open_mv"] += 1
+        # v95.2.1 P0：持仓天数非负（OPEN_POSITION / PENDING_EXIT 分开口径）
+        if o.get("open_position_days") is not None and o["open_position_days"] < 0:
+            viol["negative_open_position_days"] += 1
+        if o.get("pending_exit_days") is not None and o["pending_exit_days"] < 0:
+            viol["negative_pending_exit_days"] += 1
+        if o.get("data_end_open_days") is not None and o["data_end_open_days"] < 0:
+            viol["negative_data_end_open_days"] += 1
     return {
         "orders_checked": len(orders),
         "tolerance_abs": tol,
@@ -836,6 +892,7 @@ def _order_reconciliation(orders):
             "sell_amount = Σ 每个卖出日 成交股数 × 实际卖出成交价（含卖出冲击）",
             "unresolved_market_value = unresolved_shares × 期末盯市价（未复权收盘前向填充）",
             "data_end_open_market_value = data_end_open_shares × 期末盯市价",
+            "open_position_days >= 0（数据末日-买入日）、pending_exit_days >= 0（数据末日-计划退出日）、data_end_open_days >= 0",
         ],
     }
 
@@ -900,7 +957,7 @@ def build_execution_constraints(d, h, R_dir=None):
 
     res = {
         "available": True,
-        "simulatorVersion": "v95.2-order-state-machine",
+        "simulatorVersion": "v95.2.1-order-state-machine",
         "holds": {},
         "metricDefinitions": {
             "buy_order_fill_rate": "买入订单数量成交率 = 有任一买入成交的订单数 / 已创建买入订单数 targets（不含无现金未创建订单的信号）",
@@ -933,6 +990,9 @@ def build_execution_constraints(d, h, R_dir=None):
             "capitalBlocked": "无可用现金（alloc<=0）时不再静默丢弃信号：记录 capital_blocked（signal/entry 日、target_stocks、available_cash、intended_allocation、blocked_allocation、blocked_stock_count、reason），"
                               "单列 raw_signal_count / executable_signal_count / capital_blocked_signal_count / signal_execution_coverage / capital_blocked_allocation；"
                               "资金受限信号不进入六项成交率分母，单独以信号执行覆盖率披露；现金被部分占用时按可用现金缩减分配额并记录 allocation_shortfall",
+            "allocationCompletion": "v95.2.1 P1：按金额加权计算 allocation_completion_rate = actual_allocation_total / intended_allocation_total（百分比见 allocation_completion_pct），"
+                                    "intended_allocation_total 为全部原始信号批次的计划分配额合计（含完全资金受限批次），actual_allocation_total 为按资金约束后实际分配到批次的金额合计（=Σalloc），"
+                                    "不等同于实际成交金额 buy_amount；allocation_shortfall = intended - actual；与 signal_execution_coverage（订单数覆盖率）并列披露，不得把 100% 信号覆盖误读为 100% 资金分配完成",
             "tPlus1": "买入 je 日未复权开盘、最早卖出 je+w 未复权收盘（w≥5），逐笔满足 T+1",
             "limitUpBuy": "未复权开盘价 ≥ round(参考价×(1+涨跌幅限制),2) 时无法买入（日线代理）",
             "limitDownSell": "卖出日未复权收盘 ≤ 跌停价时无法卖出（日线跌停不可卖代理，非真实盘口排队）；最多顺延 %d 个交易日，仍卖不完则剩余股数标记 UNRESOLVED_EXIT" % MAX_SELL_DELAY,
@@ -947,6 +1007,9 @@ def build_execution_constraints(d, h, R_dir=None):
                               "仅指已到退出日且超过最大顺延窗口仍未卖完的订单",
             "dataEndOpen": "DATA_END_OPEN = 数据结束时仍持有、但尚未超过最大顺延窗口（细分 open_position 尚未到退出日 / pending_exit 已到期仍在顺延窗口内）；"
                            "不虚构卖出价、期末按有效未复权收盘盯市，不计入 UNRESOLVED_EXIT，不混入未解决退出率",
+            "dataEndOpenDays": "v95.2.1 P0：OPEN_POSITION 持续天数=数据末日-买入日，PENDING_EXIT 等待天数=数据末日-计划退出日，UNRESOLVED_EXIT 独立按数据末日-计划退出日统计；"
+                               "分别输出 openPositionDaysList/openPositionAvgDays 与 pendingExitDaysList/pendingExitAvgDays，dataEndOpenAvgDays 为两子状态合并均值（均非负，不使用未来退出日计算 OPEN_POSITION 天数）；"
+                               "数据末端持仓数量/市值占比（dataEndOpenValuePct 为批次分配额分母、dataEndOpenMarketValuePctOfNav 为期末 NAV 分母、data_end_open_rate 为订单数分母）分开披露不得混用",
             "suspension": "未复权收盘缺失或成交额≤0 视为停牌（无成交），禁止买入/卖出；卖出延迟窗口按交易日历顺延",
             "executionPrice": "买入=推导的未复权 open（qfq_open × 同日 raw_close/qfq_close，非交易所原始 open，除权日需抽样核对）；卖出=raw_close.npy 未复权收盘；qfq 仅用于信号",
             "priceReturnBasis": "成交与持仓收益按未复权价格计算，不含现金分红再投资；严格总收益口径仍待接入",
@@ -1095,6 +1158,7 @@ def build_execution_constraints(d, h, R_dir=None):
                   "remaining_shares", "remaining_sell_shares", "sell_fill_ratio", "sell_days",
                   "unresolved_shares", "unresolved_market_value", "unresolved_days",
                   "data_end_open_shares", "data_end_open_market_value", "data_end_open_days",
+                  "open_position_days", "pending_exit_days",
                   "mark_price_end", "holdingDays", "tPlus1Ok")
 
         def slim(o):
@@ -1139,8 +1203,9 @@ def build_execution_constraints(d, h, R_dir=None):
                       "sell_days_multi_count": len(multi),
                       "partial_sell_orders": sum(1 for o in orders if 0 < o["filled_sell_shares"] < o["filled_buy_shares"]),
                       "capital_blocked_batches": len(cb_rows),
-                      "note": "逐笔样本取自 v95.2 逐笔订单状态机（整手、双向1%参与上限、逐日冲击成本、停牌/除权参考价、资金受限信号记录）；"
-                              "卖出日价格=未复权收盘×(1-冲击)，买入价=推导未复权开盘价×(1+冲击)；DATA_END_OPEN 与 UNRESOLVED_EXIT 分开"},
+                      "note": "逐笔样本取自 v95.2.1 逐笔订单状态机（整手、双向1%参与上限、逐日冲击成本、停牌/除权参考价、资金受限信号记录）；"
+                              "卖出日价格=未复权收盘×(1-冲击)，买入价=推导未复权开盘价×(1+冲击)；DATA_END_OPEN 与 UNRESOLVED_EXIT 分开，"
+                              "open_position_days=数据末日-买入日、pending_exit_days=数据末日-计划退出日，均无负数"},
             "buySamples": [slim(o) for o in buy_samples],
             "sellSamples": [slim(o) for o in sell_samples],
             "unresolvedSamples": [slim(o) for o in unres_samples],

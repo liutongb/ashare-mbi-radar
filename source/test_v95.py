@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""v95.2 自动化验收：订单状态机边界（资金受限信号 / 复牌参考价 / DATA_END_OPEN 拆分）/
+"""v95.2.1 自动化验收：订单状态机边界（资金受限信号 / 复牌参考价 / DATA_END_OPEN 拆分 /
+DATA_END_OPEN 天数口径修复 / 金额加权分配完成率）/
 六项成交率分母明细 / 逐笔与逐日勾稽 / PIT 与有效价 / 日期驱动独立样本 / 复权随机样本 / 交付一致性。
 所有断言打印实际值；回归 v93/v94/v95/v95.1 核心项。"""
 import io
@@ -37,9 +38,9 @@ samples = json.load(io.open(SAMPLES, encoding="utf-8"))
 
 # ---------- 版本 ----------
 vi = V["versionInfo"]
-check("版本 v95.2 / v90(9) / v95.3",
-      vi["programVersion"] == "v95.2" and vi["reportVersion"] == "v90(9)"
-      and vi["metricSpecVersion"] == "v95.3" and "版本与口径（v95.2）" in html,
+check("版本 v95.2.1 / v90(9) / v95.3",
+      vi["programVersion"] == "v95.2.1" and vi["reportVersion"] == "v90(9)"
+      and vi["metricSpecVersion"] == "v95.3" and "版本与口径（v95.2.1）" in html,
       "%s / %s / %s" % (vi["programVersion"], vi["reportVersion"], vi["metricSpecVersion"]))
 check("五个时间字段 ISO8601 Asia/Shanghai",
       vi["timezone"] == "Asia/Shanghai"
@@ -50,7 +51,7 @@ check("五个时间字段 ISO8601 Asia/Shanghai",
 
 # ---------- 确定性订单状态机测试（v95.1 回归 + v95.2 新增） ----------
 for _fn, _tag, _cnt in (("test_v95_1_orders.py", "v95.1 回归 10 场景（18 断言）", 18),
-                        ("test_v95_2_orders.py", "v95.2 边界 26 断言（P0-1/P0-2/P0-3/P1 勾稽）", 26)):
+                        ("test_v95_2_orders.py", "v95.2/v95.2.1 边界 31 断言（P0-1/P0-2/P0-3/P1 勾稽/天数口径/分配完成率）", 31)):
     _r = subprocess.run([sys.executable, os.path.join(RADAR, _fn)],
                         stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     _out = _r.stdout.decode("utf-8", "replace")
@@ -63,10 +64,10 @@ SC = ("ideal", "with_fees", "limit_suspension", "liquidity_impact", "full_realis
 M6 = ("buy_order_fill_rate", "buy_amount_fill_rate", "sell_order_fill_rate",
       "sell_amount_fill_rate", "full_exit_rate", "unresolved_exit_rate")
 SK = ("filled", "partial", "unfilled_buy", "unresolved_exit", "data_end_open")
-check("五档情景 × 三持有期齐全且为 v95.2 订单状态机",
+check("五档情景 × 三持有期齐全且为 v95.2.1 订单状态机",
       ec["available"] and set(ec["holds"]) == {"5", "20", "60"}
       and all(set(v) == set(SC) for v in ec["holds"].values())
-      and ec.get("simulatorVersion") == "v95.2-order-state-machine")
+      and ec.get("simulatorVersion") == "v95.2.1-order-state-machine")
 check("六项成交率字段齐全且数值合法（0~100，含卖出端）",
       all(all(k in v[s] and 0 <= v[s][k] <= 100 for k in M6) for v in ec["holds"].values() for s in SC)
       and all("unfilledRatePct" not in v[s] for v in ec["holds"].values() for s in SC),
@@ -127,6 +128,21 @@ check("P0-1 现金被部分占用时记录缩减批次与缩减额",
           ec["holds"]["5"]["full_realistic"]["allocation_shortfall"],
           ec["holds"]["20"]["full_realistic"]["cash_capped_batch_count"],
           ec["holds"]["20"]["full_realistic"]["allocation_shortfall"]))
+check("v95.2.1 P1 金额加权分配完成率：分子分母可追溯、与信号覆盖率并列展示且定义明确",
+      all(abs(v[s]["intended_allocation_total"] - v[s]["actual_allocation_total"] - v[s]["allocation_shortfall"]) < 0.05
+          and abs(v[s]["allocation_completion_rate"]
+                  - v[s]["actual_allocation_total"] / v[s]["intended_allocation_total"]) < 1e-6
+          and abs(v[s]["allocation_completion_pct"]
+                  - round(100.0 * v[s]["actual_allocation_total"] / v[s]["intended_allocation_total"], 2)) < 0.011
+          for v in ec["holds"].values() for s in SC)
+      and "金额加权" in ec["assumptions"]["allocationCompletion"]
+      and "不等同于实际成交金额" in ec["assumptions"]["allocationCompletion"]
+      and "分配完成率" in html and "信号执行覆盖率" in html
+      and ec["holds"]["20"]["full_realistic"]["allocation_completion_pct"] < 100.0
+      and ec["holds"]["5"]["full_realistic"]["allocation_completion_pct"] < ec["holds"]["20"]["full_realistic"]["allocation_completion_pct"],
+      {w: {"cov": v["full_realistic"]["signal_execution_coverage"],
+           "alloc_pct": v["full_realistic"]["allocation_completion_pct"],
+           "shortfall": v["full_realistic"]["allocation_shortfall"]} for w, v in ec["holds"].items()})
 
 # ---------- P0-2 涨跌停参考价 ----------
 check("P0-2 参考价口径（prec / 最近有效未复权收盘 / 除权日 qfq×因子 / 不可用标记）写入 assumptions",
@@ -162,6 +178,23 @@ check("P0-3 DATA_END_OPEN 与 UNRESOLVED_EXIT 分开：pending/open 计数相加
        ("unresolvedExitCount", "unresolvedAvgDays", "unresolvedValuePct", "unresolved_exit_rate",
         "dataEndOpenCount", "dataEndOpenAvgDays", "dataEndOpenValuePct", "data_end_open_rate",
         "pending_exit_count", "open_position_count")})
+check("v95.2.1 P0 DATA_END_OPEN 天数非负且按 OPEN_POSITION(末日-买入日)/PENDING_EXIT(末日-退出起点) 分列",
+      all(min(v[s]["openPositionAvgDays"], v[s]["pendingExitAvgDays"], v[s]["dataEndOpenAvgDays"]) >= 0
+          and "合并均值" in v[s]["dataEndOpenAvgDaysScope"]
+          and "分母" in v[s]["dataEndOpenValuePctDenominator"]
+          and v[s]["dataEndOpenMarketValuePctOfNav"] >= 0
+          and v[s]["endingNav"] > 0 for v in ec["holds"].values() for s in SC)
+      and "OPEN_POSITION 持续天数=数据末日-买入日" in ec["assumptions"]["dataEndOpenDays"]
+      and "PENDING_EXIT 等待天数=数据末日-计划退出日" in ec["assumptions"]["dataEndOpenDays"]
+      and (ec.get("orderReconciliation") or {}).get("violations", {}).get("negative_open_position_days") == 0
+      and (ec.get("orderReconciliation") or {}).get("violations", {}).get("negative_pending_exit_days") == 0
+      and (ec.get("orderReconciliation") or {}).get("violations", {}).get("negative_data_end_open_days") == 0
+      and "openPositionAvgDays" in html and "pendingExitAvgDays" in html
+      and "open_position 平均" in html and "pending_exit 平均" in html,
+      {w: {"op": v["full_realistic"]["openPositionAvgDays"],
+           "pe": v["full_realistic"]["pendingExitAvgDays"],
+           "deo": v["full_realistic"]["dataEndOpenAvgDays"],
+           "navPct": v["full_realistic"]["dataEndOpenMarketValuePctOfNav"]} for w, v in ec["holds"].items()})
 check("P0-3 状态定义含 OPEN_POSITION/PENDING_EXIT/UNRESOLVED_EXIT/DATA_END_OPEN/FILLED/PARTIAL/UNFILLED_BUY",
       set(("OPEN_POSITION", "PENDING_EXIT", "UNRESOLVED_EXIT", "DATA_END_OPEN",
            "FILLED", "PARTIAL", "UNFILLED_BUY")) <= set(ec["statusDefinitions"].keys())
@@ -225,6 +258,7 @@ check("逐笔样本字段齐全（股数/金额/剩余/未解决与末端持仓�
                                "remaining_sell_shares", "buy_amount", "sell_amount", "buy_fill_ratio",
                                "sell_fill_ratio", "unresolved_shares", "unresolved_market_value",
                                "data_end_open_shares", "data_end_open_market_value", "open_phase",
+                               "open_position_days", "pending_exit_days", "data_end_open_days",
                                "mark_price_end", "sell_days"))
           for x in (samples["buySamples"] + samples["sellSamples"] + samples["unresolvedSamples"]
                     + samples["dataEndOpenSamples"])))
@@ -343,7 +377,8 @@ check("已改称「时间顺序样本外观察」且显式标注非完整 Walk-f
 
 # ---------- 交付一致性 ----------
 cons = json.load(io.open(BUNDLE + r"\v95_2_consistency_report.json", encoding="utf-8"))
-check("交付包一致性校验全部通过", cons["allPass"] and cons["nPass"] == cons["nTotal"] and cons["nTotal"] >= 15,
+check("交付包一致性校验全部通过", cons["allPass"] and cons["nPass"] == cons["nTotal"] and cons["nTotal"] >= 20
+      and cons["version"] == "v95.2.1",
       "%d/%d" % (cons["nPass"], cons["nTotal"]))
 readme = io.open(BUNDLE + r"\README.md", encoding="utf-8").read()
 mdtext = io.open(BUNDLE + r"\v95_2_report.md", encoding="utf-8").read()
@@ -351,15 +386,17 @@ check("README 由 JSON 自动生成且区分理想与全约束 MDD",
       "自动生成" in readme and ("**NAV MDD %.2f%%**" % ec["holds"]["20"]["full_realistic"]["mddPct"]) in readme
       and ("%.2f%%" % ec["holds"]["20"]["ideal"]["mddPct"]) in readme
       and "v95_1_pit_diff.csv" in readme and "source/" in readme
-      and "信号执行覆盖率" in readme and "DATA_END_OPEN" in readme
+      and "信号执行覆盖率" in readme and "分配完成率" in readme and "DATA_END_OPEN" in readme
+      and "open_position 平均" in readme and "全部非负" in readme
       and "LIMIT_REFERENCE_UNAVAILABLE" in readme,
       "ideal=%.2f%% full=%.2f%%" % (ec["holds"]["20"]["ideal"]["mddPct"], ec["holds"]["20"]["full_realistic"]["mddPct"]))
 check("Markdown 全文自动生成且含六项成交率/分母明细/状态拆分/对账/独立样本",
-      "v95.2 统计全文" in mdtext and "买入订单数量成交率" in mdtext and "未解决退出率" in mdtext
+      "v95.2.1 统计全文" in mdtext and "买入订单数量成交率" in mdtext and "未解决退出率" in mdtext
+      and "分配完成率" in mdtext and "OPEN_POSITION = 数据末日 - 买入日" in mdtext
       and "分母定义" in mdtext and "DATA_END_OPEN" in mdtext and "LIMIT_REFERENCE_UNAVAILABLE" in mdtext
       and "832" in mdtext and "时间顺序样本外观察" in mdtext and "seed=20261227" in mdtext,
       "md_len=%d" % len(mdtext))
-check("交付包源码清单含 v95.2 订单模拟器与两套订单单测",
+check("交付包源码清单含 v95.2.1 订单模拟器与两套订单单测",
       all(os.path.isfile(os.path.join(BUNDLE, "source", fn)) for fn in
           ("radar_v95_exec.py", "radar_v90_stats.py", "radar_ind_v2.py", "_v95_audit.py",
            "test_v95_1_orders.py", "test_v95_2_orders.py", "test_v95.py")),
@@ -378,10 +415,10 @@ check("回归：背离 FDR 17组 q≤0.05 为0", fdr["nTests"] == 17 and fdr["nS
 dc = V["thrust"]["decoupled"]
 check("回归：Swing Timing 三模块解耦", set(dc.keys()) >= {"resonance", "swingRecovery", "confirmedThrust"})
 check("回归：Chart.js 动画关闭", "Chart.defaults.animation = false" in html)
-check("回归：HTML 含 v95.2 新表字段与口径（六项成交率分母/覆盖率/状态拆分/参考价/重叠检查）",
+check("回归：HTML 含 v95.2.1 新表字段与口径（六项成交率分母/覆盖率/分配完成率/状态拆分/参考价/重叠检查）",
       "买入订单数量成交率" in html and "overlap_check" in html and "时间顺序样本外观察" in html
       and "v95ReconTbl" in html and "数据末端持仓率" in html and "信号执行覆盖率" in html
-      and "分母明细" in html and "LIMIT_REFERENCE_UNAVAILABLE" in html)
+      and "分配完成率" in html and "分母明细" in html and "LIMIT_REFERENCE_UNAVAILABLE" in html)
 
 print("\nRESULT %d PASS / %d FAIL" % (len(PASS), len(FAIL)))
 if FAIL:

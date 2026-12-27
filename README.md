@@ -1,43 +1,43 @@
-# A股量化择时雷达监控 · v90(9) / 程序 v95.2（订单状态机边界与执行覆盖率修复）
+# A股量化择时雷达监控 · v90(9) / 程序 v95.2.1（DATA_END_OPEN 时间口径与分配完成率修复）
 
-本目录用于外部审查（例如 GPT）。v95.2 按第二轮任务书只修订单状态机边界与统计边界：
-**资金受限信号记录（P0-1）、停牌/除权复牌涨跌停参考价（P0-2）、DATA_END_OPEN 与 UNRESOLVED_EXIT 拆分（P0-3）**，
-并补充六项成交率分母明细、逐笔勾稽与逐日 NAV 自检。不扩展市场指标，不改变选股信号定义。**本轮不重出 PDF**，
-仓库内 PDF 保留为 v95 基线。
+本目录用于外部审查（例如 GPT）。v95.2 修复订单状态机三个边界（资金受限信号、停牌/除权复牌参考价、DATA_END_OPEN 拆分）；
+**v95.2.1 只修 DATA_END_OPEN 持仓天数口径（P0）并补金额加权分配完成率（P1）**，不重写订单模拟器，不改选股信号、
+买卖规则、持有期、成交额参与率与冲击成本参数。**本轮不重出 PDF，不推送线上页面**，仓库内 PDF 保留为 v95 基线。
 
 ## 版本口径
-- 程序版本：v95.2
+- 程序版本：v95.2.1
 - 报告版本：v90(9)
 - 指标口径：v95.3
 - 数据截至（data_as_of）：2026-12-25
-- 报告生成（report_generated_at）：2026-12-27T23:29:31+08:00
+- 报告生成（report_generated_at）：2026-12-27T23:39:41+08:00
 - 时区：Asia/Shanghai（ISO 8601）
 - 数据可信度标记：SURVIVORSHIP_BIAS_NOT_RESOLVED / CORPORATE_ACTION_TOTAL_RETURN_NOT_RESOLVED
 
 ## 文件清单
 1. `README.md`：本文件（全部数字由 summary JSON 自动生成）
-2. `v95_2_report.md`：v95.2 统计全文（由 JSON 自动生成，替代本轮 PDF）
-3. `v90_summary.json`：后端关键统计截面 + `v95_2_metrics`
+2. `v95_2_report.md`：v95.2.1 统计全文（由 JSON 自动生成，替代本轮 PDF）
+3. `v90_summary.json`：后端关键统计截面 + `v95_2_metrics`（含 v95.2.1 新增天数与分配完成率字段）
 4. `v95_audit_report.json`：PIT 逐日审计 + 有效价格审计 + MA250/PIT 对账 + 复权分层（目的性+随机）
 5. `v95_1_pit_diff.csv`：MA250/PIT 逐股差异清单（1203 行，审计数据未变）
 6. `v95_2_trade_samples.json`：逐笔买入/卖出/未解决退出/数据末端持仓样本 + 资金受限批次 + 逐笔勾稽（w=5/20 full_realistic）
 7. `v95_2_consistency_report.json`：README/Markdown/JSON/CSV 关键数字自动一致性校验
 8. `source/`：本轮完整源码与测试（radar_v95_exec.py / _v95_audit.py / radar_v90_stats.py / radar_ind_v2.py / radar_update*.py / test_v95_1_orders.py / test_v95_2_orders.py / test_v95.py）
-9. `A股量化择时雷达监控_2026-12-25_v90.pdf`：**v95 基线 PDF，本轮未重出**（v95.2 数字以 JSON/Markdown 为准）
+9. `A股量化择时雷达监控_2026-12-25_v90.pdf`：**v95 基线 PDF，本轮未重出**（v95.2.1 数字以 JSON/Markdown 为准）
 
-## v95.2 核心结果（自动生成，勿手工改数）
+## v95.2.1 核心结果（自动生成，勿手工改数）
 - **P0-1 资金受限信号**：无可用现金时不再静默丢弃，记录 capital_blocked（signal/entry 日、target_stocks、available_cash、intended_allocation、blocked_allocation、blocked_stock_count、reason）。
   20 日全约束：原始信号 18,288 = 可执行 18,288 + 资金受限 0；信号执行覆盖率 100.00%；资金受限分配额 0.00 元。
   现金被部分占用（分配额按可用现金缩减）批次：5日 114/129（缩减 322,540,209.41 元）、20日 10/114（缩减 3,353,635.30 元）、60日 0/74。
   退出窗口超出数据末端而剔除的信号批次：5日 6、20日 21、60日 61。
+  **v95.2.1 P1 金额加权分配完成率**：20日计划分配额 477,000,977.98 元 / 实际分配额 473,647,342.67 元 / 缩减 3,353,635.30 元 → 完成率 99.30%（比率 0.992969）；5日完成率 84.78%（缩减 322,540,209.41 元）；60日 100.00%。actual_allocation 为按资金约束后实际分配到批次的金额，不等同于成交金额；100% 信号执行覆盖率不代表 100% 资金分配完成。
 - **P0-2 涨跌停参考价**：最近有效未复权收盘前向填充（跨停牌）+ 除权除息日 qfq_prev×复权因子 + prec 优先；无可靠参考价标记 LIMIT_REFERENCE_UNAVAILABLE 并保守不成交。
   20 日全约束：参考价不可用拒绝买入 0 次、卖出跳过 0 次。
-- **P0-3 状态拆分**：20 日全约束状态计数 filled=17444 / partial=0 / unfilled_buy=787 / unresolved_exit=14 / data_end_open=43 / targets=18288；UNRESOLVED_EXIT 14 只（平均 21.4 日，市值占批次 0.08%）；DATA_END_OPEN 43 只（pending_exit 43 / open_position 0，平均 0.0 日，市值占批次 0.30%）。数据末端持仓不虚构卖出价、不计入未解决退出率；unresolvedDaysList 逐笔记录。
+- **P0-3 状态拆分与 v95.2.1 P0 天数口径**：20 日全约束状态计数 filled=17444 / partial=0 / unfilled_buy=787 / unresolved_exit=14 / data_end_open=43 / targets=18288；UNRESOLVED_EXIT 14 只（平均 21.4 日，市值占批次 0.08%）；DATA_END_OPEN 43 只（pending_exit 43 / open_position 0，open_position 平均 0.0 日 [末日-买入日]、pending_exit 平均 0.0 日 [末日-计划退出日]、合并平均 0.0 日，全部非负）。三个分母分开：订单数占比 0.24%、逐批市值占比 0.299%、占期末 NAV 1.684%（不得混用）。数据末端持仓不虚构卖出价/卖出日、不计入未解决退出率；unresolvedDaysList / openPositionDaysList / pendingExitDaysList 均逐笔记录。
 - **六项成交率（20 日全约束，各自分母不同，必须看分母）**：买入订单数量 95.70% / 买入金额 91.27% / 卖出订单数量 99.67% / 卖出数量 99.54% / 完整平仓 99.67% / 未解决退出 0.08%；数据末端持仓率 0.24%。
   成交率分母明细：买入订单数量分子 17501.0 / 分母 18288.0；买入金额分子 432314844.2352 / 分母 473647342.6706；卖出订单分子 17444.0 / 分母 17501.0；卖出数量分子 35849100.0 / 分母 36013900.0；完整平仓分子 17444.0 / 分母 17501.0（excluded_count=57）；未解决退出分子 14.0 / 分母 18288.0（excluded_count=43）。旧 fillRatePct 95.70% 仅作对照。
-- **逐笔勾稽与逐日 NAV**：订单勾稽 39,178 笔，违规 {"shares_identity": 0, "negative_remaining": 0, "buy_amount": 0, "sell_amount": 0, "unresolved_mv": 0, "data_end_open_mv": 0}，allPass=True；20 日全约束 NAV=现金+持仓 True（134 个交易日，最大残差 0.0，最小现金 3,093,288.41，现金非负=True）。
+- **逐笔勾稽与逐日 NAV**：订单勾稽 39,178 笔，违规 {"shares_identity": 0, "negative_remaining": 0, "buy_amount": 0, "sell_amount": 0, "unresolved_mv": 0, "data_end_open_mv": 0, "negative_open_position_days": 0, "negative_pending_exit_days": 0, "negative_data_end_open_days": 0}，allPass=True；20 日全约束 NAV=现金+持仓 True（134 个交易日，最大残差 0.0，最小现金 3,093,288.41，现金非负=True）。
 - **情景结果（20 日）**：理想成交信号均值 -4.26%、NAV MDD -26.57%；全约束信号均值 -4.51%、NAV 总收益 -24.40%、**NAV MDD -27.22%**（两者不得混用）；5 日全约束 MDD -36.34%、60 日 -8.93%。
-- **确定性边界单测**：`test_v95_2_orders.py` 26 项断言（P0-1 六场景 / P0-2 七场景 / P0-3 状态与逐笔天数 / 逐笔与逐日勾稽）；`test_v95_1_orders.py` 回归 18 项（场景 8 随状态拆分更新为 DATA_END_OPEN）。
+- **确定性边界单测**：`test_v95_2_orders.py` 31 项断言（P0-1 六场景 / P0-2 七场景 / P0-3 状态与逐笔天数含 OPEN_POSITION+PENDING_EXIT 并存 / 逐笔与逐日勾稽 / v95.2.1 分配完成率三场景）；`test_v95_1_orders.py` 回归 18 项（场景 8 随状态拆分更新为 DATA_END_OPEN）。
 - **P1 有效价格**：统一 `isfinite & >0`；缓存 qfq 收盘 NaN 21915 / Inf 0 / 零 0 / 负 0。
 - **MA250/PIT 对账**：MA250 有效 4,717 只，PIT 有效 3,514 只，差异 1,203 只 = 成交额缺失且未复权收盘存在 832 只 + 成交额缺失且未复权收盘亦缺失 371 只 + 成交额=0 0 只 + 其他 0 只；旧累计口径多算 308 只。逐股清单见 `v95_1_pit_diff.csv`。
 - **独立样本**：日期驱动选择（建仓日严格晚于上一笔退出日，且信号间隔≥max(20,w)）；N=7/6/2（5/20/60 日），重叠违规 0/0/0；5 日 CI [-6.84%, 4.11%]，20 日 CI [-4.53%, 0.79%]，N≤10 全标记探索性。
