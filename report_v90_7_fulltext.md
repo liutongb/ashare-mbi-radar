@@ -1748,7 +1748,7 @@ Risk Safety 乘数为研究参数，不可写死为实盘仓位；有效子样�
 ## 第 18 页
 
 版本与口径（v95 P1-4）：程序版本 v95 · 报告版本 v90(7) · 指标口径 v95.1 · 历史序列 2822 日 / 本地个股缓存 384 日
-时间字段（Asia/Shanghai · ISO 8601）：data_as_of 2026-12-25 · market_last_update_at 2026-12-25T16:03:35+08:00 · report_generated_at 2026-12-27T22:50:30+08:00 · summary_exported_at 2026-12-27T22:50:30+08:00
+时间字段（Asia/Shanghai · ISO 8601）：data_as_of 2026-12-25 · market_last_update_at 2026-12-25T16:03:35+08:00 · report_generated_at 2026-12-27T22:54:57+08:00 · summary_exported_at 2026-12-27T22:54:57+08:00
 页面内 v91 / v92 / v93 / v94 / v95 标签为功能引入版本溯源，不代表当前程序版本；当前程序版本统一为 v95，对应报告 v90(7)、指标口径 v95.1。
 数据可信度标记：
 SURVIVORSHIP_BIAS_NOT_RESOLVED

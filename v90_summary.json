@@ -19,13 +19,13 @@
       "ma120": 5054,
       "ma250": 4717
     },
-    "src": "腾讯财经K线：MA/HHV250/RS/组合收益用 qfq 前复权价（arr.npy，2822日历史序列 + 384日个股缓存）；涨跌停判定与成交额用未复权价（raw_close.npy / ext.npy，384日）",
+    "src": "腾讯财经K线：MA/HHV250/RS/Stage2 与信号用 qfq 前复权价（arr.npy）；v95 成交约束模拟改用未复权价（buy=open_raw，sell=raw_close.npy），涨跌停/成交额用 raw/ext",
     "asOf": "2026-12-25",
     "generatedAt": "2026/12/25 16:03:35",
     "priceRoles": {
-      "signal_price": "arr.npy（qfq 前复权 OHLC）—— MA5/20/50/120/250、HHV250/Near250D High、RS 3M/6M/9M/12M、Stage2、组合信号与收益",
+      "signal_price": "arr.npy（qfq 前复权 OHLC）—— MA5/20/50/120/250、HHV250/Near250D High、RS 3M/6M/9M/12M、Stage2",
       "adjusted_price": "同 arr.npy；除权日已消除跳空，但前复权因子以最新日为基准，随未来公司行为重算",
-      "execution_price": "raw_close.npy（未复权收盘，384日）仅用于涨跌停/成交约束判定；理想成交回测用 qfq open，真实成交价口径尚未完全切换",
+      "execution_price": "v95：executionConstraints 与真实成交模拟改用未复权价（买入=open_raw，卖出=raw_close.npy，384日）；strongPortfolio 汇总表仍为 qfq 参考口径",
       "total_return_price": "未接入（qfq 不等同于含现金分红再投资的严格总收益口径）"
     },
     "dataQualityFlags": [
@@ -443,7 +443,7 @@
       "report": "v90(7)",
       "metricSpec": "v95.1",
       "data_as_of": "2026-12-25",
-      "report_generated_at": "2026-12-27T22:50:30+08:00",
+      "report_generated_at": "2026-12-27T22:54:57+08:00",
       "timezone": "Asia/Shanghai"
     },
     "flags": [
@@ -613,12 +613,12 @@
       "metricSpecVersion": "v95.1",
       "dataAsOf": "2026-12-25",
       "dataGeneratedAt": "2026/12/25 16:03:35",
-      "generatedAt": "2026-12-27T22:50:30+08:00",
+      "generatedAt": "2026-12-27T22:54:57+08:00",
       "timezone": "Asia/Shanghai",
       "data_as_of": "2026-12-25",
       "market_last_update_at": "2026-12-25T16:03:35+08:00",
-      "report_generated_at": "2026-12-27T22:50:30+08:00",
-      "summary_exported_at": "2026-12-27T22:50:30+08:00",
+      "report_generated_at": "2026-12-27T22:54:57+08:00",
+      "summary_exported_at": "2026-12-27T22:54:57+08:00",
       "timeSemantics": {
         "data_as_of": "行情数据所属交易日（收盘数据日期）",
         "market_last_update_at": "本地行情数据文件最后生成时间（非浏览器打开时间）",

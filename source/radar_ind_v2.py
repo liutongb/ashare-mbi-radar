@@ -977,14 +977,14 @@ def main():
         "eff": {"ma5": v90_eff5[last_t], "ma20": v90_eff20[last_t],
                 "ma50": v90_eff50[last_t], "ma120": v90_eff120[last_t],
                 "ma250": v90_eff250[last_t]},
-        "src": "腾讯财经K线：MA/HHV250/RS/组合收益用 qfq 前复权价（arr.npy，2822日历史序列 + 384日个股缓存）；"
-               "涨跌停判定与成交额用未复权价（raw_close.npy / ext.npy，384日）",
+        "src": "腾讯财经K线：MA/HHV250/RS/Stage2 与信号用 qfq 前复权价（arr.npy）；"
+               "v95 成交约束模拟改用未复权价（buy=open_raw，sell=raw_close.npy），涨跌停/成交额用 raw/ext",
         "asOf": h["dates"][-1],
         "generatedAt": data.get("generated_at"),
         "priceRoles": {
-            "signal_price": "arr.npy（qfq 前复权 OHLC）—— MA5/20/50/120/250、HHV250/Near250D High、RS 3M/6M/9M/12M、Stage2、组合信号与收益",
+            "signal_price": "arr.npy（qfq 前复权 OHLC）—— MA5/20/50/120/250、HHV250/Near250D High、RS 3M/6M/9M/12M、Stage2",
             "adjusted_price": "同 arr.npy；除权日已消除跳空，但前复权因子以最新日为基准，随未来公司行为重算",
-            "execution_price": "raw_close.npy（未复权收盘，384日）仅用于涨跌停/成交约束判定；理想成交回测用 qfq open，真实成交价口径尚未完全切换",
+            "execution_price": "v95：executionConstraints 与真实成交模拟改用未复权价（买入=open_raw，卖出=raw_close.npy，384日）；strongPortfolio 汇总表仍为 qfq 参考口径",
             "total_return_price": "未接入（qfq 不等同于含现金分红再投资的严格总收益口径）",
         },
         "dataQualityFlags": ["SURVIVORSHIP_BIAS_NOT_RESOLVED", "CORPORATE_ACTION_TOTAL_RETURN_NOT_RESOLVED"],

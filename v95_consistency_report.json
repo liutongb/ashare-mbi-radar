@@ -44,7 +44,7 @@
     {
       "name": "时间字段统一 Asia/Shanghai + ISO 8601",
       "pass": true,
-      "detail": "{\"market_last_update_at\": \"2026-12-25T16:03:35+08:00\", \"report_generated_at\": \"2026-12-27T22:50:30+08:00\", \"summary_exported_at\": \"2026-12-27T22:50:30+08:00\"}"
+      "detail": "{\"market_last_update_at\": \"2026-12-25T16:03:35+08:00\", \"report_generated_at\": \"2026-12-27T22:54:57+08:00\", \"summary_exported_at\": \"2026-12-27T22:54:57+08:00\"}"
     }
   ],
   "nPass": 9,
