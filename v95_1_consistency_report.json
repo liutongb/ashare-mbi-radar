@@ -1,0 +1,73 @@
+{
+  "version": "v95.1",
+  "checks": [
+    {
+      "name": "版本 v95.1 / v90(8) / v95.2 在 README/Markdown/JSON 一致",
+      "pass": true,
+      "detail": "v95.1 / v90(8) / v95.2"
+    },
+    {
+      "name": "六项成交率 20 日全约束在 README/Markdown/JSON 一致",
+      "pass": true,
+      "detail": "{\"buy_order_fill_rate\": 95.69, \"buy_amount_fill_rate\": 91.27, \"sell_order_fill_rate\": 99.69, \"sell_amount_fill_rate\": 99.55, \"full_exit_rate\": 99.69, \"unresolved_exit_rate\": 0.3}"
+    },
+    {
+      "name": "README 区分理想与全约束 MDD（不混用）",
+      "pass": true,
+      "detail": "ideal=-26.57% full=-27.21%"
+    },
+    {
+      "name": "旧 fillRatePct 仅作对照、已明确降级命名",
+      "pass": true,
+      "detail": "20日 legacy=95.69 vs buy_order_fill_rate=95.69"
+    },
+    {
+      "name": "MA250/PIT 对账与分类分解在 README/Markdown/JSON/CSV 一致",
+      "pass": true,
+      "detail": "{\"missing_raw_present\": 832, \"missing_raw_missing\": 371} | csv=1203"
+    },
+    {
+      "name": "有效价格定义与非法价格统计在 README/Markdown/JSON 一致",
+      "pass": true,
+      "detail": "{\"total\": 2004480, \"nan\": 21915, \"inf\": 0, \"zero\": 0, \"negative\": 0, \"valid_positive\": 1982565}"
+    },
+    {
+      "name": "复权审计：目的性 36 + 随机 36（固定种子）与代理声明一致",
+      "pass": true,
+      "detail": "seed=20261227 randomN=36 missing=5"
+    },
+    {
+      "name": "独立样本日期驱动、重叠违规=0 且字段齐全",
+      "pass": true,
+      "detail": "{\"5\": [7, 0], \"20\": [6, 0], \"60\": [2, 0]}"
+    },
+    {
+      "name": "时间顺序切分已改称时间顺序样本外观察且标注非完整 Walk-forward",
+      "pass": true,
+      "detail": "label=时间顺序样本外观察"
+    },
+    {
+      "name": "PIT 标记仍为 SURVIVORSHIP_BIAS_NOT_RESOLVED 且未表述为完整历史 PIT",
+      "pass": true,
+      "detail": "['SURVIVORSHIP_BIAS_NOT_RESOLVED', 'CORPORATE_ACTION_TOTAL_RETURN_NOT_RESOLVED']"
+    },
+    {
+      "name": "未解决退出在 README/Markdown/JSON 一致且非零",
+      "pass": true,
+      "detail": "count=55 pct=0.30"
+    },
+    {
+      "name": "逐笔样本文件与 scope 计数一致",
+      "pass": true,
+      "detail": "orders=39178 buy=34 sell=32 unres=120"
+    },
+    {
+      "name": "时间字段统一 Asia/Shanghai + ISO 8601",
+      "pass": true,
+      "detail": "{\"market_last_update_at\": \"2026-12-25T16:03:35+08:00\", \"report_generated_at\": \"2026-12-27T23:12:43+08:00\", \"summary_exported_at\": \"2026-12-27T23:12:43+08:00\"}"
+    }
+  ],
+  "nPass": 13,
+  "nTotal": 13,
+  "allPass": true
+}

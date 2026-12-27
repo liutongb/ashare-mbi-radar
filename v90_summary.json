@@ -37,7 +37,7 @@
   "pitUniverseAudit": {
     "status": "SURVIVORSHIP_BIAS_NOT_RESOLVED",
     "statusNote": "PIT_READY_PARTIAL / SURVIVORSHIP_BIAS_NOT_RESOLVED",
-    "reason": "meta.json 的 codes 仅含 2026-12-25 抓取时在市股票（5220 只）；384 日窗口内已退市股票无法从现有缓存补回，2822 日长历史也无逐日个股缓存。本轮已将 PIT 250日有效口径改为与 MA250 一致的滚动窗口，并输出逐日/抽查表，但退市股与历史逐日 ST/板块/停牌状态仍缺失，故幸存者偏差未解决。",
+    "reason": "meta.json 的 codes 仅含 2026-12-25 抓取时在市股票（5220 只）；384 日窗口内已退市股票无法从现有缓存补回，2822 日长历史也无逐日个股缓存。逐日审计（384 日）不能表述为完整历史 PIT Universe；退市股与历史逐日 ST/板块/停牌状态仍缺失，故幸存者偏差未解决。",
     "auditDays": 384,
     "summary": {
       "first_day": {
@@ -71,7 +71,8 @@
       "max_traded": 5212,
       "min_eligible_250d": 0,
       "max_eligible_250d": 4715,
-      "first_seen_is_cache_start_proxy": true
+      "first_seen_is_cache_start_proxy": true,
+      "scope_warning": "384 日逐日审计仅覆盖当前在市 5220 只，不等于完整历史 PIT Universe"
     },
     "checkpoints": [
       {
@@ -329,7 +330,7 @@
         "科创板": 617
       },
       "listing_date_proxy": "first_seen（384日缓存内首次有效日）；窗口首日已存在者无法区分真实上市日与缓存起点",
-      "pre_listing_backfill_guard": "valid = ~isnan(arr[:,t,3]) 保证上市前不纳入；无未来上市数据回填"
+      "pre_listing_backfill_guard": "valid_price(qfq_close) 保证上市前不纳入；无未来上市数据回填"
     },
     "sourceResearch": {
       "current_source": "腾讯财经 qfq/raw 日线 + meta.json codes（当前在市 5220 只）",
@@ -365,8 +366,8 @@
     "reconciliation": {
       "date": "2026-12-25",
       "definitions": {
-        "ma250_valid": "当日有有效 qfq 收盘（live）且最近 250 个交易日窗口内有效 bar≥250",
-        "pit_valid": "当日有有效收盘且成交额>0（traded，非停牌）且最近 250 日窗口有效 bar≥250",
+        "ma250_valid": "当日 valid_price(qfq_close)（isfinite & >0）且最近 250 个交易日窗口内有效 bar≥250",
+        "pit_valid": "当日有效收盘且成交额>0（traded，非停牌/无成交）且最近 250 日窗口有效 bar≥250",
         "pit_cum_valid": "v94 旧口径：当日 traded 且自缓存起点累计有效 bar≥250（与 MA250 滚动窗口不一致）"
       },
       "counts": {
@@ -381,24 +382,135 @@
       },
       "ma250_only_breakdown": {
         "no_amount_or_suspended": 1203,
-        "warmup_lt_250d": 0
+        "total": 1203,
+        "turnover_missing_raw_present": 832,
+        "turnover_missing_raw_missing": 371,
+        "turnover_zero": 0,
+        "turnover_negative_invalid": 0,
+        "invalid_price_or_bad_data": 0,
+        "other": 0,
+        "warmup_lt_250d": 0,
+        "category_definitions": {
+          "turnover_missing_raw_present": "当日 qfq 收盘有效、未复权收盘存在，但成交额缺失（数据缺口；无法判定为停牌）",
+          "turnover_missing_raw_missing": "当日 qfq 收盘有效，但未复权收盘与成交额均缺失（疑似停牌/原始行情缺失，二者不可区分）",
+          "turnover_zero": "当日有效收盘但成交额=0（可能停牌/无成交）",
+          "turnover_negative_invalid": "成交额为负（数据异常）",
+          "invalid_price_or_bad_data": "收盘价为 NaN/Inf/≤0（非法价格）"
+        }
+      },
+      "live_not_traded_total": 1316,
+      "live_not_traded_split": {
+        "in_ma250_pool": 1203,
+        "warmup_lt_250d": 113,
+        "raw_close_missing_live": 933
       },
       "cum_vs_window_gap": {
         "pit_cum_minus_window": 308,
         "reason": "这些股票累计有效日≥250，但最近 250 日窗口内因停牌/缺数不足 250 根；MA250 使用滚动窗口，旧 PIT 使用累计口径，故出现差异。"
       },
-      "explanation": "v94 报告的 4717 vs 3822（差 895）来自两个口径差异：MA250 用 live & 滚动250窗口，v94 PIT 用 traded & 累计250日。统一为滚动窗口后，MA250=4717、PIT=3514，差 1203，全部为“有收盘但无成交额/停牌”的 live 非 traded 股票；v94 的 3822 与 3514 差 308 是累计口径多算的停牌/缺 bar 股票。",
+      "diff_list_file": "v95_1_pit_diff.csv",
+      "diff_list_rows": 1203,
+      "diff_by_board": {
+        "创业板": 577,
+        "沪市主板": 625,
+        "深市主板": 1,
+        "科创板": 0
+      },
+      "explanation": "MA250 用 live & 滚动250窗口，PIT 用 traded & 滚动250窗口；4717 vs 3514 差 1203 只全部为「有有效收盘但成交额缺失」，其中 832 只未复权收盘存在（纯成交额缺失），371 只未复权收盘亦缺失（疑似停牌/原始行情缺失）；成交额为 0 / 负 / 非法价格均为 0 只。v94 的 3822 只累计口径多算 308 只（停牌/缺 bar）。",
       "identity_checks": {
         "ma250_eq_both_plus_only": true,
         "pit_eq_both_plus_only": true,
-        "universe_eq_partition": true
-      }
+        "universe_eq_partition": true,
+        "breakdown_sums_to_diff": true
+      },
+      "diff_list_written": true
+    },
+    "validPriceAudit": {
+      "definition": "valid_price(x) := np.isfinite(x) & (x > 0)",
+      "cache_counts": {
+        "qfq_close": {
+          "total": 2004480,
+          "nan": 21915,
+          "inf": 0,
+          "zero": 0,
+          "negative": 0,
+          "valid_positive": 1982565
+        },
+        "qfq_open": {
+          "total": 2004480,
+          "nan": 21915,
+          "inf": 0,
+          "zero": 0,
+          "negative": 0,
+          "valid_positive": 1982565
+        },
+        "qfq_high": {
+          "total": 2004480,
+          "nan": 21915,
+          "inf": 0,
+          "zero": 0,
+          "negative": 0,
+          "valid_positive": 1982565
+        },
+        "qfq_low": {
+          "total": 2004480,
+          "nan": 21915,
+          "inf": 0,
+          "zero": 0,
+          "negative": 0,
+          "valid_positive": 1982565
+        },
+        "raw_close": {
+          "total": 2004480,
+          "nan": 23935,
+          "inf": 0,
+          "zero": 0,
+          "negative": 0,
+          "valid_positive": 1980545
+        },
+        "amount": {
+          "nan": 23231,
+          "inf": 0,
+          "zero": 0,
+          "negative": 0,
+          "positive": 1981249,
+          "total": 2004480
+        }
+      },
+      "modules": {
+        "MA20/MA50/MA120/MA250（radar_ind_v2.py）": {
+          "valid_expr": "valid = valid_price(arr[:, :, 3])（isfinite & >0）；MA20/50/120/250 与 HHV250 同源",
+          "aligned": true
+        },
+        "Near250D High（radar_ind_v2.py / radar_v95_exec.py / radar_v90_stats.py）": {
+          "valid_expr": "近250日窗口内 valid 计数>=250 且 c/hhv>=0.9（c>0 有限）",
+          "aligned": true
+        },
+        "PIT Universe（_v95_audit.py）": {
+          "valid_expr": "valid_price(qfq_close) & 成交额>0（traded）；滚动250窗口有效bar>=250",
+          "aligned": true
+        },
+        "执行模拟（radar_v95_exec.py）": {
+          "valid_expr": "valid_price(close/open/raw_close)（isfinite & >0）",
+          "aligned": true
+        },
+        "强势股组合（radar_v90_stats.py）": {
+          "valid_expr": "valid = valid_price(c)（isfinite & >0）；买入/卖出有效价同源",
+          "aligned": true
+        }
+      },
+      "consistency_assertions": {
+        "qfq_close_valid_eq_isfinite_gt0": true,
+        "universe_eq_valid_plus_nan_plus_invalid": true,
+        "no_inf_zero_negative_in_cache": true
+      },
+      "note": "本地缓存未发现 inf / 零价 / 负价；此前 ~np.isnan 定义与 isfinite&>0 在当前缓存结果等价，但已统一为 isfinite&>0 并加入主指标、Near250D High、PIT、执行模拟与强势股组合。"
     },
     "adjustmentSummary": {
       "stocksWithFactorJumpGt05Pct": 2856,
       "totalFactorJumpEvents": 6365,
       "sampleStocks": 36,
-      "sampleMethod": "按 板块 × 因子变化幅度（small≤2% / medium≤15% / large>15%）分层，每格最多3只，优先跳变次数多者；非全样本推断",
+      "sampleMethod": "目的性抽样：按 板块 × 因子变化幅度（small≤2% / medium≤15% / large>15%）分层，每格最多3只，优先跳变次数多者；非随机、不代表全市场分布",
       "samplesByBoard": {
         "创业板": 9,
         "沪市主板": 9,
@@ -410,6 +522,36 @@
         "medium": 12,
         "large": 12
       },
+      "randomSeed": 20261227,
+      "randomSampleMethod": "分层随机抽样：按 板块 × 因子变化幅度 分格，格内以 numpy RandomState(20261227) 无放回随机抽最多3只；固定种子可复现；用于观察一般股票的复权影响（与目的性样本分开披露）",
+      "randomSampleStocks": 36,
+      "randomSamplesByBoard": {
+        "创业板": 9,
+        "沪市主板": 9,
+        "深市主板": 9,
+        "科创板": 9
+      },
+      "randomSamplesBySeverity": {
+        "small": 12,
+        "medium": 12,
+        "large": 12
+      },
+      "randomSampleMissing": 5,
+      "purposiveSampleRet126AbsDiff": {
+        "n": 30,
+        "missing": 6,
+        "mean": 3.28,
+        "median": 0.9225,
+        "max": 29.459
+      },
+      "randomSampleRet126AbsDiff": {
+        "n": 31,
+        "missing": 5,
+        "mean": 1.0128,
+        "median": 0.0,
+        "max": 18.504
+      },
+      "companyActionVerified": false,
       "crossSectionReturnDiffPct": {
         "ret20": {
           "n": 4266,
@@ -434,22 +576,72 @@
         "missing_stocks_ret20": 954,
         "missing_stocks_ret126": 976
       },
-      "conclusion": "主指标用 qfq 前复权；v95 成交模拟已切换未复权买卖价。qfq 收益与 raw 收益在 126 日存在实质差异，说明公司行为对长周期收益有影响；但现金分红再投资与逐笔公司行为现金仍未入账，保留 CORPORATE_ACTION_TOTAL_RETURN_NOT_RESOLVED。"
+      "conclusion": "主指标用 qfq 前复权；v95.1 成交模拟用未复权价逐笔记账。qfq 收益与 raw 收益在 126 日存在实质差异；复权因子跳变幅度仅为公司行为代理；现金分红再投资与逐笔公司行为现金仍未入账，保留 CORPORATE_ACTION_TOTAL_RETURN_NOT_RESOLVED。"
     }
   },
-  "v95_metrics": {
+  "v95_1_metrics": {
     "version": {
-      "program": "v95",
-      "report": "v90(7)",
-      "metricSpec": "v95.1",
+      "program": "v95.1",
+      "report": "v90(8)",
+      "metricSpec": "v95.2",
       "data_as_of": "2026-12-25",
-      "report_generated_at": "2026-12-27T22:54:57+08:00",
+      "report_generated_at": "2026-12-27T23:12:43+08:00",
       "timezone": "Asia/Shanghai"
     },
     "flags": [
       "SURVIVORSHIP_BIAS_NOT_RESOLVED",
       "CORPORATE_ACTION_TOTAL_RETURN_NOT_RESOLVED"
     ],
+    "valid_price": {
+      "qfq_close": {
+        "total": 2004480,
+        "nan": 21915,
+        "inf": 0,
+        "zero": 0,
+        "negative": 0,
+        "valid_positive": 1982565
+      },
+      "qfq_open": {
+        "total": 2004480,
+        "nan": 21915,
+        "inf": 0,
+        "zero": 0,
+        "negative": 0,
+        "valid_positive": 1982565
+      },
+      "qfq_high": {
+        "total": 2004480,
+        "nan": 21915,
+        "inf": 0,
+        "zero": 0,
+        "negative": 0,
+        "valid_positive": 1982565
+      },
+      "qfq_low": {
+        "total": 2004480,
+        "nan": 21915,
+        "inf": 0,
+        "zero": 0,
+        "negative": 0,
+        "valid_positive": 1982565
+      },
+      "raw_close": {
+        "total": 2004480,
+        "nan": 23935,
+        "inf": 0,
+        "zero": 0,
+        "negative": 0,
+        "valid_positive": 1980545
+      },
+      "amount": {
+        "nan": 23231,
+        "inf": 0,
+        "zero": 0,
+        "negative": 0,
+        "positive": 1981249,
+        "total": 2004480
+      }
+    },
     "pit": {
       "status": "SURVIVORSHIP_BIAS_NOT_RESOLVED",
       "last_day": {
@@ -464,33 +656,91 @@
         "excluded_suspended_or_missing": 1332,
         "excluded_warmup_lt_250d": 374
       },
-      "checkpoint_count": 20
+      "checkpoint_count": 20,
+      "scope_warning": "384 日逐日审计仅覆盖当前在市 5220 只，不等于完整历史 PIT Universe"
     },
     "reconciliation": {
-      "ma250_valid": 4717,
-      "pit_valid": 3514,
-      "pit_cum_valid": 3822,
-      "both_valid": 3514,
-      "ma250_valid_pit_invalid": 1203,
-      "ma250_invalid_pit_valid": 0,
-      "both_invalid": 503,
-      "universe_total": 5220
+      "counts": {
+        "ma250_valid": 4717,
+        "pit_valid": 3514,
+        "pit_cum_valid": 3822,
+        "both_valid": 3514,
+        "ma250_valid_pit_invalid": 1203,
+        "ma250_invalid_pit_valid": 0,
+        "both_invalid": 503,
+        "universe_total": 5220
+      },
+      "breakdown": {
+        "no_amount_or_suspended": 1203,
+        "total": 1203,
+        "turnover_missing_raw_present": 832,
+        "turnover_missing_raw_missing": 371,
+        "turnover_zero": 0,
+        "turnover_negative_invalid": 0,
+        "invalid_price_or_bad_data": 0,
+        "other": 0,
+        "warmup_lt_250d": 0,
+        "category_definitions": {
+          "turnover_missing_raw_present": "当日 qfq 收盘有效、未复权收盘存在，但成交额缺失（数据缺口；无法判定为停牌）",
+          "turnover_missing_raw_missing": "当日 qfq 收盘有效，但未复权收盘与成交额均缺失（疑似停牌/原始行情缺失，二者不可区分）",
+          "turnover_zero": "当日有效收盘但成交额=0（可能停牌/无成交）",
+          "turnover_negative_invalid": "成交额为负（数据异常）",
+          "invalid_price_or_bad_data": "收盘价为 NaN/Inf/≤0（非法价格）"
+        }
+      },
+      "live_not_traded_total": 1316,
+      "live_not_traded_split": {
+        "in_ma250_pool": 1203,
+        "warmup_lt_250d": 113,
+        "raw_close_missing_live": 933
+      },
+      "cum_gap": 308,
+      "diff_list_rows": 1203
     },
     "adjustment": {
       "stocks_with_factor_jump": 2856,
       "total_factor_jump_events": 6365,
-      "sample_stocks": 36,
-      "samples_by_severity": {
+      "sample_stocks_purposive": 36,
+      "samples_by_severity_purposive": {
         "small": 12,
         "medium": 12,
         "large": 12
       },
-      "samples_by_board": {
+      "samples_by_board_purposive": {
         "创业板": 9,
         "沪市主板": 9,
         "深市主板": 9,
         "科创板": 9
       },
+      "random_seed": 20261227,
+      "sample_stocks_random": 36,
+      "samples_by_severity_random": {
+        "small": 12,
+        "medium": 12,
+        "large": 12
+      },
+      "samples_by_board_random": {
+        "创业板": 9,
+        "沪市主板": 9,
+        "深市主板": 9,
+        "科创板": 9
+      },
+      "random_sample_missing": 5,
+      "purposive_ret126_abs_diff": {
+        "n": 30,
+        "missing": 6,
+        "mean": 3.28,
+        "median": 0.9225,
+        "max": 29.459
+      },
+      "random_ret126_abs_diff": {
+        "n": 31,
+        "missing": 5,
+        "mean": 1.0128,
+        "median": 0.0,
+        "max": 18.504
+      },
+      "company_action_verified": false,
       "ret126_diff": {
         "n": 4244,
         "mean": 0.6554,
@@ -500,34 +750,707 @@
         "max": 42.9629
       }
     },
-    "execution_20": {
-      "ideal": {
-        "meanPct": -5.55,
-        "mddPct": -33.53,
-        "navTotalRetPct": -29.84
+    "execution": {
+      "5": {
+        "ideal": {
+          "n": 129,
+          "meanPct": -1.1,
+          "winPct": 44.19,
+          "mddPct": -31.53,
+          "navTotalRetPct": -22.3,
+          "turnoverX": 0.28,
+          "unresolvedExitCount": 72,
+          "unresolvedExitPct": 0.34,
+          "unresolvedValuePct": 0.29,
+          "delayedFillPct": 0.09,
+          "avgImpactBp": 0.0,
+          "avgStocks": 160.4,
+          "legacyFillRatePct": 99.08,
+          "statusCounts": {
+            "filled": 20625,
+            "partial": 0,
+            "unfilled_buy": 193,
+            "unresolved_exit": 72,
+            "delayed_filled": 18,
+            "targets": 20890
+          },
+          "tPlus1Violations": 0,
+          "buy_order_fill_rate": 99.08,
+          "buy_amount_fill_rate": 97.38,
+          "sell_order_fill_rate": 99.65,
+          "sell_amount_fill_rate": 99.67,
+          "full_exit_rate": 99.65,
+          "unresolved_exit_rate": 0.34
+        },
+        "with_fees": {
+          "n": 129,
+          "meanPct": -1.34,
+          "winPct": 40.31,
+          "mddPct": -34.5,
+          "navTotalRetPct": -26.34,
+          "turnoverX": 0.27,
+          "unresolvedExitCount": 72,
+          "unresolvedExitPct": 0.34,
+          "unresolvedValuePct": 0.291,
+          "delayedFillPct": 0.09,
+          "avgImpactBp": 0.0,
+          "avgStocks": 160.4,
+          "legacyFillRatePct": 99.07,
+          "statusCounts": {
+            "filled": 20624,
+            "partial": 0,
+            "unfilled_buy": 194,
+            "unresolved_exit": 72,
+            "delayed_filled": 18,
+            "targets": 20890
+          },
+          "tPlus1Violations": 0,
+          "buy_order_fill_rate": 99.07,
+          "buy_amount_fill_rate": 97.24,
+          "sell_order_fill_rate": 99.65,
+          "sell_amount_fill_rate": 99.68,
+          "full_exit_rate": 99.65,
+          "unresolved_exit_rate": 0.34
+        },
+        "limit_suspension": {
+          "n": 129,
+          "meanPct": -1.42,
+          "winPct": 36.43,
+          "mddPct": -35.84,
+          "navTotalRetPct": -27.87,
+          "turnoverX": 0.27,
+          "unresolvedExitCount": 73,
+          "unresolvedExitPct": 0.35,
+          "unresolvedValuePct": 0.294,
+          "delayedFillPct": 1.57,
+          "avgImpactBp": 0.0,
+          "avgStocks": 159.8,
+          "legacyFillRatePct": 98.68,
+          "statusCounts": {
+            "filled": 20542,
+            "partial": 0,
+            "unfilled_buy": 275,
+            "unresolved_exit": 73,
+            "delayed_filled": 327,
+            "targets": 20890
+          },
+          "tPlus1Violations": 0,
+          "buy_order_fill_rate": 98.68,
+          "buy_amount_fill_rate": 96.73,
+          "sell_order_fill_rate": 99.65,
+          "sell_amount_fill_rate": 99.68,
+          "full_exit_rate": 99.65,
+          "unresolved_exit_rate": 0.35
+        },
+        "liquidity_impact": {
+          "n": 129,
+          "meanPct": -1.37,
+          "winPct": 37.21,
+          "mddPct": -34.94,
+          "navTotalRetPct": -26.92,
+          "turnoverX": 0.27,
+          "unresolvedExitCount": 73,
+          "unresolvedExitPct": 0.35,
+          "unresolvedValuePct": 0.289,
+          "delayedFillPct": 0.16,
+          "avgImpactBp": 3.52,
+          "avgStocks": 160.4,
+          "legacyFillRatePct": 99.08,
+          "statusCounts": {
+            "filled": 20608,
+            "partial": 16,
+            "unfilled_buy": 193,
+            "unresolved_exit": 73,
+            "delayed_filled": 34,
+            "targets": 20890
+          },
+          "tPlus1Violations": 0,
+          "buy_order_fill_rate": 99.08,
+          "buy_amount_fill_rate": 97.19,
+          "sell_order_fill_rate": 99.65,
+          "sell_amount_fill_rate": 99.68,
+          "full_exit_rate": 99.65,
+          "unresolved_exit_rate": 0.35
+        },
+        "full_realistic": {
+          "n": 129,
+          "meanPct": -1.45,
+          "winPct": 36.43,
+          "mddPct": -36.31,
+          "navTotalRetPct": -28.47,
+          "turnoverX": 0.27,
+          "unresolvedExitCount": 75,
+          "unresolvedExitPct": 0.36,
+          "unresolvedValuePct": 0.295,
+          "delayedFillPct": 1.61,
+          "avgImpactBp": 3.5,
+          "avgStocks": 159.8,
+          "legacyFillRatePct": 98.68,
+          "statusCounts": {
+            "filled": 20525,
+            "partial": 15,
+            "unfilled_buy": 275,
+            "unresolved_exit": 75,
+            "delayed_filled": 337,
+            "targets": 20890
+          },
+          "tPlus1Violations": 0,
+          "buy_order_fill_rate": 98.68,
+          "buy_amount_fill_rate": 96.71,
+          "sell_order_fill_rate": 99.65,
+          "sell_amount_fill_rate": 99.68,
+          "full_exit_rate": 99.64,
+          "unresolved_exit_rate": 0.36
+        }
       },
-      "full": {
-        "meanPct": -5.68,
-        "mddPct": -33.77,
-        "navTotalRetPct": -30.38,
-        "fillRatePct": 99.39,
-        "unfilledRatePct": 0.61,
-        "unresolvedExitCount": 56,
-        "unresolvedExitPct": 0.31,
-        "unresolvedValuePct": 0.353,
-        "delayedFillPct": 1.51,
-        "avgImpactBp": 4.4
+      "20": {
+        "ideal": {
+          "n": 114,
+          "meanPct": -4.26,
+          "winPct": 38.6,
+          "mddPct": -26.57,
+          "navTotalRetPct": -23.29,
+          "turnoverX": 0.07,
+          "unresolvedExitCount": 51,
+          "unresolvedExitPct": 0.28,
+          "unresolvedValuePct": 0.344,
+          "delayedFillPct": 0.11,
+          "avgImpactBp": 0.0,
+          "avgStocks": 154.3,
+          "legacyFillRatePct": 96.19,
+          "statusCounts": {
+            "filled": 17540,
+            "partial": 0,
+            "unfilled_buy": 697,
+            "unresolved_exit": 51,
+            "delayed_filled": 21,
+            "targets": 18288
+          },
+          "tPlus1Violations": 0,
+          "buy_order_fill_rate": 96.19,
+          "buy_amount_fill_rate": 91.83,
+          "sell_order_fill_rate": 99.71,
+          "sell_amount_fill_rate": 99.61,
+          "full_exit_rate": 99.71,
+          "unresolved_exit_rate": 0.28
+        },
+        "with_fees": {
+          "n": 114,
+          "meanPct": -4.48,
+          "winPct": 35.96,
+          "mddPct": -27.17,
+          "navTotalRetPct": -24.27,
+          "turnoverX": 0.07,
+          "unresolvedExitCount": 51,
+          "unresolvedExitPct": 0.28,
+          "unresolvedValuePct": 0.344,
+          "delayedFillPct": 0.11,
+          "avgImpactBp": 0.0,
+          "avgStocks": 154.3,
+          "legacyFillRatePct": 96.19,
+          "statusCounts": {
+            "filled": 17540,
+            "partial": 0,
+            "unfilled_buy": 697,
+            "unresolved_exit": 51,
+            "delayed_filled": 21,
+            "targets": 18288
+          },
+          "tPlus1Violations": 0,
+          "buy_order_fill_rate": 96.19,
+          "buy_amount_fill_rate": 91.7,
+          "sell_order_fill_rate": 99.71,
+          "sell_amount_fill_rate": 99.61,
+          "full_exit_rate": 99.71,
+          "unresolved_exit_rate": 0.28
+        },
+        "limit_suspension": {
+          "n": 114,
+          "meanPct": -4.49,
+          "winPct": 36.84,
+          "mddPct": -27.16,
+          "navTotalRetPct": -24.3,
+          "turnoverX": 0.07,
+          "unresolvedExitCount": 55,
+          "unresolvedExitPct": 0.3,
+          "unresolvedValuePct": 0.367,
+          "delayedFillPct": 1.39,
+          "avgImpactBp": 0.0,
+          "avgStocks": 153.5,
+          "legacyFillRatePct": 95.69,
+          "statusCounts": {
+            "filled": 17445,
+            "partial": 0,
+            "unfilled_buy": 788,
+            "unresolved_exit": 55,
+            "delayed_filled": 254,
+            "targets": 18288
+          },
+          "tPlus1Violations": 0,
+          "buy_order_fill_rate": 95.69,
+          "buy_amount_fill_rate": 91.27,
+          "sell_order_fill_rate": 99.69,
+          "sell_amount_fill_rate": 99.55,
+          "full_exit_rate": 99.69,
+          "unresolved_exit_rate": 0.3
+        },
+        "liquidity_impact": {
+          "n": 114,
+          "meanPct": -4.5,
+          "winPct": 35.09,
+          "mddPct": -27.22,
+          "navTotalRetPct": -24.35,
+          "turnoverX": 0.07,
+          "unresolvedExitCount": 51,
+          "unresolvedExitPct": 0.28,
+          "unresolvedValuePct": 0.345,
+          "delayedFillPct": 0.11,
+          "avgImpactBp": 1.9,
+          "avgStocks": 154.3,
+          "legacyFillRatePct": 96.18,
+          "statusCounts": {
+            "filled": 17539,
+            "partial": 0,
+            "unfilled_buy": 698,
+            "unresolved_exit": 51,
+            "delayed_filled": 21,
+            "targets": 18288
+          },
+          "tPlus1Violations": 0,
+          "buy_order_fill_rate": 96.18,
+          "buy_amount_fill_rate": 91.7,
+          "sell_order_fill_rate": 99.71,
+          "sell_amount_fill_rate": 99.61,
+          "full_exit_rate": 99.71,
+          "unresolved_exit_rate": 0.28
+        },
+        "full_realistic": {
+          "n": 114,
+          "meanPct": -4.51,
+          "winPct": 35.09,
+          "mddPct": -27.21,
+          "navTotalRetPct": -24.39,
+          "turnoverX": 0.07,
+          "unresolvedExitCount": 55,
+          "unresolvedExitPct": 0.3,
+          "unresolvedValuePct": 0.367,
+          "delayedFillPct": 1.39,
+          "avgImpactBp": 1.9,
+          "avgStocks": 153.5,
+          "legacyFillRatePct": 95.69,
+          "statusCounts": {
+            "filled": 17445,
+            "partial": 0,
+            "unfilled_buy": 788,
+            "unresolved_exit": 55,
+            "delayed_filled": 254,
+            "targets": 18288
+          },
+          "tPlus1Violations": 0,
+          "buy_order_fill_rate": 95.69,
+          "buy_amount_fill_rate": 91.27,
+          "sell_order_fill_rate": 99.69,
+          "sell_amount_fill_rate": 99.55,
+          "full_exit_rate": 99.69,
+          "unresolved_exit_rate": 0.3
+        }
+      },
+      "60": {
+        "ideal": {
+          "n": 74,
+          "meanPct": -5.89,
+          "winPct": 9.46,
+          "mddPct": -8.88,
+          "navTotalRetPct": -7.15,
+          "turnoverX": 0.02,
+          "unresolvedExitCount": 91,
+          "unresolvedExitPct": 0.73,
+          "unresolvedValuePct": 0.347,
+          "delayedFillPct": 0.09,
+          "avgImpactBp": 0.0,
+          "avgStocks": 137.7,
+          "legacyFillRatePct": 81.22,
+          "statusCounts": {
+            "filled": 10096,
+            "partial": 0,
+            "unfilled_buy": 2356,
+            "unresolved_exit": 91,
+            "delayed_filled": 11,
+            "targets": 12543
+          },
+          "tPlus1Violations": 0,
+          "buy_order_fill_rate": 81.22,
+          "buy_amount_fill_rate": 78.08,
+          "sell_order_fill_rate": 99.11,
+          "sell_amount_fill_rate": 99.49,
+          "full_exit_rate": 99.11,
+          "unresolved_exit_rate": 0.73
+        },
+        "with_fees": {
+          "n": 74,
+          "meanPct": -6.07,
+          "winPct": 6.76,
+          "mddPct": -9.04,
+          "navTotalRetPct": -7.37,
+          "turnoverX": 0.02,
+          "unresolvedExitCount": 91,
+          "unresolvedExitPct": 0.73,
+          "unresolvedValuePct": 0.347,
+          "delayedFillPct": 0.09,
+          "avgImpactBp": 0.0,
+          "avgStocks": 137.7,
+          "legacyFillRatePct": 81.22,
+          "statusCounts": {
+            "filled": 10096,
+            "partial": 0,
+            "unfilled_buy": 2356,
+            "unresolved_exit": 91,
+            "delayed_filled": 11,
+            "targets": 12543
+          },
+          "tPlus1Violations": 0,
+          "buy_order_fill_rate": 81.22,
+          "buy_amount_fill_rate": 77.98,
+          "sell_order_fill_rate": 99.11,
+          "sell_amount_fill_rate": 99.49,
+          "full_exit_rate": 99.11,
+          "unresolved_exit_rate": 0.73
+        },
+        "limit_suspension": {
+          "n": 74,
+          "meanPct": -5.98,
+          "winPct": 8.11,
+          "mddPct": -8.92,
+          "navTotalRetPct": -7.27,
+          "turnoverX": 0.02,
+          "unresolvedExitCount": 91,
+          "unresolvedExitPct": 0.73,
+          "unresolvedValuePct": 0.347,
+          "delayedFillPct": 0.41,
+          "avgImpactBp": 0.0,
+          "avgStocks": 136.9,
+          "legacyFillRatePct": 80.77,
+          "statusCounts": {
+            "filled": 10040,
+            "partial": 0,
+            "unfilled_buy": 2412,
+            "unresolved_exit": 91,
+            "delayed_filled": 52,
+            "targets": 12543
+          },
+          "tPlus1Violations": 0,
+          "buy_order_fill_rate": 80.77,
+          "buy_amount_fill_rate": 77.6,
+          "sell_order_fill_rate": 99.1,
+          "sell_amount_fill_rate": 99.49,
+          "full_exit_rate": 99.1,
+          "unresolved_exit_rate": 0.73
+        },
+        "liquidity_impact": {
+          "n": 74,
+          "meanPct": -6.08,
+          "winPct": 6.76,
+          "mddPct": -9.05,
+          "navTotalRetPct": -7.38,
+          "turnoverX": 0.02,
+          "unresolvedExitCount": 91,
+          "unresolvedExitPct": 0.73,
+          "unresolvedValuePct": 0.347,
+          "delayedFillPct": 0.09,
+          "avgImpactBp": 1.04,
+          "avgStocks": 137.7,
+          "legacyFillRatePct": 81.22,
+          "statusCounts": {
+            "filled": 10096,
+            "partial": 0,
+            "unfilled_buy": 2356,
+            "unresolved_exit": 91,
+            "delayed_filled": 11,
+            "targets": 12543
+          },
+          "tPlus1Violations": 0,
+          "buy_order_fill_rate": 81.22,
+          "buy_amount_fill_rate": 77.99,
+          "sell_order_fill_rate": 99.11,
+          "sell_amount_fill_rate": 99.49,
+          "full_exit_rate": 99.11,
+          "unresolved_exit_rate": 0.73
+        },
+        "full_realistic": {
+          "n": 74,
+          "meanPct": -5.99,
+          "winPct": 8.11,
+          "mddPct": -8.93,
+          "navTotalRetPct": -7.28,
+          "turnoverX": 0.02,
+          "unresolvedExitCount": 91,
+          "unresolvedExitPct": 0.73,
+          "unresolvedValuePct": 0.347,
+          "delayedFillPct": 0.41,
+          "avgImpactBp": 1.04,
+          "avgStocks": 136.9,
+          "legacyFillRatePct": 80.77,
+          "statusCounts": {
+            "filled": 10040,
+            "partial": 0,
+            "unfilled_buy": 2412,
+            "unresolved_exit": 91,
+            "delayed_filled": 52,
+            "targets": 12543
+          },
+          "tPlus1Violations": 0,
+          "buy_order_fill_rate": 80.77,
+          "buy_amount_fill_rate": 77.6,
+          "sell_order_fill_rate": 99.1,
+          "sell_amount_fill_rate": 99.49,
+          "full_exit_rate": 99.1,
+          "unresolved_exit_rate": 0.73
+        }
       }
+    },
+    "legacyComparison": {
+      "5": {
+        "ideal": {
+          "legacyFillRatePct": 99.08,
+          "buy_order_fill_rate": 99.08,
+          "buy_amount_fill_rate": 97.38,
+          "sell_order_fill_rate": 99.65,
+          "sell_amount_fill_rate": 99.67,
+          "full_exit_rate": 99.65,
+          "unresolved_exit_rate": 0.34
+        },
+        "with_fees": {
+          "legacyFillRatePct": 99.07,
+          "buy_order_fill_rate": 99.07,
+          "buy_amount_fill_rate": 97.24,
+          "sell_order_fill_rate": 99.65,
+          "sell_amount_fill_rate": 99.68,
+          "full_exit_rate": 99.65,
+          "unresolved_exit_rate": 0.34
+        },
+        "limit_suspension": {
+          "legacyFillRatePct": 98.68,
+          "buy_order_fill_rate": 98.68,
+          "buy_amount_fill_rate": 96.73,
+          "sell_order_fill_rate": 99.65,
+          "sell_amount_fill_rate": 99.68,
+          "full_exit_rate": 99.65,
+          "unresolved_exit_rate": 0.35
+        },
+        "liquidity_impact": {
+          "legacyFillRatePct": 99.08,
+          "buy_order_fill_rate": 99.08,
+          "buy_amount_fill_rate": 97.19,
+          "sell_order_fill_rate": 99.65,
+          "sell_amount_fill_rate": 99.68,
+          "full_exit_rate": 99.65,
+          "unresolved_exit_rate": 0.35
+        },
+        "full_realistic": {
+          "legacyFillRatePct": 98.68,
+          "buy_order_fill_rate": 98.68,
+          "buy_amount_fill_rate": 96.71,
+          "sell_order_fill_rate": 99.65,
+          "sell_amount_fill_rate": 99.68,
+          "full_exit_rate": 99.64,
+          "unresolved_exit_rate": 0.36
+        }
+      },
+      "20": {
+        "ideal": {
+          "legacyFillRatePct": 96.19,
+          "buy_order_fill_rate": 96.19,
+          "buy_amount_fill_rate": 91.83,
+          "sell_order_fill_rate": 99.71,
+          "sell_amount_fill_rate": 99.61,
+          "full_exit_rate": 99.71,
+          "unresolved_exit_rate": 0.28
+        },
+        "with_fees": {
+          "legacyFillRatePct": 96.19,
+          "buy_order_fill_rate": 96.19,
+          "buy_amount_fill_rate": 91.7,
+          "sell_order_fill_rate": 99.71,
+          "sell_amount_fill_rate": 99.61,
+          "full_exit_rate": 99.71,
+          "unresolved_exit_rate": 0.28
+        },
+        "limit_suspension": {
+          "legacyFillRatePct": 95.69,
+          "buy_order_fill_rate": 95.69,
+          "buy_amount_fill_rate": 91.27,
+          "sell_order_fill_rate": 99.69,
+          "sell_amount_fill_rate": 99.55,
+          "full_exit_rate": 99.69,
+          "unresolved_exit_rate": 0.3
+        },
+        "liquidity_impact": {
+          "legacyFillRatePct": 96.18,
+          "buy_order_fill_rate": 96.18,
+          "buy_amount_fill_rate": 91.7,
+          "sell_order_fill_rate": 99.71,
+          "sell_amount_fill_rate": 99.61,
+          "full_exit_rate": 99.71,
+          "unresolved_exit_rate": 0.28
+        },
+        "full_realistic": {
+          "legacyFillRatePct": 95.69,
+          "buy_order_fill_rate": 95.69,
+          "buy_amount_fill_rate": 91.27,
+          "sell_order_fill_rate": 99.69,
+          "sell_amount_fill_rate": 99.55,
+          "full_exit_rate": 99.69,
+          "unresolved_exit_rate": 0.3
+        }
+      },
+      "60": {
+        "ideal": {
+          "legacyFillRatePct": 81.22,
+          "buy_order_fill_rate": 81.22,
+          "buy_amount_fill_rate": 78.08,
+          "sell_order_fill_rate": 99.11,
+          "sell_amount_fill_rate": 99.49,
+          "full_exit_rate": 99.11,
+          "unresolved_exit_rate": 0.73
+        },
+        "with_fees": {
+          "legacyFillRatePct": 81.22,
+          "buy_order_fill_rate": 81.22,
+          "buy_amount_fill_rate": 77.98,
+          "sell_order_fill_rate": 99.11,
+          "sell_amount_fill_rate": 99.49,
+          "full_exit_rate": 99.11,
+          "unresolved_exit_rate": 0.73
+        },
+        "limit_suspension": {
+          "legacyFillRatePct": 80.77,
+          "buy_order_fill_rate": 80.77,
+          "buy_amount_fill_rate": 77.6,
+          "sell_order_fill_rate": 99.1,
+          "sell_amount_fill_rate": 99.49,
+          "full_exit_rate": 99.1,
+          "unresolved_exit_rate": 0.73
+        },
+        "liquidity_impact": {
+          "legacyFillRatePct": 81.22,
+          "buy_order_fill_rate": 81.22,
+          "buy_amount_fill_rate": 77.99,
+          "sell_order_fill_rate": 99.11,
+          "sell_amount_fill_rate": 99.49,
+          "full_exit_rate": 99.11,
+          "unresolved_exit_rate": 0.73
+        },
+        "full_realistic": {
+          "legacyFillRatePct": 80.77,
+          "buy_order_fill_rate": 80.77,
+          "buy_amount_fill_rate": 77.6,
+          "sell_order_fill_rate": 99.1,
+          "sell_amount_fill_rate": 99.49,
+          "full_exit_rate": 99.1,
+          "unresolved_exit_rate": 0.73
+        }
+      }
+    },
+    "metricDefinitions": {
+      "buy_order_fill_rate": "买入订单数量成交率 = 有任一买入成交的订单数 / 目标订单数",
+      "buy_amount_fill_rate": "买入金额成交率 = 实际买入金额合计 / 目标买入金额合计",
+      "sell_order_fill_rate": "卖出订单数量成交率 = 有任一卖出成交的已建仓订单数 / 已建仓订单数",
+      "sell_amount_fill_rate": "卖出数量成交率 = 已卖出股数 / 已买入股数（股数口径；应卖金额随卖出日价格与延迟天数变化，非稳定分母）",
+      "full_exit_rate": "完整平仓率 = 已全部卖出（剩余股数=0）的已建仓订单数 / 已建仓订单数",
+      "unresolved_exit_rate": "未解决退出率 = 期末仍有剩余股数的订单数 / 目标订单数",
+      "legacyFillRatePct": "v95 旧 fillRatePct，实为买入订单数量成交率（fillRatePct = bought_n/targets），仅作新旧对照，禁止称为整体成交率",
+      "buy_fill_ratio_order": "单笔：买入金额 / 该笔目标买入金额",
+      "sell_fill_ratio_order": "单笔：已卖出股数 / 已买入股数"
     },
     "bootstrap": {
       "5": {
         "N": 7,
+        "mean": -0.85,
+        "win": 57.14,
         "ci": [
           -6.84,
           4.11
         ],
-        "samples": 7,
-        "walkForward": {
+        "exploratory": true,
+        "overlapViolations": 0,
+        "allNonOverlapping": true,
+        "selectionRule": "按实际交易日期贪心选择：首个可评估信号入选；下一笔须满足 (a) 信号下标间隔>=max(20,w) 交易日 且 (b) 建仓日严格晚于上一笔退出日",
+        "samples": [
+          {
+            "index": 1,
+            "signal_date": "2026-06-11",
+            "entry_date": "2026-06-12",
+            "exit_date": "2026-06-22",
+            "return_pct": 9.94,
+            "regime": "Neutral",
+            "holding_days": 5,
+            "overlap_check": "no_overlap"
+          },
+          {
+            "index": 2,
+            "signal_date": "2026-07-10",
+            "entry_date": "2026-07-13",
+            "exit_date": "2026-07-20",
+            "return_pct": -16.51,
+            "regime": "Bear / Deterioration",
+            "holding_days": 5,
+            "overlap_check": "no_overlap"
+          },
+          {
+            "index": 3,
+            "signal_date": "2026-08-07",
+            "entry_date": "2026-08-10",
+            "exit_date": "2026-08-17",
+            "return_pct": 1.72,
+            "regime": "Early Recovery",
+            "holding_days": 5,
+            "overlap_check": "no_overlap"
+          },
+          {
+            "index": 4,
+            "signal_date": "2026-09-04",
+            "entry_date": "2026-09-07",
+            "exit_date": "2026-09-14",
+            "return_pct": -1.83,
+            "regime": "Narrow Leadership",
+            "holding_days": 5,
+            "overlap_check": "no_overlap"
+          },
+          {
+            "index": 5,
+            "signal_date": "2026-10-12",
+            "entry_date": "2026-10-13",
+            "exit_date": "2026-10-20",
+            "return_pct": -1.02,
+            "regime": "Bear / Deterioration",
+            "holding_days": 5,
+            "overlap_check": "no_overlap"
+          },
+          {
+            "index": 6,
+            "signal_date": "2026-11-09",
+            "entry_date": "2026-11-10",
+            "exit_date": "2026-11-17",
+            "return_pct": 0.01,
+            "regime": "Early Recovery",
+            "holding_days": 5,
+            "overlap_check": "no_overlap"
+          },
+          {
+            "index": 7,
+            "signal_date": "2026-12-07",
+            "entry_date": "2026-12-08",
+            "exit_date": "2026-12-15",
+            "return_pct": 1.77,
+            "regime": "Bear / Deterioration",
+            "holding_days": 5,
+            "overlap_check": "no_overlap"
+          }
+        ],
+        "timeOrderedOos": {
+          "label": "时间顺序样本外观察",
+          "isFullWalkForward": false,
+          "namingNote": "v95.1 P1-5：仅按时间顺序切分（前70%观察段 / 后30%样本外观察段），没有参数训练、验证、冻结与再优化流程，不得称为完整策略 Walk-forward 验证；样本外段仍为滚动信号，非独立样本。",
           "splitDate": "2026-10-26",
           "trainSignals": 90,
           "testSignals": 39,
@@ -544,18 +1467,87 @@
             "bootN": 2000,
             "seed": 42,
             "method": "时间区块有放回重采样（block=20 交易日，2 簇，2000 次，seed=42）"
-          },
-          "note": "按信号日期时间顺序切分（前70%训练/后30%样本外）；样本外仍为滚动信号，非独立样本，仅作稳定性观察。"
+          }
         }
       },
       "20": {
         "N": 6,
+        "mean": -1.87,
+        "win": 50.0,
         "ci": [
-          -6.54,
-          -0.85
+          -4.53,
+          0.79
         ],
-        "samples": 6,
-        "walkForward": {
+        "exploratory": true,
+        "overlapViolations": 0,
+        "allNonOverlapping": true,
+        "selectionRule": "按实际交易日期贪心选择：首个可评估信号入选；下一笔须满足 (a) 信号下标间隔>=max(20,w) 交易日 且 (b) 建仓日严格晚于上一笔退出日",
+        "samples": [
+          {
+            "index": 1,
+            "signal_date": "2026-06-11",
+            "entry_date": "2026-06-12",
+            "exit_date": "2026-07-13",
+            "return_pct": -6.77,
+            "regime": "Neutral",
+            "holding_days": 20,
+            "overlap_check": "no_overlap"
+          },
+          {
+            "index": 2,
+            "signal_date": "2026-07-13",
+            "entry_date": "2026-07-14",
+            "exit_date": "2026-08-11",
+            "return_pct": 1.02,
+            "regime": "Bear / Deterioration",
+            "holding_days": 20,
+            "overlap_check": "no_overlap"
+          },
+          {
+            "index": 3,
+            "signal_date": "2026-08-11",
+            "entry_date": "2026-08-12",
+            "exit_date": "2026-09-09",
+            "return_pct": -0.52,
+            "regime": "Early Recovery",
+            "holding_days": 20,
+            "overlap_check": "no_overlap"
+          },
+          {
+            "index": 4,
+            "signal_date": "2026-09-09",
+            "entry_date": "2026-09-10",
+            "exit_date": "2026-10-16",
+            "return_pct": -7.04,
+            "regime": "Narrow Leadership",
+            "holding_days": 20,
+            "overlap_check": "no_overlap"
+          },
+          {
+            "index": 5,
+            "signal_date": "2026-10-16",
+            "entry_date": "2026-10-19",
+            "exit_date": "2026-11-16",
+            "return_pct": 1.15,
+            "regime": "Bear / Deterioration",
+            "holding_days": 20,
+            "overlap_check": "no_overlap"
+          },
+          {
+            "index": 6,
+            "signal_date": "2026-11-16",
+            "entry_date": "2026-11-17",
+            "exit_date": "2026-12-15",
+            "return_pct": 0.96,
+            "regime": "Bear / Deterioration",
+            "holding_days": 20,
+            "overlap_check": "no_overlap"
+          }
+        ],
+        "timeOrderedOos": {
+          "label": "时间顺序样本外观察",
+          "isFullWalkForward": false,
+          "namingNote": "v95.1 P1-5：仅按时间顺序切分（前70%观察段 / 后30%样本外观察段），没有参数训练、验证、冻结与再优化流程，不得称为完整策略 Walk-forward 验证；样本外段仍为滚动信号，非独立样本。",
           "splitDate": "2026-10-09",
           "trainSignals": 79,
           "testSignals": 35,
@@ -572,18 +1564,47 @@
             "bootN": 2000,
             "seed": 42,
             "method": "时间区块有放回重采样（block=20 交易日，2 簇，2000 次，seed=42）"
-          },
-          "note": "按信号日期时间顺序切分（前70%训练/后30%样本外）；样本外仍为滚动信号，非独立样本，仅作稳定性观察。"
+          }
         }
       },
       "60": {
         "N": 2,
+        "mean": -11.06,
+        "win": 0.0,
         "ci": [
           -12.99,
-          -7.39
+          -9.14
         ],
-        "samples": 2,
-        "walkForward": {
+        "exploratory": true,
+        "overlapViolations": 0,
+        "allNonOverlapping": true,
+        "selectionRule": "按实际交易日期贪心选择：首个可评估信号入选；下一笔须满足 (a) 信号下标间隔>=max(20,w) 交易日 且 (b) 建仓日严格晚于上一笔退出日",
+        "samples": [
+          {
+            "index": 1,
+            "signal_date": "2026-06-11",
+            "entry_date": "2026-06-12",
+            "exit_date": "2026-09-07",
+            "return_pct": -12.99,
+            "regime": "Neutral",
+            "holding_days": 60,
+            "overlap_check": "no_overlap"
+          },
+          {
+            "index": 2,
+            "signal_date": "2026-09-07",
+            "entry_date": "2026-09-08",
+            "exit_date": "2026-12-09",
+            "return_pct": -9.14,
+            "regime": "Narrow Leadership",
+            "holding_days": 60,
+            "overlap_check": "no_overlap"
+          }
+        ],
+        "timeOrderedOos": {
+          "label": "时间顺序样本外观察",
+          "isFullWalkForward": false,
+          "namingNote": "v95.1 P1-5：仅按时间顺序切分（前70%观察段 / 后30%样本外观察段），没有参数训练、验证、冻结与再优化流程，不得称为完整策略 Walk-forward 验证；样本外段仍为滚动信号，非独立样本。",
           "splitDate": "2026-08-24",
           "trainSignals": 51,
           "testSignals": 23,
@@ -600,25 +1621,55 @@
             "bootN": 2000,
             "seed": 42,
             "method": "时间区块有放回重采样（block=60 交易日，1 簇，2000 次，seed=42）"
-          },
-          "note": "按信号日期时间顺序切分（前70%训练/后30%样本外）；样本外仍为滚动信号，非独立样本，仅作稳定性观察。"
+          }
         }
       }
+    },
+    "tradeSamples": {
+      "holds": [
+        5,
+        20
+      ],
+      "scenario": "full_realistic",
+      "total_orders": 39178,
+      "counts_by_status": {
+        "filled": 37970,
+        "partial": 15,
+        "unfilled_buy": 1063,
+        "unresolved_exit": 130
+      },
+      "counts_by_hold": {
+        "5": {
+          "filled": 20525,
+          "partial": 15,
+          "unfilled_buy": 275,
+          "unresolved_exit": 75
+        },
+        "20": {
+          "filled": 17445,
+          "partial": 0,
+          "unfilled_buy": 788,
+          "unresolved_exit": 55
+        }
+      },
+      "sell_days_multi_count": 12,
+      "partial_sell_orders": 2,
+      "note": "逐笔样本取自 v95.1 逐笔订单状态机（整手、双向1%参与上限、逐日冲击成本）；卖出日价格=未复权收盘×(1-冲击)，买入价=推导未复权开盘价×(1+冲击)"
     }
   },
   "v90": {
     "versionInfo": {
-      "programVersion": "v95",
-      "reportVersion": "v90(7)",
-      "metricSpecVersion": "v95.1",
+      "programVersion": "v95.1",
+      "reportVersion": "v90(8)",
+      "metricSpecVersion": "v95.2",
       "dataAsOf": "2026-12-25",
       "dataGeneratedAt": "2026/12/25 16:03:35",
-      "generatedAt": "2026-12-27T22:54:57+08:00",
+      "generatedAt": "2026-12-27T23:12:43+08:00",
       "timezone": "Asia/Shanghai",
       "data_as_of": "2026-12-25",
       "market_last_update_at": "2026-12-25T16:03:35+08:00",
-      "report_generated_at": "2026-12-27T22:54:57+08:00",
-      "summary_exported_at": "2026-12-27T22:54:57+08:00",
+      "report_generated_at": "2026-12-27T23:12:43+08:00",
+      "summary_exported_at": "2026-12-27T23:12:43+08:00",
       "timeSemantics": {
         "data_as_of": "行情数据所属交易日（收盘数据日期）",
         "market_last_update_at": "本地行情数据文件最后生成时间（非浏览器打开时间）",
@@ -627,7 +1678,7 @@
         "timezone": "全部时间戳统一 Asia/Shanghai (+08:00) ISO 8601"
       },
       "localStockDays": 384,
-      "featureTagsNote": "页面内 v91 / v92 / v93 / v94 / v95 标签为功能引入版本溯源，不代表当前程序版本；当前程序版本统一为 v95，对应报告 v90(7)、指标口径 v95.1。",
+      "featureTagsNote": "页面内 v91 / v92 / v93 / v94 / v95 标签为功能引入版本溯源，不代表当前程序版本；当前程序版本统一为 v95.1，对应报告 v90(8)、指标口径 v95.2。",
       "changelog": [
         "v93 P0-1：RS四象限数量N(只)与比例P(%)分列 + 四项程序断言",
         "v93 P0-2：强势股组合有效样本审计（Rolling/Non-overlap/Event Cluster Bootstrap/年度/Regime/成本/NAV/MDD）",
@@ -645,7 +1696,14 @@
         "v95 P0-2：PIT 250日口径改为滚动窗口，与 MA250 对账；20个抽查日 + 退市/ST数据源研究（缺失仍标记）",
         "v95 P1-1：独立组合逐笔样本（起止日期/收益/极值/标准差）+ 时间顺序 Walk-forward",
         "v95 P1-2：MA250 vs PIT 逐股对账（4717 vs 3514，1203 只 live 非 traded；旧 PIT 308 只累计口径差异）",
-        "v95 P1-3：复权样本按板块×幅度分层（36只），全样本 ret20/ret126 差异分布"
+        "v95 P1-3：复权样本按板块×幅度分层（36只），全样本 ret20/ret126 差异分布",
+        "v95.1 P0-1：逐笔订单状态机——卖出端 1% 成交额参与上限、部分卖出后剩余股数续挂、逐日重算卖出冲击成本、现金时点无前视",
+        "v95.1 P0-2：成交率拆分为 buy_order/buy_amount/sell_order/sell_amount/full_exit/unresolved_exit 六项，旧 fillRatePct 仅作对照",
+        "v95.1 P0-3：10 个确定性订单状态机单测（股数/现金/持仓市值/状态/NAV）",
+        "v95.1 P1-1：有效价格统一定义 isfinite&>0，非法价格/成交额缺失/零成交分类统计",
+        "v95.1 P1-2：MA250/PIT 差异 1203 只逐股分类（成交额缺失832 + 未复权收盘缺失371）并输出 CSV 清单",
+        "v95.1 P1-4：独立样本改为日期驱动（建仓日>前笔退出日）+ overlap_check；P1-5 时间顺序切分改称时间顺序样本外观察",
+        "v95.1 P1-6：复权审计新增分层随机样本（seed=20261227）与目的性样本分开披露"
       ]
     },
     "dataIntegrity": {
@@ -656,7 +1714,7 @@
       "pitAudit": {
         "status": "SURVIVORSHIP_BIAS_NOT_RESOLVED",
         "status_note": "PIT_READY_PARTIAL / SURVIVORSHIP_BIAS_NOT_RESOLVED",
-        "reason": "meta.json 的 codes 仅含 2026-12-25 抓取时在市股票（5220 只）；384 日窗口内已退市股票无法从现有缓存补回，2822 日长历史也无逐日个股缓存。本轮已将 PIT 250日有效口径改为与 MA250 一致的滚动窗口，并输出逐日/抽查表，但退市股与历史逐日 ST/板块/停牌状态仍缺失，故幸存者偏差未解决。",
+        "reason": "meta.json 的 codes 仅含 2026-12-25 抓取时在市股票（5220 只）；384 日窗口内已退市股票无法从现有缓存补回，2822 日长历史也无逐日个股缓存。逐日审计（384 日）不能表述为完整历史 PIT Universe；退市股与历史逐日 ST/板块/停牌状态仍缺失，故幸存者偏差未解决。",
         "audit_days": 384,
         "checkpoint_count": 20,
         "summary": {
@@ -691,7 +1749,8 @@
           "max_traded": 5212,
           "min_eligible_250d": 0,
           "max_eligible_250d": 4715,
-          "first_seen_is_cache_start_proxy": true
+          "first_seen_is_cache_start_proxy": true,
+          "scope_warning": "384 日逐日审计仅覆盖当前在市 5220 只，不等于完整历史 PIT Universe"
         },
         "source_check": {
           "listing_date_field_present": false,
@@ -704,7 +1763,7 @@
             "科创板": 617
           },
           "listing_date_proxy": "first_seen（384日缓存内首次有效日）；窗口首日已存在者无法区分真实上市日与缓存起点",
-          "pre_listing_backfill_guard": "valid = ~isnan(arr[:,t,3]) 保证上市前不纳入；无未来上市数据回填"
+          "pre_listing_backfill_guard": "valid_price(qfq_close) 保证上市前不纳入；无未来上市数据回填"
         },
         "source_research": {
           "current_source": "腾讯财经 qfq/raw 日线 + meta.json codes（当前在市 5220 只）",
@@ -741,8 +1800,8 @@
       "reconciliation": {
         "date": "2026-12-25",
         "definitions": {
-          "ma250_valid": "当日有有效 qfq 收盘（live）且最近 250 个交易日窗口内有效 bar≥250",
-          "pit_valid": "当日有有效收盘且成交额>0（traded，非停牌）且最近 250 日窗口有效 bar≥250",
+          "ma250_valid": "当日 valid_price(qfq_close)（isfinite & >0）且最近 250 个交易日窗口内有效 bar≥250",
+          "pit_valid": "当日有效收盘且成交额>0（traded，非停牌/无成交）且最近 250 日窗口有效 bar≥250",
           "pit_cum_valid": "v94 旧口径：当日 traded 且自缓存起点累计有效 bar≥250（与 MA250 滚动窗口不一致）"
         },
         "counts": {
@@ -757,30 +1816,59 @@
         },
         "ma250_only_breakdown": {
           "no_amount_or_suspended": 1203,
-          "warmup_lt_250d": 0
+          "total": 1203,
+          "turnover_missing_raw_present": 832,
+          "turnover_missing_raw_missing": 371,
+          "turnover_zero": 0,
+          "turnover_negative_invalid": 0,
+          "invalid_price_or_bad_data": 0,
+          "other": 0,
+          "warmup_lt_250d": 0,
+          "category_definitions": {
+            "turnover_missing_raw_present": "当日 qfq 收盘有效、未复权收盘存在，但成交额缺失（数据缺口；无法判定为停牌）",
+            "turnover_missing_raw_missing": "当日 qfq 收盘有效，但未复权收盘与成交额均缺失（疑似停牌/原始行情缺失，二者不可区分）",
+            "turnover_zero": "当日有效收盘但成交额=0（可能停牌/无成交）",
+            "turnover_negative_invalid": "成交额为负（数据异常）",
+            "invalid_price_or_bad_data": "收盘价为 NaN/Inf/≤0（非法价格）"
+          }
+        },
+        "live_not_traded_total": 1316,
+        "live_not_traded_split": {
+          "in_ma250_pool": 1203,
+          "warmup_lt_250d": 113,
+          "raw_close_missing_live": 933
         },
         "cum_vs_window_gap": {
           "pit_cum_minus_window": 308,
           "reason": "这些股票累计有效日≥250，但最近 250 日窗口内因停牌/缺数不足 250 根；MA250 使用滚动窗口，旧 PIT 使用累计口径，故出现差异。"
         },
-        "explanation": "v94 报告的 4717 vs 3822（差 895）来自两个口径差异：MA250 用 live & 滚动250窗口，v94 PIT 用 traded & 累计250日。统一为滚动窗口后，MA250=4717、PIT=3514，差 1203，全部为“有收盘但无成交额/停牌”的 live 非 traded 股票；v94 的 3822 与 3514 差 308 是累计口径多算的停牌/缺 bar 股票。",
+        "diff_list_file": "v95_1_pit_diff.csv",
+        "diff_by_board": {
+          "创业板": 577,
+          "沪市主板": 625,
+          "深市主板": 1,
+          "科创板": 0
+        },
+        "explanation": "MA250 用 live & 滚动250窗口，PIT 用 traded & 滚动250窗口；4717 vs 3514 差 1203 只全部为「有有效收盘但成交额缺失」，其中 832 只未复权收盘存在（纯成交额缺失），371 只未复权收盘亦缺失（疑似停牌/原始行情缺失）；成交额为 0 / 负 / 非法价格均为 0 只。v94 的 3822 只累计口径多算 308 只（停牌/缺 bar）。",
         "identity_checks": {
           "ma250_eq_both_plus_only": true,
           "pit_eq_both_plus_only": true,
-          "universe_eq_partition": true
-        }
+          "universe_eq_partition": true,
+          "breakdown_sums_to_diff": true
+        },
+        "diff_list_written": true
       },
       "adjustmentAudit": {
         "price_roles_in_source": {
           "signal_price": "arr.npy = 腾讯 qfq 前复权 OHLC（radar_update.py:kline, radar_ind_v2.py:80）",
           "adjusted_price": "arr.npy qfq，连续价格；用于 MA/HHV250/RS 等信号",
-          "execution_price": "v95 起组合成交模拟改用未复权价：buy=open_raw（qfq_open×raw_close/qfq_close），sell=raw_close.npy",
+          "execution_price": "v95.1：逐笔订单状态机用未复权价：buy=推导的未复权 open_raw（qfq_open×raw_close/qfq_close），sell=raw_close.npy",
           "total_return_price": "未接入；qfq 仅作为含分红再投资的近似代理，现金分红/送转逐笔现金核算待补"
         },
         "source_label_bug": "v90(5) 数据源标签曾误写为“未复权收盘”，已在 v94 修正为 qfq 前复权",
         "stocks_with_factor_jump_gt_0_5pct": 2856,
         "sample_stocks": 36,
-        "sample_method": "按 板块 × 因子变化幅度（small≤2% / medium≤15% / large>15%）分层，每格最多3只，优先跳变次数多者；非全样本推断",
+        "sample_method": "目的性抽样：按 板块 × 因子变化幅度（small≤2% / medium≤15% / large>15%）分层，每格最多3只，优先跳变次数多者；非随机、不代表全市场分布",
         "sample_cells": {
           "创业板|large": 3,
           "创业板|medium": 3,
@@ -806,7 +1894,37 @@
           "medium": 12,
           "large": 12
         },
-        "company_action_proxy_note": "仅凭复权因子跳变无法区分现金分红/送转/配股；按跳变幅度做代理分档，精确类型需接入公司行为明细表。",
+        "company_action_proxy_note": "仅凭复权因子跳变无法区分现金分红/送转/配股；按跳变幅度做代理分档，复权事件类型未经真实公司行为数据（分红/送转/配股公告）验证，精确类型需接入公司行为明细表。",
+        "random_seed": 20261227,
+        "random_sample_method": "分层随机抽样：按 板块 × 因子变化幅度 分格，格内以 numpy RandomState(20261227) 无放回随机抽最多3只；固定种子可复现；用于观察一般股票的复权影响（与目的性样本分开披露）",
+        "random_sample_stocks": 36,
+        "random_samples_by_board": {
+          "创业板": 9,
+          "沪市主板": 9,
+          "深市主板": 9,
+          "科创板": 9
+        },
+        "random_samples_by_severity": {
+          "small": 12,
+          "medium": 12,
+          "large": 12
+        },
+        "random_sample_missing": 5,
+        "purposive_sample_ret126_abs_diff": {
+          "n": 30,
+          "missing": 6,
+          "mean": 3.28,
+          "median": 0.9225,
+          "max": 29.459
+        },
+        "random_sample_ret126_abs_diff": {
+          "n": 31,
+          "missing": 5,
+          "mean": 1.0128,
+          "median": 0.0,
+          "max": 18.504
+        },
+        "company_action_verified": false,
         "cross_section_return_diff_pct": {
           "ret20": {
             "n": 4266,
@@ -831,481 +1949,844 @@
           "missing_stocks_ret20": 954,
           "missing_stocks_ret126": 976
         },
-        "conclusion": "主指标用 qfq 前复权；v95 成交模拟已切换未复权买卖价。qfq 收益与 raw 收益在 126 日存在实质差异，说明公司行为对长周期收益有影响；但现金分红再投资与逐笔公司行为现金仍未入账，保留 CORPORATE_ACTION_TOTAL_RETURN_NOT_RESOLVED。"
+        "conclusion": "主指标用 qfq 前复权；v95.1 成交模拟用未复权价逐笔记账。qfq 收益与 raw 收益在 126 日存在实质差异；复权因子跳变幅度仅为公司行为代理；现金分红再投资与逐笔公司行为现金仍未入账，保留 CORPORATE_ACTION_TOTAL_RETURN_NOT_RESOLVED。"
+      },
+      "validPriceAudit": {
+        "definition": "valid_price(x) := np.isfinite(x) & (x > 0)",
+        "cache_counts": {
+          "qfq_close": {
+            "total": 2004480,
+            "nan": 21915,
+            "inf": 0,
+            "zero": 0,
+            "negative": 0,
+            "valid_positive": 1982565
+          },
+          "qfq_open": {
+            "total": 2004480,
+            "nan": 21915,
+            "inf": 0,
+            "zero": 0,
+            "negative": 0,
+            "valid_positive": 1982565
+          },
+          "qfq_high": {
+            "total": 2004480,
+            "nan": 21915,
+            "inf": 0,
+            "zero": 0,
+            "negative": 0,
+            "valid_positive": 1982565
+          },
+          "qfq_low": {
+            "total": 2004480,
+            "nan": 21915,
+            "inf": 0,
+            "zero": 0,
+            "negative": 0,
+            "valid_positive": 1982565
+          },
+          "raw_close": {
+            "total": 2004480,
+            "nan": 23935,
+            "inf": 0,
+            "zero": 0,
+            "negative": 0,
+            "valid_positive": 1980545
+          },
+          "amount": {
+            "nan": 23231,
+            "inf": 0,
+            "zero": 0,
+            "negative": 0,
+            "positive": 1981249,
+            "total": 2004480
+          }
+        },
+        "modules": {
+          "MA20/MA50/MA120/MA250（radar_ind_v2.py）": {
+            "valid_expr": "valid = valid_price(arr[:, :, 3])（isfinite & >0）；MA20/50/120/250 与 HHV250 同源",
+            "aligned": true
+          },
+          "Near250D High（radar_ind_v2.py / radar_v95_exec.py / radar_v90_stats.py）": {
+            "valid_expr": "近250日窗口内 valid 计数>=250 且 c/hhv>=0.9（c>0 有限）",
+            "aligned": true
+          },
+          "PIT Universe（_v95_audit.py）": {
+            "valid_expr": "valid_price(qfq_close) & 成交额>0（traded）；滚动250窗口有效bar>=250",
+            "aligned": true
+          },
+          "执行模拟（radar_v95_exec.py）": {
+            "valid_expr": "valid_price(close/open/raw_close)（isfinite & >0）",
+            "aligned": true
+          },
+          "强势股组合（radar_v90_stats.py）": {
+            "valid_expr": "valid = valid_price(c)（isfinite & >0）；买入/卖出有效价同源",
+            "aligned": true
+          }
+        },
+        "consistency_assertions": {
+          "qfq_close_valid_eq_isfinite_gt0": true,
+          "universe_eq_valid_plus_nan_plus_invalid": true,
+          "no_inf_zero_negative_in_cache": true
+        },
+        "note": "本地缓存未发现 inf / 零价 / 负价；此前 ~np.isnan 定义与 isfinite&>0 在当前缓存结果等价，但已统一为 isfinite&>0 并加入主指标、Near250D High、PIT、执行模拟与强势股组合。"
       }
     },
     "executionConstraints": {
       "available": true,
+      "simulatorVersion": "v95.1-order-state-machine",
       "holds": {
         "5": {
           "ideal": {
             "n": 129,
-            "meanPct": -1.33,
-            "winPct": 41.09,
-            "mddPct": -39.59,
-            "navTotalRetPct": -30.45,
-            "turnoverX": 2.0,
-            "fillRatePct": 99.89,
-            "filledRatePct": 99.53,
-            "partialRatePct": 0.0,
-            "unfilledRatePct": 0.11,
-            "unresolvedExitPct": 0.37,
-            "unresolvedExitCount": 77,
-            "unresolvedAvgDays": 66.1,
-            "unresolvedValuePct": 0.306,
+            "meanPct": -1.1,
+            "winPct": 44.19,
+            "mddPct": -31.53,
+            "navTotalRetPct": -22.3,
+            "turnoverX": 0.28,
+            "buy_order_fill_rate": 99.08,
+            "buy_amount_fill_rate": 97.38,
+            "sell_order_fill_rate": 99.65,
+            "sell_amount_fill_rate": 99.67,
+            "full_exit_rate": 99.65,
+            "unresolved_exit_rate": 0.34,
+            "unresolved_exit_rate_of_bought": 0.35,
+            "unfilled_rate": 0.92,
+            "unresolvedExitPct": 0.34,
+            "unresolvedExitCount": 72,
+            "unresolvedAvgDays": 43.2,
+            "unresolvedValuePct": 0.29,
             "delayedFillPct": 0.09,
             "avgExitDelayDays": 2.11,
             "avgImpactBp": 0.0,
-            "avgStocks": 161.8,
+            "avgStocks": 160.4,
             "statusCounts": {
-              "filled": 20791,
+              "filled": 20625,
               "partial": 0,
-              "unfilled_buy": 22,
-              "unresolved_exit": 77,
+              "unfilled_buy": 193,
+              "unresolved_exit": 72,
               "delayed_filled": 18,
               "targets": 20890
             },
-            "tPlus1Violations": 0
+            "tPlus1Violations": 0,
+            "amounts": {
+              "target_amount": 1867716940.73,
+              "buy_amount": 1818734187.26,
+              "buy_fee": 0.0,
+              "sell_amount": 1790858819.07,
+              "sell_fee": 0.0,
+              "filled_buy_shares": 147195100,
+              "filled_sell_shares": 146711900,
+              "unresolved_orders": 72
+            },
+            "legacyFillRatePct": 99.08
           },
           "with_fees": {
             "n": 129,
-            "meanPct": -1.38,
-            "winPct": 39.53,
-            "mddPct": -40.23,
-            "navTotalRetPct": -31.33,
-            "turnoverX": 2.0,
-            "fillRatePct": 99.89,
-            "filledRatePct": 99.53,
-            "partialRatePct": 0.0,
-            "unfilledRatePct": 0.11,
-            "unresolvedExitPct": 0.37,
-            "unresolvedExitCount": 77,
-            "unresolvedAvgDays": 66.1,
-            "unresolvedValuePct": 0.306,
+            "meanPct": -1.34,
+            "winPct": 40.31,
+            "mddPct": -34.5,
+            "navTotalRetPct": -26.34,
+            "turnoverX": 0.27,
+            "buy_order_fill_rate": 99.07,
+            "buy_amount_fill_rate": 97.24,
+            "sell_order_fill_rate": 99.65,
+            "sell_amount_fill_rate": 99.68,
+            "full_exit_rate": 99.65,
+            "unresolved_exit_rate": 0.34,
+            "unresolved_exit_rate_of_bought": 0.35,
+            "unfilled_rate": 0.93,
+            "unresolvedExitPct": 0.34,
+            "unresolvedExitCount": 72,
+            "unresolvedAvgDays": 43.2,
+            "unresolvedValuePct": 0.291,
             "delayedFillPct": 0.09,
             "avgExitDelayDays": 2.11,
             "avgImpactBp": 0.0,
-            "avgStocks": 161.8,
+            "avgStocks": 160.4,
             "statusCounts": {
-              "filled": 20791,
+              "filled": 20624,
               "partial": 0,
-              "unfilled_buy": 22,
-              "unresolved_exit": 77,
+              "unfilled_buy": 194,
+              "unresolved_exit": 72,
               "delayed_filled": 18,
               "targets": 20890
             },
-            "tPlus1Violations": 0
+            "tPlus1Violations": 0,
+            "amounts": {
+              "target_amount": 1823945841.02,
+              "buy_amount": 1773612025.2,
+              "buy_fee": 1773612.03,
+              "sell_amount": 1746359849.07,
+              "sell_fee": 2619539.77,
+              "filled_buy_shares": 143098200,
+              "filled_sell_shares": 142639400,
+              "unresolved_orders": 72
+            },
+            "legacyFillRatePct": 99.07
           },
           "limit_suspension": {
             "n": 129,
-            "meanPct": -1.46,
+            "meanPct": -1.42,
             "winPct": 36.43,
-            "mddPct": -41.24,
-            "navTotalRetPct": -32.48,
-            "turnoverX": 2.0,
-            "fillRatePct": 99.43,
-            "filledRatePct": 99.06,
-            "partialRatePct": 0.0,
-            "unfilledRatePct": 0.57,
-            "unresolvedExitPct": 0.37,
-            "unresolvedExitCount": 78,
-            "unresolvedAvgDays": 66.1,
-            "unresolvedValuePct": 0.31,
+            "mddPct": -35.84,
+            "navTotalRetPct": -27.87,
+            "turnoverX": 0.27,
+            "buy_order_fill_rate": 98.68,
+            "buy_amount_fill_rate": 96.73,
+            "sell_order_fill_rate": 99.65,
+            "sell_amount_fill_rate": 99.68,
+            "full_exit_rate": 99.65,
+            "unresolved_exit_rate": 0.35,
+            "unresolved_exit_rate_of_bought": 0.35,
+            "unfilled_rate": 1.32,
+            "unresolvedExitPct": 0.35,
+            "unresolvedExitCount": 73,
+            "unresolvedAvgDays": 43.2,
+            "unresolvedValuePct": 0.294,
             "delayedFillPct": 1.57,
             "avgExitDelayDays": 1.33,
             "avgImpactBp": 0.0,
-            "avgStocks": 161.0,
+            "avgStocks": 159.8,
             "statusCounts": {
-              "filled": 20693,
+              "filled": 20542,
               "partial": 0,
-              "unfilled_buy": 119,
-              "unresolved_exit": 78,
-              "delayed_filled": 329,
+              "unfilled_buy": 275,
+              "unresolved_exit": 73,
+              "delayed_filled": 327,
               "targets": 20890
             },
-            "tPlus1Violations": 0
+            "tPlus1Violations": 0,
+            "amounts": {
+              "target_amount": 1807032389.54,
+              "buy_amount": 1747972625.08,
+              "buy_fee": 1747972.63,
+              "sell_amount": 1719432852.0,
+              "sell_fee": 2579149.28,
+              "filled_buy_shares": 140702400,
+              "filled_sell_shares": 140247000,
+              "unresolved_orders": 73
+            },
+            "legacyFillRatePct": 98.68
           },
           "liquidity_impact": {
             "n": 129,
-            "meanPct": -1.47,
-            "winPct": 34.88,
-            "mddPct": -41.68,
-            "navTotalRetPct": -33.19,
-            "turnoverX": 1.95,
-            "fillRatePct": 99.89,
-            "filledRatePct": 94.06,
-            "partialRatePct": 5.46,
-            "unfilledRatePct": 0.11,
-            "unresolvedExitPct": 0.37,
-            "unresolvedExitCount": 77,
-            "unresolvedAvgDays": 66.1,
-            "unresolvedValuePct": 0.305,
-            "delayedFillPct": 0.09,
-            "avgExitDelayDays": 2.11,
-            "avgImpactBp": 4.43,
-            "avgStocks": 161.8,
+            "meanPct": -1.37,
+            "winPct": 37.21,
+            "mddPct": -34.94,
+            "navTotalRetPct": -26.92,
+            "turnoverX": 0.27,
+            "buy_order_fill_rate": 99.08,
+            "buy_amount_fill_rate": 97.19,
+            "sell_order_fill_rate": 99.65,
+            "sell_amount_fill_rate": 99.68,
+            "full_exit_rate": 99.65,
+            "unresolved_exit_rate": 0.35,
+            "unresolved_exit_rate_of_bought": 0.35,
+            "unfilled_rate": 0.92,
+            "unresolvedExitPct": 0.35,
+            "unresolvedExitCount": 73,
+            "unresolvedAvgDays": 49.5,
+            "unresolvedValuePct": 0.289,
+            "delayedFillPct": 0.16,
+            "avgExitDelayDays": 1.5,
+            "avgImpactBp": 3.52,
+            "avgStocks": 160.4,
             "statusCounts": {
-              "filled": 19650,
-              "partial": 1141,
-              "unfilled_buy": 22,
-              "unresolved_exit": 77,
-              "delayed_filled": 18,
+              "filled": 20608,
+              "partial": 16,
+              "unfilled_buy": 193,
+              "unresolved_exit": 73,
+              "delayed_filled": 34,
               "targets": 20890
             },
-            "tPlus1Violations": 0
+            "tPlus1Violations": 0,
+            "amounts": {
+              "target_amount": 1818089771.86,
+              "buy_amount": 1766981718.47,
+              "buy_fee": 1766981.72,
+              "sell_amount": 1739246238.73,
+              "sell_fee": 2608869.36,
+              "filled_buy_shares": 142464600,
+              "filled_sell_shares": 142013100,
+              "unresolved_orders": 73
+            },
+            "legacyFillRatePct": 99.08
           },
           "full_realistic": {
             "n": 129,
-            "meanPct": -1.53,
-            "winPct": 34.88,
-            "mddPct": -42.52,
-            "navTotalRetPct": -34.17,
-            "turnoverX": 1.95,
-            "fillRatePct": 99.43,
-            "filledRatePct": 93.66,
-            "partialRatePct": 5.39,
-            "unfilledRatePct": 0.57,
-            "unresolvedExitPct": 0.37,
-            "unresolvedExitCount": 78,
-            "unresolvedAvgDays": 66.1,
-            "unresolvedValuePct": 0.307,
-            "delayedFillPct": 1.57,
-            "avgExitDelayDays": 1.33,
-            "avgImpactBp": 4.41,
-            "avgStocks": 161.0,
+            "meanPct": -1.45,
+            "winPct": 36.43,
+            "mddPct": -36.31,
+            "navTotalRetPct": -28.47,
+            "turnoverX": 0.27,
+            "buy_order_fill_rate": 98.68,
+            "buy_amount_fill_rate": 96.71,
+            "sell_order_fill_rate": 99.65,
+            "sell_amount_fill_rate": 99.68,
+            "full_exit_rate": 99.64,
+            "unresolved_exit_rate": 0.36,
+            "unresolved_exit_rate_of_bought": 0.36,
+            "unfilled_rate": 1.32,
+            "unresolvedExitPct": 0.36,
+            "unresolvedExitCount": 75,
+            "unresolvedAvgDays": 54.8,
+            "unresolvedValuePct": 0.295,
+            "delayedFillPct": 1.61,
+            "avgExitDelayDays": 1.3,
+            "avgImpactBp": 3.5,
+            "avgStocks": 159.8,
             "statusCounts": {
-              "filled": 19566,
-              "partial": 1127,
-              "unfilled_buy": 119,
-              "unresolved_exit": 78,
-              "delayed_filled": 329,
+              "filled": 20525,
+              "partial": 15,
+              "unfilled_buy": 275,
+              "unresolved_exit": 75,
+              "delayed_filled": 337,
               "targets": 20890
             },
-            "tPlus1Violations": 0
+            "tPlus1Violations": 0,
+            "amounts": {
+              "target_amount": 1800537659.28,
+              "buy_amount": 1741283051.58,
+              "buy_fee": 1741283.05,
+              "sell_amount": 1712154714.33,
+              "sell_fee": 2568232.07,
+              "filled_buy_shares": 140043900,
+              "filled_sell_shares": 139591600,
+              "unresolved_orders": 75
+            },
+            "legacyFillRatePct": 98.68
           }
         },
         "20": {
           "ideal": {
             "n": 114,
-            "meanPct": -5.55,
-            "winPct": 36.84,
-            "mddPct": -33.53,
-            "navTotalRetPct": -29.84,
-            "turnoverX": 2.0,
-            "fillRatePct": 99.9,
-            "filledRatePct": 99.61,
-            "partialRatePct": 0.0,
-            "unfilledRatePct": 0.1,
+            "meanPct": -4.26,
+            "winPct": 38.6,
+            "mddPct": -26.57,
+            "navTotalRetPct": -23.29,
+            "turnoverX": 0.07,
+            "buy_order_fill_rate": 96.19,
+            "buy_amount_fill_rate": 91.83,
+            "sell_order_fill_rate": 99.71,
+            "sell_amount_fill_rate": 99.61,
+            "full_exit_rate": 99.71,
+            "unresolved_exit_rate": 0.28,
+            "unresolved_exit_rate_of_bought": 0.29,
+            "unfilled_rate": 3.81,
             "unresolvedExitPct": 0.28,
-            "unresolvedExitCount": 52,
+            "unresolvedExitCount": 51,
             "unresolvedAvgDays": 14.1,
-            "unresolvedValuePct": 0.367,
+            "unresolvedValuePct": 0.344,
             "delayedFillPct": 0.11,
             "avgExitDelayDays": 2.62,
             "avgImpactBp": 0.0,
-            "avgStocks": 160.3,
+            "avgStocks": 154.3,
             "statusCounts": {
-              "filled": 18217,
+              "filled": 17540,
               "partial": 0,
-              "unfilled_buy": 19,
-              "unresolved_exit": 52,
+              "unfilled_buy": 697,
+              "unresolved_exit": 51,
               "delayed_filled": 21,
               "targets": 18288
             },
-            "tPlus1Violations": 0
+            "tPlus1Violations": 0,
+            "amounts": {
+              "target_amount": 475260063.02,
+              "buy_amount": 436408121.77,
+              "buy_fee": 0.0,
+              "sell_amount": 411626403.97,
+              "sell_fee": 0.0,
+              "filled_buy_shares": 36413700,
+              "filled_sell_shares": 36271100,
+              "unresolved_orders": 51
+            },
+            "legacyFillRatePct": 96.19
           },
           "with_fees": {
             "n": 114,
-            "meanPct": -5.6,
+            "meanPct": -4.48,
             "winPct": 35.96,
-            "mddPct": -33.65,
-            "navTotalRetPct": -30.04,
-            "turnoverX": 2.0,
-            "fillRatePct": 99.9,
-            "filledRatePct": 99.61,
-            "partialRatePct": 0.0,
-            "unfilledRatePct": 0.1,
+            "mddPct": -27.17,
+            "navTotalRetPct": -24.27,
+            "turnoverX": 0.07,
+            "buy_order_fill_rate": 96.19,
+            "buy_amount_fill_rate": 91.7,
+            "sell_order_fill_rate": 99.71,
+            "sell_amount_fill_rate": 99.61,
+            "full_exit_rate": 99.71,
+            "unresolved_exit_rate": 0.28,
+            "unresolved_exit_rate_of_bought": 0.29,
+            "unfilled_rate": 3.81,
             "unresolvedExitPct": 0.28,
-            "unresolvedExitCount": 52,
+            "unresolvedExitCount": 51,
             "unresolvedAvgDays": 14.1,
-            "unresolvedValuePct": 0.367,
+            "unresolvedValuePct": 0.344,
             "delayedFillPct": 0.11,
             "avgExitDelayDays": 2.62,
             "avgImpactBp": 0.0,
-            "avgStocks": 160.3,
+            "avgStocks": 154.3,
             "statusCounts": {
-              "filled": 18217,
+              "filled": 17540,
               "partial": 0,
-              "unfilled_buy": 19,
-              "unresolved_exit": 52,
+              "unfilled_buy": 697,
+              "unresolved_exit": 51,
               "delayed_filled": 21,
               "targets": 18288
             },
-            "tPlus1Violations": 0
+            "tPlus1Violations": 0,
+            "amounts": {
+              "target_amount": 473078430.87,
+              "buy_amount": 433813837.1,
+              "buy_fee": 433813.84,
+              "sell_amount": 409119011.97,
+              "sell_fee": 613678.52,
+              "filled_buy_shares": 36174700,
+              "filled_sell_shares": 36034000,
+              "unresolved_orders": 51
+            },
+            "legacyFillRatePct": 96.19
           },
           "limit_suspension": {
             "n": 114,
-            "meanPct": -5.63,
-            "winPct": 35.96,
-            "mddPct": -33.73,
-            "navTotalRetPct": -30.16,
-            "turnoverX": 2.0,
-            "fillRatePct": 99.39,
-            "filledRatePct": 99.09,
-            "partialRatePct": 0.0,
-            "unfilledRatePct": 0.61,
-            "unresolvedExitPct": 0.31,
-            "unresolvedExitCount": 56,
+            "meanPct": -4.49,
+            "winPct": 36.84,
+            "mddPct": -27.16,
+            "navTotalRetPct": -24.3,
+            "turnoverX": 0.07,
+            "buy_order_fill_rate": 95.69,
+            "buy_amount_fill_rate": 91.27,
+            "sell_order_fill_rate": 99.69,
+            "sell_amount_fill_rate": 99.55,
+            "full_exit_rate": 99.69,
+            "unresolved_exit_rate": 0.3,
+            "unresolved_exit_rate_of_bought": 0.31,
+            "unfilled_rate": 4.31,
+            "unresolvedExitPct": 0.3,
+            "unresolvedExitCount": 55,
             "unresolvedAvgDays": 14.1,
-            "unresolvedValuePct": 0.39,
-            "delayedFillPct": 1.51,
-            "avgExitDelayDays": 1.36,
+            "unresolvedValuePct": 0.367,
+            "delayedFillPct": 1.39,
+            "avgExitDelayDays": 1.38,
             "avgImpactBp": 0.0,
-            "avgStocks": 159.4,
+            "avgStocks": 153.5,
             "statusCounts": {
-              "filled": 18121,
+              "filled": 17445,
               "partial": 0,
-              "unfilled_buy": 111,
-              "unresolved_exit": 56,
-              "delayed_filled": 277,
+              "unfilled_buy": 788,
+              "unresolved_exit": 55,
+              "delayed_filled": 254,
               "targets": 18288
             },
-            "tPlus1Violations": 0
+            "tPlus1Violations": 0,
+            "amounts": {
+              "target_amount": 473905209.94,
+              "buy_amount": 432511850.9,
+              "buy_fee": 432511.85,
+              "sell_amount": 407682789.99,
+              "sell_fee": 611524.18,
+              "filled_buy_shares": 36037700,
+              "filled_sell_shares": 35874100,
+              "unresolved_orders": 55
+            },
+            "legacyFillRatePct": 95.69
           },
           "liquidity_impact": {
             "n": 114,
-            "meanPct": -5.68,
-            "winPct": 34.21,
-            "mddPct": -33.81,
-            "navTotalRetPct": -30.39,
-            "turnoverX": 1.95,
-            "fillRatePct": 99.9,
-            "filledRatePct": 94.03,
-            "partialRatePct": 5.58,
-            "unfilledRatePct": 0.1,
+            "meanPct": -4.5,
+            "winPct": 35.09,
+            "mddPct": -27.22,
+            "navTotalRetPct": -24.35,
+            "turnoverX": 0.07,
+            "buy_order_fill_rate": 96.18,
+            "buy_amount_fill_rate": 91.7,
+            "sell_order_fill_rate": 99.71,
+            "sell_amount_fill_rate": 99.61,
+            "full_exit_rate": 99.71,
+            "unresolved_exit_rate": 0.28,
+            "unresolved_exit_rate_of_bought": 0.29,
+            "unfilled_rate": 3.82,
             "unresolvedExitPct": 0.28,
-            "unresolvedExitCount": 52,
+            "unresolvedExitCount": 51,
             "unresolvedAvgDays": 14.1,
-            "unresolvedValuePct": 0.331,
+            "unresolvedValuePct": 0.345,
             "delayedFillPct": 0.11,
             "avgExitDelayDays": 2.62,
-            "avgImpactBp": 4.42,
-            "avgStocks": 160.3,
+            "avgImpactBp": 1.9,
+            "avgStocks": 154.3,
             "statusCounts": {
-              "filled": 17197,
-              "partial": 1020,
-              "unfilled_buy": 19,
-              "unresolved_exit": 52,
+              "filled": 17539,
+              "partial": 0,
+              "unfilled_buy": 698,
+              "unresolved_exit": 51,
               "delayed_filled": 21,
               "targets": 18288
             },
-            "tPlus1Violations": 0
+            "tPlus1Violations": 0,
+            "amounts": {
+              "target_amount": 472888742.33,
+              "buy_amount": 433632176.44,
+              "buy_fee": 433632.18,
+              "sell_amount": 408860633.54,
+              "sell_fee": 613290.95,
+              "filled_buy_shares": 36155600,
+              "filled_sell_shares": 36014900,
+              "unresolved_orders": 51
+            },
+            "legacyFillRatePct": 96.18
           },
           "full_realistic": {
             "n": 114,
-            "meanPct": -5.68,
-            "winPct": 33.33,
-            "mddPct": -33.77,
-            "navTotalRetPct": -30.38,
-            "turnoverX": 1.94,
-            "fillRatePct": 99.39,
-            "filledRatePct": 93.59,
-            "partialRatePct": 5.5,
-            "unfilledRatePct": 0.61,
-            "unresolvedExitPct": 0.31,
-            "unresolvedExitCount": 56,
+            "meanPct": -4.51,
+            "winPct": 35.09,
+            "mddPct": -27.21,
+            "navTotalRetPct": -24.39,
+            "turnoverX": 0.07,
+            "buy_order_fill_rate": 95.69,
+            "buy_amount_fill_rate": 91.27,
+            "sell_order_fill_rate": 99.69,
+            "sell_amount_fill_rate": 99.55,
+            "full_exit_rate": 99.69,
+            "unresolved_exit_rate": 0.3,
+            "unresolved_exit_rate_of_bought": 0.31,
+            "unfilled_rate": 4.31,
+            "unresolvedExitPct": 0.3,
+            "unresolvedExitCount": 55,
             "unresolvedAvgDays": 14.1,
-            "unresolvedValuePct": 0.353,
-            "delayedFillPct": 1.51,
-            "avgExitDelayDays": 1.36,
-            "avgImpactBp": 4.4,
-            "avgStocks": 159.4,
+            "unresolvedValuePct": 0.367,
+            "delayedFillPct": 1.39,
+            "avgExitDelayDays": 1.38,
+            "avgImpactBp": 1.9,
+            "avgStocks": 153.5,
             "statusCounts": {
-              "filled": 17115,
-              "partial": 1006,
-              "unfilled_buy": 111,
-              "unresolved_exit": 56,
-              "delayed_filled": 277,
+              "filled": 17445,
+              "partial": 0,
+              "unfilled_buy": 788,
+              "unresolved_exit": 55,
+              "delayed_filled": 254,
               "targets": 18288
             },
-            "tPlus1Violations": 0
+            "tPlus1Violations": 0,
+            "amounts": {
+              "target_amount": 473703142.43,
+              "buy_amount": 432347980.44,
+              "buy_fee": 432347.98,
+              "sell_amount": 407432820.01,
+              "sell_fee": 611149.23,
+              "filled_buy_shares": 36016600,
+              "filled_sell_shares": 35853000,
+              "unresolved_orders": 55
+            },
+            "legacyFillRatePct": 95.69
           }
         },
         "60": {
           "ideal": {
             "n": 74,
-            "meanPct": -10.31,
-            "winPct": 5.41,
-            "mddPct": -15.0,
-            "navTotalRetPct": -12.34,
-            "turnoverX": 2.0,
-            "fillRatePct": 99.87,
-            "filledRatePct": 99.02,
-            "partialRatePct": 0.0,
-            "unfilledRatePct": 0.13,
-            "unresolvedExitPct": 0.85,
-            "unresolvedExitCount": 107,
+            "meanPct": -5.89,
+            "winPct": 9.46,
+            "mddPct": -8.88,
+            "navTotalRetPct": -7.15,
+            "turnoverX": 0.02,
+            "buy_order_fill_rate": 81.22,
+            "buy_amount_fill_rate": 78.08,
+            "sell_order_fill_rate": 99.11,
+            "sell_amount_fill_rate": 99.49,
+            "full_exit_rate": 99.11,
+            "unresolved_exit_rate": 0.73,
+            "unresolved_exit_rate_of_bought": 0.89,
+            "unfilled_rate": 18.78,
+            "unresolvedExitPct": 0.73,
+            "unresolvedExitCount": 91,
             "unresolvedAvgDays": 28.6,
-            "unresolvedValuePct": 0.47,
-            "delayedFillPct": 0.1,
-            "avgExitDelayDays": 2.75,
+            "unresolvedValuePct": 0.347,
+            "delayedFillPct": 0.09,
+            "avgExitDelayDays": 2.64,
             "avgImpactBp": 0.0,
-            "avgStocks": 169.3,
+            "avgStocks": 137.7,
             "statusCounts": {
-              "filled": 12420,
+              "filled": 10096,
               "partial": 0,
-              "unfilled_buy": 16,
-              "unresolved_exit": 107,
-              "delayed_filled": 12,
+              "unfilled_buy": 2356,
+              "unresolved_exit": 91,
+              "delayed_filled": 11,
               "targets": 12543
             },
-            "tPlus1Violations": 0
+            "tPlus1Violations": 0,
+            "amounts": {
+              "target_amount": 120681405.39,
+              "buy_amount": 94231690.03,
+              "buy_fee": 0.0,
+              "sell_amount": 86656073.96,
+              "sell_fee": 0.0,
+              "filled_buy_shares": 7984600,
+              "filled_sell_shares": 7944100,
+              "unresolved_orders": 91
+            },
+            "legacyFillRatePct": 81.22
           },
           "with_fees": {
             "n": 74,
-            "meanPct": -10.35,
-            "winPct": 5.41,
-            "mddPct": -15.04,
-            "navTotalRetPct": -12.4,
-            "turnoverX": 2.0,
-            "fillRatePct": 99.87,
-            "filledRatePct": 99.02,
-            "partialRatePct": 0.0,
-            "unfilledRatePct": 0.13,
-            "unresolvedExitPct": 0.85,
-            "unresolvedExitCount": 107,
+            "meanPct": -6.07,
+            "winPct": 6.76,
+            "mddPct": -9.04,
+            "navTotalRetPct": -7.37,
+            "turnoverX": 0.02,
+            "buy_order_fill_rate": 81.22,
+            "buy_amount_fill_rate": 77.98,
+            "sell_order_fill_rate": 99.11,
+            "sell_amount_fill_rate": 99.49,
+            "full_exit_rate": 99.11,
+            "unresolved_exit_rate": 0.73,
+            "unresolved_exit_rate_of_bought": 0.89,
+            "unfilled_rate": 18.78,
+            "unresolvedExitPct": 0.73,
+            "unresolvedExitCount": 91,
             "unresolvedAvgDays": 28.6,
-            "unresolvedValuePct": 0.47,
-            "delayedFillPct": 0.1,
-            "avgExitDelayDays": 2.75,
+            "unresolvedValuePct": 0.347,
+            "delayedFillPct": 0.09,
+            "avgExitDelayDays": 2.64,
             "avgImpactBp": 0.0,
-            "avgStocks": 169.3,
+            "avgStocks": 137.7,
             "statusCounts": {
-              "filled": 12420,
+              "filled": 10096,
               "partial": 0,
-              "unfilled_buy": 16,
-              "unresolved_exit": 107,
-              "delayed_filled": 12,
+              "unfilled_buy": 2356,
+              "unresolved_exit": 91,
+              "delayed_filled": 11,
               "targets": 12543
             },
-            "tPlus1Violations": 0
+            "tPlus1Violations": 0,
+            "amounts": {
+              "target_amount": 120628603.01,
+              "buy_amount": 94068595.64,
+              "buy_fee": 94068.6,
+              "sell_amount": 86500092.96,
+              "sell_fee": 129750.14,
+              "filled_buy_shares": 7971000,
+              "filled_sell_shares": 7930500,
+              "unresolved_orders": 91
+            },
+            "legacyFillRatePct": 81.22
           },
           "limit_suspension": {
             "n": 74,
-            "meanPct": -10.3,
-            "winPct": 6.76,
-            "mddPct": -14.97,
-            "navTotalRetPct": -12.33,
-            "turnoverX": 2.0,
-            "fillRatePct": 99.39,
-            "filledRatePct": 98.53,
-            "partialRatePct": 0.0,
-            "unfilledRatePct": 0.61,
-            "unresolvedExitPct": 0.85,
-            "unresolvedExitCount": 107,
+            "meanPct": -5.98,
+            "winPct": 8.11,
+            "mddPct": -8.92,
+            "navTotalRetPct": -7.27,
+            "turnoverX": 0.02,
+            "buy_order_fill_rate": 80.77,
+            "buy_amount_fill_rate": 77.6,
+            "sell_order_fill_rate": 99.1,
+            "sell_amount_fill_rate": 99.49,
+            "full_exit_rate": 99.1,
+            "unresolved_exit_rate": 0.73,
+            "unresolved_exit_rate_of_bought": 0.9,
+            "unfilled_rate": 19.23,
+            "unresolvedExitPct": 0.73,
+            "unresolvedExitCount": 91,
             "unresolvedAvgDays": 28.6,
-            "unresolvedValuePct": 0.474,
-            "delayedFillPct": 0.43,
-            "avgExitDelayDays": 1.52,
+            "unresolvedValuePct": 0.347,
+            "delayedFillPct": 0.41,
+            "avgExitDelayDays": 1.48,
             "avgImpactBp": 0.0,
-            "avgStocks": 168.5,
+            "avgStocks": 136.9,
             "statusCounts": {
-              "filled": 12359,
+              "filled": 10040,
               "partial": 0,
-              "unfilled_buy": 77,
-              "unresolved_exit": 107,
-              "delayed_filled": 54,
+              "unfilled_buy": 2412,
+              "unresolved_exit": 91,
+              "delayed_filled": 52,
               "targets": 12543
             },
-            "tPlus1Violations": 0
+            "tPlus1Violations": 0,
+            "amounts": {
+              "target_amount": 120630590.51,
+              "buy_amount": 93604614.8,
+              "buy_fee": 93604.61,
+              "sell_amount": 86139347.96,
+              "sell_fee": 129209.02,
+              "filled_buy_shares": 7925700,
+              "filled_sell_shares": 7885100,
+              "unresolved_orders": 91
+            },
+            "legacyFillRatePct": 80.77
           },
           "liquidity_impact": {
             "n": 74,
-            "meanPct": -10.37,
-            "winPct": 5.41,
-            "mddPct": -15.0,
-            "navTotalRetPct": -12.42,
-            "turnoverX": 1.95,
-            "fillRatePct": 99.87,
-            "filledRatePct": 94.33,
-            "partialRatePct": 4.69,
-            "unfilledRatePct": 0.13,
-            "unresolvedExitPct": 0.85,
-            "unresolvedExitCount": 107,
+            "meanPct": -6.08,
+            "winPct": 6.76,
+            "mddPct": -9.05,
+            "navTotalRetPct": -7.38,
+            "turnoverX": 0.02,
+            "buy_order_fill_rate": 81.22,
+            "buy_amount_fill_rate": 77.99,
+            "sell_order_fill_rate": 99.11,
+            "sell_amount_fill_rate": 99.49,
+            "full_exit_rate": 99.11,
+            "unresolved_exit_rate": 0.73,
+            "unresolved_exit_rate_of_bought": 0.89,
+            "unfilled_rate": 18.78,
+            "unresolvedExitPct": 0.73,
+            "unresolvedExitCount": 91,
             "unresolvedAvgDays": 28.6,
-            "unresolvedValuePct": 0.451,
-            "delayedFillPct": 0.1,
-            "avgExitDelayDays": 2.75,
-            "avgImpactBp": 4.2,
-            "avgStocks": 169.3,
+            "unresolvedValuePct": 0.347,
+            "delayedFillPct": 0.09,
+            "avgExitDelayDays": 2.64,
+            "avgImpactBp": 1.04,
+            "avgStocks": 137.7,
             "statusCounts": {
-              "filled": 11832,
-              "partial": 588,
-              "unfilled_buy": 16,
-              "unresolved_exit": 107,
-              "delayed_filled": 12,
+              "filled": 10096,
+              "partial": 0,
+              "unfilled_buy": 2356,
+              "unresolved_exit": 91,
+              "delayed_filled": 11,
               "targets": 12543
             },
-            "tPlus1Violations": 0
+            "tPlus1Violations": 0,
+            "amounts": {
+              "target_amount": 120625240.21,
+              "buy_amount": 94069916.35,
+              "buy_fee": 94069.92,
+              "sell_amount": 86488739.04,
+              "sell_fee": 129733.11,
+              "filled_buy_shares": 7970500,
+              "filled_sell_shares": 7930000,
+              "unresolved_orders": 91
+            },
+            "legacyFillRatePct": 81.22
           },
           "full_realistic": {
             "n": 74,
-            "meanPct": -10.28,
-            "winPct": 6.76,
-            "mddPct": -14.88,
-            "navTotalRetPct": -12.3,
-            "turnoverX": 1.95,
-            "fillRatePct": 99.39,
-            "filledRatePct": 93.92,
-            "partialRatePct": 4.62,
-            "unfilledRatePct": 0.61,
-            "unresolvedExitPct": 0.85,
-            "unresolvedExitCount": 107,
+            "meanPct": -5.99,
+            "winPct": 8.11,
+            "mddPct": -8.93,
+            "navTotalRetPct": -7.28,
+            "turnoverX": 0.02,
+            "buy_order_fill_rate": 80.77,
+            "buy_amount_fill_rate": 77.6,
+            "sell_order_fill_rate": 99.1,
+            "sell_amount_fill_rate": 99.49,
+            "full_exit_rate": 99.1,
+            "unresolved_exit_rate": 0.73,
+            "unresolved_exit_rate_of_bought": 0.9,
+            "unfilled_rate": 19.23,
+            "unresolvedExitPct": 0.73,
+            "unresolvedExitCount": 91,
             "unresolvedAvgDays": 28.6,
-            "unresolvedValuePct": 0.45,
-            "delayedFillPct": 0.43,
-            "avgExitDelayDays": 1.52,
-            "avgImpactBp": 4.18,
-            "avgStocks": 168.5,
+            "unresolvedValuePct": 0.347,
+            "delayedFillPct": 0.41,
+            "avgExitDelayDays": 1.48,
+            "avgImpactBp": 1.04,
+            "avgStocks": 136.9,
             "statusCounts": {
-              "filled": 11780,
-              "partial": 579,
-              "unfilled_buy": 77,
-              "unresolved_exit": 107,
-              "delayed_filled": 54,
+              "filled": 10040,
+              "partial": 0,
+              "unfilled_buy": 2412,
+              "unresolved_exit": 91,
+              "delayed_filled": 52,
               "targets": 12543
             },
-            "tPlus1Violations": 0
+            "tPlus1Violations": 0,
+            "amounts": {
+              "target_amount": 120627217.07,
+              "buy_amount": 93606439.61,
+              "buy_fee": 93606.44,
+              "sell_amount": 86128856.77,
+              "sell_fee": 129193.29,
+              "filled_buy_shares": 7924900,
+              "filled_sell_shares": 7884300,
+              "unresolved_orders": 91
+            },
+            "legacyFillRatePct": 80.77
           }
         }
+      },
+      "metricDefinitions": {
+        "buy_order_fill_rate": "买入订单数量成交率 = 有任一买入成交的订单数 / 目标订单数",
+        "buy_amount_fill_rate": "买入金额成交率 = 实际买入金额合计 / 目标买入金额合计",
+        "sell_order_fill_rate": "卖出订单数量成交率 = 有任一卖出成交的已建仓订单数 / 已建仓订单数",
+        "sell_amount_fill_rate": "卖出数量成交率 = 已卖出股数 / 已买入股数（股数口径；应卖金额随卖出日价格与延迟天数变化，非稳定分母）",
+        "full_exit_rate": "完整平仓率 = 已全部卖出（剩余股数=0）的已建仓订单数 / 已建仓订单数",
+        "unresolved_exit_rate": "未解决退出率 = 期末仍有剩余股数的订单数 / 目标订单数",
+        "legacyFillRatePct": "v95 旧 fillRatePct，实为买入订单数量成交率（fillRatePct = bought_n/targets），仅作新旧对照，禁止称为整体成交率",
+        "buy_fill_ratio_order": "单笔：买入金额 / 该笔目标买入金额",
+        "sell_fill_ratio_order": "单笔：已卖出股数 / 已买入股数"
       },
       "assumptions": {
         "fundPerLot": 100000000.0,
         "participationCap": 0.01,
+        "participationCapSell": 0.01,
+        "lotSize": 100,
         "baseCostOneSide": 0.001,
         "stampDutySell": 0.0005,
-        "impactModel": "sqrt(参与率/1%) × 10bp 单边；买入与卖出均计",
-        "tPlus1": "买入 t+1 未复权开盘、最早卖出 t+1+w 未复权收盘（w≥5），逐笔满足 T+1",
-        "limitUpBuy": "未复权开盘价 ≥ round(前收×(1+涨跌幅限制),2) 时无法买入",
-        "limitDownSell": "卖出日未复权收盘 ≤ 跌停价时无法卖出；最多顺延 5 个交易日，仍无法卖出则标记 UNRESOLVED_EXIT",
-        "unresolvedExit": "UNRESOLVED_EXIT 不虚构卖出价，继续按未复权收盘逐日盯市至数据末端；不扣卖出费用",
-        "suspension": "未复权收盘缺失或成交额≤0 视为停牌，禁止买入/卖出",
-        "executionPrice": "买入=未复权 open（qfq_open × 同日 raw_close/qfq_close）；卖出=raw_close.npy 未复权收盘；qfq 仅用于信号",
+        "impactModel": "sqrt(参与率/1%) × 10bp 单边；买入端按买入日成交额、卖出端按每个卖出日成交额分别重算",
+        "cashTiming": "每日先用上日收盘后的可用现金在开盘买入，再于收盘卖出到期持仓；同日收盘卖出所得不得用于当日开盘买入",
+        "tPlus1": "买入 je 日未复权开盘、最早卖出 je+w 未复权收盘（w≥5），逐笔满足 T+1",
+        "limitUpBuy": "未复权开盘价 ≥ round(前收×(1+涨跌幅限制),2) 时无法买入（日线代理）",
+        "limitDownSell": "卖出日未复权收盘 ≤ 跌停价时无法卖出（日线跌停不可卖代理，非真实盘口排队）；最多顺延 5 个交易日，仍卖不完则剩余股数标记 UNRESOLVED_EXIT",
+        "sellConstraint": "卖出按卖出日成交额 × 1% 计算可卖股数；部分卖出后剩余股数后续交易日继续挂单并逐日重算冲击成本；部分卖出不得视为全部平仓",
+        "unresolvedExit": "UNRESOLVED_EXIT 冻结卖出、不虚构卖出价，剩余股数按未复权收盘逐日盯市至数据末端；不扣卖出费用",
+        "suspension": "未复权收盘缺失或成交额≤0 视为停牌（无成交），禁止买入/卖出；卖出延迟窗口按交易日历顺延",
+        "executionPrice": "买入=推导的未复权 open（qfq_open × 同日 raw_close/qfq_close，非交易所原始 open，除权日需抽样核对）；卖出=raw_close.npy 未复权收盘；qfq 仅用于信号",
         "priceReturnBasis": "成交与持仓收益按未复权价格计算，不含现金分红再投资；严格总收益口径仍待接入",
-        "mddBasis": "逐日盯市 NAV（现金+在持批次市值；每批按 1/w 净值分配，最多 w 笔常规重叠；未解决持仓继续在持）",
-        "sourceLimitation": "历史 ST/涨跌停状态用当前名称与板块规则近似，缺少逐日历史 ST/停牌/板块变更记录；成交率为模型估算值"
+        "mddBasis": "逐日盯市 NAV（现金 + Σ 剩余股数 × 未复权收盘；每批分配 min(可用现金, 上日NAV/w)）",
+        "sourceLimitation": "历史 ST/涨跌停状态用当前名称与板块规则近似；缺逐日历史 ST/停牌/板块变更；日线无法还原跌停卖单队列与盘中开板；成交率为模型估算值，不是真实历史成交率"
       },
       "statusDefinitions": {
-        "filled": "全额买入并成功卖出（含跌停/停牌延迟后卖出）",
-        "partial": "受成交额参与上限约束仅部分成交，且已成功卖出",
-        "unfilled_buy": "涨停/停牌/无有效价格导致未建仓",
-        "unresolved_exit": "已买入但超过最大延迟窗口仍无法卖出，继续盯市（可含部分成交）"
+        "filled": "全额买入（未受参与上限截断）且剩余股数=0（含跌停/停牌/卖不完延迟后卖出）",
+        "partial": "买入受成交额参与上限截断（部分成交），且剩余股数=0",
+        "unfilled_buy": "涨停/停牌/无有效价格/不足一手导致未建仓",
+        "unresolved_exit": "已建仓但延迟窗口结束时仍有剩余股数（可含部分卖出），剩余股数继续盯市"
       },
       "priceRoles": {
         "signal_price": "qfq 前复权（arr.npy）",
         "adjusted_price": "qfq 前复权（arr.npy）",
-        "execution_price": "未复权（open_raw 推导；raw_close.npy 收盘）",
+        "execution_price": "未复权（买入=推导的未复权 open_raw；卖出=raw_close.npy）",
         "total_return_price": "未接入（qfq 仅近似；现金分红再投资未计）"
+      },
+      "legacyComparison": {
+        "note": "v95 fillRatePct = bought_n/targets（买入订单数量成交率）；v95.1 拆分为六项，原 fillRatePct 不再作为整体成交率。"
+      },
+      "tradeSampleFile": "v95_1_trade_samples.json",
+      "tradeSampleCounts": {
+        "filled": 37970,
+        "partial": 15,
+        "unfilled_buy": 1063,
+        "unresolved_exit": 130
+      },
+      "tradeSampleScope": {
+        "holds": [
+          5,
+          20
+        ],
+        "scenario": "full_realistic",
+        "total_orders": 39178,
+        "counts_by_status": {
+          "filled": 37970,
+          "partial": 15,
+          "unfilled_buy": 1063,
+          "unresolved_exit": 130
+        },
+        "counts_by_hold": {
+          "5": {
+            "filled": 20525,
+            "partial": 15,
+            "unfilled_buy": 275,
+            "unresolved_exit": 75
+          },
+          "20": {
+            "filled": 17445,
+            "partial": 0,
+            "unfilled_buy": 788,
+            "unresolved_exit": 55
+          }
+        },
+        "sell_days_multi_count": 12,
+        "partial_sell_orders": 2,
+        "note": "逐笔样本取自 v95.1 逐笔订单状态机（整手、双向1%参与上限、逐日冲击成本）；卖出日价格=未复权收盘×(1-冲击)，买入价=推导未复权开盘价×(1+冲击)"
       }
     },
     "tunable": {
@@ -2721,6 +4202,7 @@
               "nNonOverlap60": 3,
               "effectiveIndependentN": 7,
               "independentStep": 20,
+              "independentSelectionRule": "按实际交易日期贪心选择：首个可评估信号入选；下一笔须满足 (a) 信号下标间隔>=max(20,w) 交易日 且 (b) 建仓日严格晚于上一笔退出日",
               "independentMean": -0.85,
               "independentWin": 57.14,
               "independentCi95": {
@@ -2755,10 +4237,20 @@
                 "...",
                 "..."
               ],
+              "overlapChecks": {
+                "n": "...",
+                "violations": "...",
+                "allNonOverlapping": "...",
+                "definition": "...",
+                "entryMinusPrevExitDays": "..."
+              },
               "independentMin": -16.51,
               "independentMax": 9.94,
               "independentStd": 7.92,
-              "walkForward": {
+              "timeOrderedOos": {
+                "label": "...",
+                "isFullWalkForward": "...",
+                "namingNote": "...",
                 "splitDate": "...",
                 "trainSignals": "...",
                 "testSignals": "...",
@@ -2766,8 +4258,7 @@
                 "testLastDate": "...",
                 "testMeanPct": "...",
                 "testWinPct": "...",
-                "testClusterCi95": "...",
-                "note": "..."
+                "testClusterCi95": "..."
               },
               "bootstrapAudit": {
                 "rawN": "...",
@@ -2849,8 +4340,9 @@
               "nNonOverlap60": 2,
               "effectiveIndependentN": 6,
               "independentStep": 20,
-              "independentMean": -3.4,
-              "independentWin": 16.67,
+              "independentSelectionRule": "按实际交易日期贪心选择：首个可评估信号入选；下一笔须满足 (a) 信号下标间隔>=max(20,w) 交易日 且 (b) 建仓日严格晚于上一笔退出日",
+              "independentMean": -1.87,
+              "independentWin": 50.0,
               "independentCi95": {
                 "ci95Low": "...",
                 "ci95High": "...",
@@ -2882,10 +4374,20 @@
                 "...",
                 "..."
               ],
-              "independentMin": -9.94,
-              "independentMax": 0.01,
-              "independentStd": 4.03,
-              "walkForward": {
+              "overlapChecks": {
+                "n": "...",
+                "violations": "...",
+                "allNonOverlapping": "...",
+                "definition": "...",
+                "entryMinusPrevExitDays": "..."
+              },
+              "independentMin": -7.04,
+              "independentMax": 1.15,
+              "independentStd": 3.95,
+              "timeOrderedOos": {
+                "label": "...",
+                "isFullWalkForward": "...",
+                "namingNote": "...",
                 "splitDate": "...",
                 "trainSignals": "...",
                 "testSignals": "...",
@@ -2893,8 +4395,7 @@
                 "testLastDate": "...",
                 "testMeanPct": "...",
                 "testWinPct": "...",
-                "testClusterCi95": "...",
-                "note": "..."
+                "testClusterCi95": "..."
               },
               "bootstrapAudit": {
                 "rawN": "...",
@@ -2916,7 +4417,7 @@
                 "note": "..."
               },
               "independentFirstDate": "2026-06-11",
-              "independentLastDate": "2026-11-09",
+              "independentLastDate": "2026-11-16",
               "byYear": {
                 "2026": "..."
               },
@@ -2976,7 +4477,8 @@
               "nNonOverlap60": 2,
               "effectiveIndependentN": 2,
               "independentStep": 60,
-              "independentMean": -10.19,
+              "independentSelectionRule": "按实际交易日期贪心选择：首个可评估信号入选；下一笔须满足 (a) 信号下标间隔>=max(20,w) 交易日 且 (b) 建仓日严格晚于上一笔退出日",
+              "independentMean": -11.06,
               "independentWin": 0.0,
               "independentCi95": {
                 "ci95Low": "...",
@@ -3005,10 +4507,20 @@
                 "...",
                 "..."
               ],
+              "overlapChecks": {
+                "n": "...",
+                "violations": "...",
+                "allNonOverlapping": "...",
+                "definition": "...",
+                "entryMinusPrevExitDays": "..."
+              },
               "independentMin": -12.99,
-              "independentMax": -7.39,
-              "independentStd": 3.96,
-              "walkForward": {
+              "independentMax": -9.14,
+              "independentStd": 2.72,
+              "timeOrderedOos": {
+                "label": "...",
+                "isFullWalkForward": "...",
+                "namingNote": "...",
                 "splitDate": "...",
                 "trainSignals": "...",
                 "testSignals": "...",
@@ -3016,8 +4528,7 @@
                 "testLastDate": "...",
                 "testMeanPct": "...",
                 "testWinPct": "...",
-                "testClusterCi95": "...",
-                "note": "..."
+                "testClusterCi95": "..."
               },
               "bootstrapAudit": {
                 "rawN": "...",
@@ -3039,7 +4550,7 @@
                 "note": "..."
               },
               "independentFirstDate": "2026-06-11",
-              "independentLastDate": "2026-09-04",
+              "independentLastDate": "2026-09-07",
               "byYear": {
                 "2026": "..."
               },
@@ -3311,6 +4822,7 @@
             "nNonOverlap60": 3,
             "effectiveIndependentN": 7,
             "independentStep": 20,
+            "independentSelectionRule": "按实际交易日期贪心选择：首个可评估信号入选；下一笔须满足 (a) 信号下标间隔>=max(20,w) 交易日 且 (b) 建仓日严格晚于上一笔退出日",
             "independentMean": -0.85,
             "independentWin": 57.14,
             "independentCi95": {
@@ -3320,7 +4832,7 @@
               "nOriginal": 7,
               "bootN": 2000,
               "seed": 42,
-              "samplingUnit": "单个非重叠独立组合收益（间隔=max(20,w) 交易日）",
+              "samplingUnit": "单个非重叠独立组合收益（建仓日 > 上一笔退出日，且信号间隔>=max(20,w) 交易日）",
               "method": "独立样本有放回重采样（n=7，2000 次，seed=42；百分位法）",
               "exploratory": true,
               "exploratoryNote": "有效独立样本 N≤10，置信区间仅作探索性参考，不构成稳定统计证据"
@@ -3339,58 +4851,145 @@
             "independentSamples": [
               {
                 "index": "...",
+                "signal_date": "...",
+                "entry_date": "...",
+                "exit_date": "...",
+                "return_pct": "...",
+                "regime": "...",
+                "holding_days": "...",
+                "overlap_check": "...",
+                "overlap_with_prev": "...",
+                "entryIdx": "...",
+                "exitIdx": "...",
                 "entryDate": "...",
                 "exitDate": "...",
-                "retPct": "...",
-                "regime": "..."
+                "signalDate": "...",
+                "retPct": "..."
               },
               {
                 "index": "...",
+                "signal_date": "...",
+                "entry_date": "...",
+                "exit_date": "...",
+                "return_pct": "...",
+                "regime": "...",
+                "holding_days": "...",
+                "overlap_check": "...",
+                "overlap_with_prev": "...",
+                "entryIdx": "...",
+                "exitIdx": "...",
                 "entryDate": "...",
                 "exitDate": "...",
-                "retPct": "...",
-                "regime": "..."
+                "signalDate": "...",
+                "retPct": "..."
               },
               {
                 "index": "...",
+                "signal_date": "...",
+                "entry_date": "...",
+                "exit_date": "...",
+                "return_pct": "...",
+                "regime": "...",
+                "holding_days": "...",
+                "overlap_check": "...",
+                "overlap_with_prev": "...",
+                "entryIdx": "...",
+                "exitIdx": "...",
                 "entryDate": "...",
                 "exitDate": "...",
-                "retPct": "...",
-                "regime": "..."
+                "signalDate": "...",
+                "retPct": "..."
               },
               {
                 "index": "...",
+                "signal_date": "...",
+                "entry_date": "...",
+                "exit_date": "...",
+                "return_pct": "...",
+                "regime": "...",
+                "holding_days": "...",
+                "overlap_check": "...",
+                "overlap_with_prev": "...",
+                "entryIdx": "...",
+                "exitIdx": "...",
                 "entryDate": "...",
                 "exitDate": "...",
-                "retPct": "...",
-                "regime": "..."
+                "signalDate": "...",
+                "retPct": "..."
               },
               {
                 "index": "...",
+                "signal_date": "...",
+                "entry_date": "...",
+                "exit_date": "...",
+                "return_pct": "...",
+                "regime": "...",
+                "holding_days": "...",
+                "overlap_check": "...",
+                "overlap_with_prev": "...",
+                "entryIdx": "...",
+                "exitIdx": "...",
                 "entryDate": "...",
                 "exitDate": "...",
-                "retPct": "...",
-                "regime": "..."
+                "signalDate": "...",
+                "retPct": "..."
               },
               {
                 "index": "...",
+                "signal_date": "...",
+                "entry_date": "...",
+                "exit_date": "...",
+                "return_pct": "...",
+                "regime": "...",
+                "holding_days": "...",
+                "overlap_check": "...",
+                "overlap_with_prev": "...",
+                "entryIdx": "...",
+                "exitIdx": "...",
                 "entryDate": "...",
                 "exitDate": "...",
-                "retPct": "...",
-                "regime": "..."
+                "signalDate": "...",
+                "retPct": "..."
               },
               {
                 "index": "...",
+                "signal_date": "...",
+                "entry_date": "...",
+                "exit_date": "...",
+                "return_pct": "...",
+                "regime": "...",
+                "holding_days": "...",
+                "overlap_check": "...",
+                "overlap_with_prev": "...",
+                "entryIdx": "...",
+                "exitIdx": "...",
                 "entryDate": "...",
                 "exitDate": "...",
-                "retPct": "...",
-                "regime": "..."
+                "signalDate": "...",
+                "retPct": "..."
               }
             ],
+            "overlapChecks": {
+              "n": 7,
+              "violations": 0,
+              "allNonOverlapping": true,
+              "definition": "entry_date 严格晚于上一笔 exit_date（交易日索引 entryIdx > 前笔 exitIdx）",
+              "entryMinusPrevExitDays": [
+                "...",
+                "...",
+                "...",
+                "...",
+                "...",
+                "..."
+              ]
+            },
             "independentMin": -16.51,
             "independentMax": 9.94,
             "independentStd": 7.92,
-            "walkForward": {
+            "timeOrderedOos": {
+              "label": "时间顺序样本外观察",
+              "isFullWalkForward": false,
+              "namingNote": "v95.1 P1-5：仅按时间顺序切分（前70%观察段 / 后30%样本外观察段），没有参数训练、验证、冻结与再优化流程，不得称为完整策略 Walk-forward 验证；样本外段仍为滚动信号，非独立样本。",
               "splitDate": "2026-10-26",
               "trainSignals": 90,
               "testSignals": 39,
@@ -3407,8 +5006,7 @@
                 "bootN": "...",
                 "seed": "...",
                 "method": "..."
-              },
-              "note": "按信号日期时间顺序切分（前70%训练/后30%样本外）；样本外仍为滚动信号，非独立样本，仅作稳定性观察。"
+              }
             },
             "bootstrapAudit": {
               "rawN": 129,
@@ -3417,7 +5015,7 @@
               "nonOverlap60N": 3,
               "effectiveClusterN": 7,
               "independentStep": 20,
-              "samplingUnitIndependent": "单个非重叠独立组合收益（间隔=max(20,w) 交易日）",
+              "samplingUnitIndependent": "单个非重叠独立组合收益（建仓日 > 上一笔退出日，且信号间隔>=max(20,w) 交易日）",
               "samplingUnitRolling": "滚动信号日时间区块（block=20 交易日，7 簇）",
               "blockLen": 20,
               "bootN": 2000,
@@ -3455,7 +5053,7 @@
                 "exploratoryNote": "..."
               },
               "exploratory": true,
-              "note": "v94 P1-1：rollingClusterCi95 的抽样单位是「滚动信号日时间区块」（block=20 日，7 簇，仅控制序列相关）；independentCi95 的抽样单位才是「非重叠独立组合」（n=7，间隔=20 日）。两者不得混用；有效独立样本 N≤10 时区间标记为探索性，禁止据此宣称稳定预测能力。"
+              "note": "v95.1 P1-4：rollingClusterCi95 的抽样单位是「滚动信号日时间区块」（block=20 日，7 簇，仅控制序列相关）；independentCi95 的抽样单位才是「非重叠独立组合」（n=7，日期驱动选择：建仓日>前笔退出日）。两者不得混用；有效独立样本 N≤10 时区间标记为探索性，Bootstrap 重采样不会增加独立信息量，禁止据此宣称稳定预测能力；时间顺序切分仅作样本外观察，非完整 Walk-forward 验证。"
             },
             "independentFirstDate": "2026-06-11",
             "independentLastDate": "2026-12-07",
@@ -3493,16 +5091,17 @@
             "nNonOverlap60": 2,
             "effectiveIndependentN": 6,
             "independentStep": 20,
-            "independentMean": -3.4,
-            "independentWin": 16.67,
+            "independentSelectionRule": "按实际交易日期贪心选择：首个可评估信号入选；下一笔须满足 (a) 信号下标间隔>=max(20,w) 交易日 且 (b) 建仓日严格晚于上一笔退出日",
+            "independentMean": -1.87,
+            "independentWin": 50.0,
             "independentCi95": {
-              "ci95Low": -6.54,
-              "ci95High": -0.85,
-              "mean": -3.44,
+              "ci95Low": -4.53,
+              "ci95High": 0.79,
+              "mean": -1.88,
               "nOriginal": 6,
               "bootN": 2000,
               "seed": 42,
-              "samplingUnit": "单个非重叠独立组合收益（间隔=max(20,w) 交易日）",
+              "samplingUnit": "单个非重叠独立组合收益（建仓日 > 上一笔退出日，且信号间隔>=max(20,w) 交易日）",
               "method": "独立样本有放回重采样（n=6，2000 次，seed=42；百分位法）",
               "exploratory": true,
               "exploratoryNote": "有效独立样本 N≤10，置信区间仅作探索性参考，不构成稳定统计证据"
@@ -3521,51 +5120,127 @@
             "independentSamples": [
               {
                 "index": "...",
+                "signal_date": "...",
+                "entry_date": "...",
+                "exit_date": "...",
+                "return_pct": "...",
+                "regime": "...",
+                "holding_days": "...",
+                "overlap_check": "...",
+                "overlap_with_prev": "...",
+                "entryIdx": "...",
+                "exitIdx": "...",
                 "entryDate": "...",
                 "exitDate": "...",
-                "retPct": "...",
-                "regime": "..."
+                "signalDate": "...",
+                "retPct": "..."
               },
               {
                 "index": "...",
+                "signal_date": "...",
+                "entry_date": "...",
+                "exit_date": "...",
+                "return_pct": "...",
+                "regime": "...",
+                "holding_days": "...",
+                "overlap_check": "...",
+                "overlap_with_prev": "...",
+                "entryIdx": "...",
+                "exitIdx": "...",
                 "entryDate": "...",
                 "exitDate": "...",
-                "retPct": "...",
-                "regime": "..."
+                "signalDate": "...",
+                "retPct": "..."
               },
               {
                 "index": "...",
+                "signal_date": "...",
+                "entry_date": "...",
+                "exit_date": "...",
+                "return_pct": "...",
+                "regime": "...",
+                "holding_days": "...",
+                "overlap_check": "...",
+                "overlap_with_prev": "...",
+                "entryIdx": "...",
+                "exitIdx": "...",
                 "entryDate": "...",
                 "exitDate": "...",
-                "retPct": "...",
-                "regime": "..."
+                "signalDate": "...",
+                "retPct": "..."
               },
               {
                 "index": "...",
+                "signal_date": "...",
+                "entry_date": "...",
+                "exit_date": "...",
+                "return_pct": "...",
+                "regime": "...",
+                "holding_days": "...",
+                "overlap_check": "...",
+                "overlap_with_prev": "...",
+                "entryIdx": "...",
+                "exitIdx": "...",
                 "entryDate": "...",
                 "exitDate": "...",
-                "retPct": "...",
-                "regime": "..."
+                "signalDate": "...",
+                "retPct": "..."
               },
               {
                 "index": "...",
+                "signal_date": "...",
+                "entry_date": "...",
+                "exit_date": "...",
+                "return_pct": "...",
+                "regime": "...",
+                "holding_days": "...",
+                "overlap_check": "...",
+                "overlap_with_prev": "...",
+                "entryIdx": "...",
+                "exitIdx": "...",
                 "entryDate": "...",
                 "exitDate": "...",
-                "retPct": "...",
-                "regime": "..."
+                "signalDate": "...",
+                "retPct": "..."
               },
               {
                 "index": "...",
+                "signal_date": "...",
+                "entry_date": "...",
+                "exit_date": "...",
+                "return_pct": "...",
+                "regime": "...",
+                "holding_days": "...",
+                "overlap_check": "...",
+                "overlap_with_prev": "...",
+                "entryIdx": "...",
+                "exitIdx": "...",
                 "entryDate": "...",
                 "exitDate": "...",
-                "retPct": "...",
-                "regime": "..."
+                "signalDate": "...",
+                "retPct": "..."
               }
             ],
-            "independentMin": -9.94,
-            "independentMax": 0.01,
-            "independentStd": 4.03,
-            "walkForward": {
+            "overlapChecks": {
+              "n": 6,
+              "violations": 0,
+              "allNonOverlapping": true,
+              "definition": "entry_date 严格晚于上一笔 exit_date（交易日索引 entryIdx > 前笔 exitIdx）",
+              "entryMinusPrevExitDays": [
+                "...",
+                "...",
+                "...",
+                "...",
+                "..."
+              ]
+            },
+            "independentMin": -7.04,
+            "independentMax": 1.15,
+            "independentStd": 3.95,
+            "timeOrderedOos": {
+              "label": "时间顺序样本外观察",
+              "isFullWalkForward": false,
+              "namingNote": "v95.1 P1-5：仅按时间顺序切分（前70%观察段 / 后30%样本外观察段），没有参数训练、验证、冻结与再优化流程，不得称为完整策略 Walk-forward 验证；样本外段仍为滚动信号，非独立样本。",
               "splitDate": "2026-10-09",
               "trainSignals": 79,
               "testSignals": 35,
@@ -3582,8 +5257,7 @@
                 "bootN": "...",
                 "seed": "...",
                 "method": "..."
-              },
-              "note": "按信号日期时间顺序切分（前70%训练/后30%样本外）；样本外仍为滚动信号，非独立样本，仅作稳定性观察。"
+              }
             },
             "bootstrapAudit": {
               "rawN": 114,
@@ -3592,7 +5266,7 @@
               "nonOverlap60N": 2,
               "effectiveClusterN": 6,
               "independentStep": 20,
-              "samplingUnitIndependent": "单个非重叠独立组合收益（间隔=max(20,w) 交易日）",
+              "samplingUnitIndependent": "单个非重叠独立组合收益（建仓日 > 上一笔退出日，且信号间隔>=max(20,w) 交易日）",
               "samplingUnitRolling": "滚动信号日时间区块（block=20 交易日，6 簇）",
               "blockLen": 20,
               "bootN": 2000,
@@ -3629,10 +5303,10 @@
                 "exploratoryNote": "..."
               },
               "exploratory": true,
-              "note": "v94 P1-1：rollingClusterCi95 的抽样单位是「滚动信号日时间区块」（block=20 日，6 簇，仅控制序列相关）；independentCi95 的抽样单位才是「非重叠独立组合」（n=6，间隔=20 日）。两者不得混用；有效独立样本 N≤10 时区间标记为探索性，禁止据此宣称稳定预测能力。"
+              "note": "v95.1 P1-4：rollingClusterCi95 的抽样单位是「滚动信号日时间区块」（block=20 日，6 簇，仅控制序列相关）；independentCi95 的抽样单位才是「非重叠独立组合」（n=6，日期驱动选择：建仓日>前笔退出日）。两者不得混用；有效独立样本 N≤10 时区间标记为探索性，Bootstrap 重采样不会增加独立信息量，禁止据此宣称稳定预测能力；时间顺序切分仅作样本外观察，非完整 Walk-forward 验证。"
             },
             "independentFirstDate": "2026-06-11",
-            "independentLastDate": "2026-11-09",
+            "independentLastDate": "2026-11-16",
             "byYear": {
               "2026": {
                 "n": "...",
@@ -3667,16 +5341,17 @@
             "nNonOverlap60": 2,
             "effectiveIndependentN": 2,
             "independentStep": 60,
-            "independentMean": -10.19,
+            "independentSelectionRule": "按实际交易日期贪心选择：首个可评估信号入选；下一笔须满足 (a) 信号下标间隔>=max(20,w) 交易日 且 (b) 建仓日严格晚于上一笔退出日",
+            "independentMean": -11.06,
             "independentWin": 0.0,
             "independentCi95": {
               "ci95Low": -12.99,
-              "ci95High": -7.39,
-              "mean": -10.18,
+              "ci95High": -9.14,
+              "mean": -11.05,
               "nOriginal": 2,
               "bootN": 2000,
               "seed": 42,
-              "samplingUnit": "单个非重叠独立组合收益（间隔=max(20,w) 交易日）",
+              "samplingUnit": "单个非重叠独立组合收益（建仓日 > 上一笔退出日，且信号间隔>=max(20,w) 交易日）",
               "method": "独立样本有放回重采样（n=2，2000 次，seed=42；百分位法）",
               "exploratory": true,
               "exploratoryNote": "有效独立样本 N≤10，置信区间仅作探索性参考，不构成稳定统计证据"
@@ -3695,23 +5370,55 @@
             "independentSamples": [
               {
                 "index": "...",
+                "signal_date": "...",
+                "entry_date": "...",
+                "exit_date": "...",
+                "return_pct": "...",
+                "regime": "...",
+                "holding_days": "...",
+                "overlap_check": "...",
+                "overlap_with_prev": "...",
+                "entryIdx": "...",
+                "exitIdx": "...",
                 "entryDate": "...",
                 "exitDate": "...",
-                "retPct": "...",
-                "regime": "..."
+                "signalDate": "...",
+                "retPct": "..."
               },
               {
                 "index": "...",
+                "signal_date": "...",
+                "entry_date": "...",
+                "exit_date": "...",
+                "return_pct": "...",
+                "regime": "...",
+                "holding_days": "...",
+                "overlap_check": "...",
+                "overlap_with_prev": "...",
+                "entryIdx": "...",
+                "exitIdx": "...",
                 "entryDate": "...",
                 "exitDate": "...",
-                "retPct": "...",
-                "regime": "..."
+                "signalDate": "...",
+                "retPct": "..."
               }
             ],
+            "overlapChecks": {
+              "n": 2,
+              "violations": 0,
+              "allNonOverlapping": true,
+              "definition": "entry_date 严格晚于上一笔 exit_date（交易日索引 entryIdx > 前笔 exitIdx）",
+              "entryMinusPrevExitDays": [
+                "..."
+              ]
+            },
             "independentMin": -12.99,
-            "independentMax": -7.39,
-            "independentStd": 3.96,
-            "walkForward": {
+            "independentMax": -9.14,
+            "independentStd": 2.72,
+            "timeOrderedOos": {
+              "label": "时间顺序样本外观察",
+              "isFullWalkForward": false,
+              "namingNote": "v95.1 P1-5：仅按时间顺序切分（前70%观察段 / 后30%样本外观察段），没有参数训练、验证、冻结与再优化流程，不得称为完整策略 Walk-forward 验证；样本外段仍为滚动信号，非独立样本。",
               "splitDate": "2026-08-24",
               "trainSignals": 51,
               "testSignals": 23,
@@ -3728,8 +5435,7 @@
                 "bootN": "...",
                 "seed": "...",
                 "method": "..."
-              },
-              "note": "按信号日期时间顺序切分（前70%训练/后30%样本外）；样本外仍为滚动信号，非独立样本，仅作稳定性观察。"
+              }
             },
             "bootstrapAudit": {
               "rawN": 74,
@@ -3738,7 +5444,7 @@
               "nonOverlap60N": 2,
               "effectiveClusterN": 2,
               "independentStep": 60,
-              "samplingUnitIndependent": "单个非重叠独立组合收益（间隔=max(20,w) 交易日）",
+              "samplingUnitIndependent": "单个非重叠独立组合收益（建仓日 > 上一笔退出日，且信号间隔>=max(20,w) 交易日）",
               "samplingUnitRolling": "滚动信号日时间区块（block=60 交易日，2 簇）",
               "blockLen": 60,
               "bootN": 2000,
@@ -3771,10 +5477,10 @@
                 "exploratoryNote": "..."
               },
               "exploratory": true,
-              "note": "v94 P1-1：rollingClusterCi95 的抽样单位是「滚动信号日时间区块」（block=60 日，2 簇，仅控制序列相关）；independentCi95 的抽样单位才是「非重叠独立组合」（n=2，间隔=60 日）。两者不得混用；有效独立样本 N≤10 时区间标记为探索性，禁止据此宣称稳定预测能力。"
+              "note": "v95.1 P1-4：rollingClusterCi95 的抽样单位是「滚动信号日时间区块」（block=60 日，2 簇，仅控制序列相关）；independentCi95 的抽样单位才是「非重叠独立组合」（n=2，日期驱动选择：建仓日>前笔退出日）。两者不得混用；有效独立样本 N≤10 时区间标记为探索性，Bootstrap 重采样不会增加独立信息量，禁止据此宣称稳定预测能力；时间顺序切分仅作样本外观察，非完整 Walk-forward 验证。"
             },
             "independentFirstDate": "2026-06-11",
-            "independentLastDate": "2026-09-04",
+            "independentLastDate": "2026-09-07",
             "byYear": {
               "2026": {
                 "n": "...",

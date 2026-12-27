@@ -87,7 +87,8 @@ def main():
     # -> 见 zt_from_raw(): 用 ratios 判定“收盘涨跌幅接近限制”
     # 说明：前复权序列相邻日比值 == 未复权比值（复权因子当日相同），故涨跌幅可直接用 arr 收盘价比值算。
 
-    valid = ~np.isnan(arr[:, :, 3])
+    _c3 = arr[:, :, 3]
+    valid = np.isfinite(_c3) & (_c3 > 0)   # v95.1 P1-1：有效价格统一定义 isfinite & >0
     # 首个有效日索引（上市日近似）：用于 "上市满 250 日" 等口径
     listed_days = np.where(valid.any(axis=1),
                            np.array([int(np.argmax(v)) for v in valid]), T)
@@ -1283,6 +1284,7 @@ def main():
                 "sourceCheck": _ar["pit"]["source_check"],
                 "sourceResearch": _ar["pit"].get("source_research"),
                 "reconciliation": _ar.get("reconciliation"),
+                "validPriceAudit": _ar.get("valid_price_audit"),
                 "adjustmentSummary": {
                     "stocksWithFactorJumpGt05Pct": _ar["adjustment"]["stocks_with_factor_jump_gt_0_5pct"],
                     "totalFactorJumpEvents": _ar["adjustment"]["total_factor_jump_events"],
@@ -1290,6 +1292,15 @@ def main():
                     "sampleMethod": _ar["adjustment"].get("sample_method"),
                     "samplesByBoard": _ar["adjustment"].get("samples_by_board"),
                     "samplesBySeverity": _ar["adjustment"].get("samples_by_severity"),
+                    "randomSeed": _ar["adjustment"].get("random_seed"),
+                    "randomSampleMethod": _ar["adjustment"].get("random_sample_method"),
+                    "randomSampleStocks": _ar["adjustment"].get("random_sample_stocks"),
+                    "randomSamplesByBoard": _ar["adjustment"].get("random_samples_by_board"),
+                    "randomSamplesBySeverity": _ar["adjustment"].get("random_samples_by_severity"),
+                    "randomSampleMissing": _ar["adjustment"].get("random_sample_missing"),
+                    "purposiveSampleRet126AbsDiff": _ar["adjustment"].get("purposive_sample_ret126_abs_diff"),
+                    "randomSampleRet126AbsDiff": _ar["adjustment"].get("random_sample_ret126_abs_diff"),
+                    "companyActionVerified": _ar["adjustment"].get("company_action_verified"),
                     "crossSectionReturnDiffPct": _ar["adjustment"]["cross_section_return_diff_pct"],
                     "conclusion": _ar["adjustment"]["conclusion"],
                 },

@@ -1,5 +1,5 @@
 {
-  "audit_version": "v95",
+  "audit_version": "v95.1",
   "audit_scope": {
     "local_cache_days": 384,
     "cache_start": "2025-06-03",
@@ -8,9 +8,90 @@
     "long_history_days": 2822,
     "long_history_note": "2015-2025 长历史广度序列无逐日个股日线缓存，无法重建 Point-in-Time 股票池"
   },
+  "valid_price_audit": {
+    "definition": "valid_price(x) := np.isfinite(x) & (x > 0)",
+    "cache_counts": {
+      "qfq_close": {
+        "total": 2004480,
+        "nan": 21915,
+        "inf": 0,
+        "zero": 0,
+        "negative": 0,
+        "valid_positive": 1982565
+      },
+      "qfq_open": {
+        "total": 2004480,
+        "nan": 21915,
+        "inf": 0,
+        "zero": 0,
+        "negative": 0,
+        "valid_positive": 1982565
+      },
+      "qfq_high": {
+        "total": 2004480,
+        "nan": 21915,
+        "inf": 0,
+        "zero": 0,
+        "negative": 0,
+        "valid_positive": 1982565
+      },
+      "qfq_low": {
+        "total": 2004480,
+        "nan": 21915,
+        "inf": 0,
+        "zero": 0,
+        "negative": 0,
+        "valid_positive": 1982565
+      },
+      "raw_close": {
+        "total": 2004480,
+        "nan": 23935,
+        "inf": 0,
+        "zero": 0,
+        "negative": 0,
+        "valid_positive": 1980545
+      },
+      "amount": {
+        "nan": 23231,
+        "inf": 0,
+        "zero": 0,
+        "negative": 0,
+        "positive": 1981249,
+        "total": 2004480
+      }
+    },
+    "modules": {
+      "MA20/MA50/MA120/MA250（radar_ind_v2.py）": {
+        "valid_expr": "valid = valid_price(arr[:, :, 3])（isfinite & >0）；MA20/50/120/250 与 HHV250 同源",
+        "aligned": true
+      },
+      "Near250D High（radar_ind_v2.py / radar_v95_exec.py / radar_v90_stats.py）": {
+        "valid_expr": "近250日窗口内 valid 计数>=250 且 c/hhv>=0.9（c>0 有限）",
+        "aligned": true
+      },
+      "PIT Universe（_v95_audit.py）": {
+        "valid_expr": "valid_price(qfq_close) & 成交额>0（traded）；滚动250窗口有效bar>=250",
+        "aligned": true
+      },
+      "执行模拟（radar_v95_exec.py）": {
+        "valid_expr": "valid_price(close/open/raw_close)（isfinite & >0）",
+        "aligned": true
+      },
+      "强势股组合（radar_v90_stats.py）": {
+        "valid_expr": "valid = valid_price(c)（isfinite & >0）；买入/卖出有效价同源",
+        "aligned": true
+      }
+    },
+    "consistency_assertions": {
+      "qfq_close_valid_eq_isfinite_gt0": true,
+      "universe_eq_valid_plus_nan_plus_invalid": true,
+      "no_inf_zero_negative_in_cache": true
+    },
+    "note": "本地缓存未发现 inf / 零价 / 负价；此前 ~np.isnan 定义与 isfinite&>0 在当前缓存结果等价，但已统一为 isfinite&>0 并加入主指标、Near250D High、PIT、执行模拟与强势股组合。"
+  },
   "pit": {
     "status": "SURVIVORSHIP_BIAS_NOT_RESOLVED",
-    "reason": "meta.json 的 codes 仅含 2026-12-25 抓取时在市股票（5220 只）；384 日窗口内已退市股票无法从现有缓存补回，2822 日长历史也无逐日个股缓存。本轮已将 PIT 250日有效口径改为与 MA250 一致的滚动窗口，并输出逐日/抽查表，但退市股与历史逐日 ST/板块/停牌状态仍缺失，故幸存者偏差未解决。",
+    "reason": "meta.json 的 codes 仅含 2026-12-25 抓取时在市股票（5220 只）；384 日窗口内已退市股票无法从现有缓存补回，2822 日长历史也无逐日个股缓存。逐日审计（384 日）不能表述为完整历史 PIT Universe；退市股与历史逐日 ST/板块/停牌状态仍缺失，故幸存者偏差未解决。",
     "status_note": "PIT_READY_PARTIAL / SURVIVORSHIP_BIAS_NOT_RESOLVED",
     "audit_days": 384,
     "daily": [
@@ -4898,7 +4979,8 @@
       "max_traded": 5212,
       "min_eligible_250d": 0,
       "max_eligible_250d": 4715,
-      "first_seen_is_cache_start_proxy": true
+      "first_seen_is_cache_start_proxy": true,
+      "scope_warning": "384 日逐日审计仅覆盖当前在市 5220 只，不等于完整历史 PIT Universe"
     },
     "source_research": {
       "current_source": "腾讯财经 qfq/raw 日线 + meta.json codes（当前在市 5220 只）",
@@ -4944,14 +5026,14 @@
         "科创板": 617
       },
       "listing_date_proxy": "first_seen（384日缓存内首次有效日）；窗口首日已存在者无法区分真实上市日与缓存起点",
-      "pre_listing_backfill_guard": "valid = ~isnan(arr[:,t,3]) 保证上市前不纳入；无未来上市数据回填"
+      "pre_listing_backfill_guard": "valid_price(qfq_close) 保证上市前不纳入；无未来上市数据回填"
     }
   },
   "reconciliation": {
     "date": "2026-12-25",
     "definitions": {
-      "ma250_valid": "当日有有效 qfq 收盘（live）且最近 250 个交易日窗口内有效 bar≥250",
-      "pit_valid": "当日有有效收盘且成交额>0（traded，非停牌）且最近 250 日窗口有效 bar≥250",
+      "ma250_valid": "当日 valid_price(qfq_close)（isfinite & >0）且最近 250 个交易日窗口内有效 bar≥250",
+      "pit_valid": "当日有效收盘且成交额>0（traded，非停牌/无成交）且最近 250 日窗口有效 bar≥250",
       "pit_cum_valid": "v94 旧口径：当日 traded 且自缓存起点累计有效 bar≥250（与 MA250 滚动窗口不一致）"
     },
     "counts": {
@@ -4966,31 +5048,61 @@
     },
     "ma250_only_breakdown": {
       "no_amount_or_suspended": 1203,
-      "warmup_lt_250d": 0
+      "total": 1203,
+      "turnover_missing_raw_present": 832,
+      "turnover_missing_raw_missing": 371,
+      "turnover_zero": 0,
+      "turnover_negative_invalid": 0,
+      "invalid_price_or_bad_data": 0,
+      "other": 0,
+      "warmup_lt_250d": 0,
+      "category_definitions": {
+        "turnover_missing_raw_present": "当日 qfq 收盘有效、未复权收盘存在，但成交额缺失（数据缺口；无法判定为停牌）",
+        "turnover_missing_raw_missing": "当日 qfq 收盘有效，但未复权收盘与成交额均缺失（疑似停牌/原始行情缺失，二者不可区分）",
+        "turnover_zero": "当日有效收盘但成交额=0（可能停牌/无成交）",
+        "turnover_negative_invalid": "成交额为负（数据异常）",
+        "invalid_price_or_bad_data": "收盘价为 NaN/Inf/≤0（非法价格）"
+      }
+    },
+    "live_not_traded_total": 1316,
+    "live_not_traded_split": {
+      "in_ma250_pool": 1203,
+      "warmup_lt_250d": 113,
+      "raw_close_missing_live": 933
     },
     "cum_vs_window_gap": {
       "pit_cum_minus_window": 308,
       "reason": "这些股票累计有效日≥250，但最近 250 日窗口内因停牌/缺数不足 250 根；MA250 使用滚动窗口，旧 PIT 使用累计口径，故出现差异。"
     },
-    "explanation": "v94 报告的 4717 vs 3822（差 895）来自两个口径差异：MA250 用 live & 滚动250窗口，v94 PIT 用 traded & 累计250日。统一为滚动窗口后，MA250=4717、PIT=3514，差 1203，全部为“有收盘但无成交额/停牌”的 live 非 traded 股票；v94 的 3822 与 3514 差 308 是累计口径多算的停牌/缺 bar 股票。",
+    "diff_list_file": "v95_1_pit_diff.csv",
+    "diff_list_rows": 1203,
+    "diff_by_board": {
+      "创业板": 577,
+      "沪市主板": 625,
+      "深市主板": 1,
+      "科创板": 0
+    },
+    "explanation": "MA250 用 live & 滚动250窗口，PIT 用 traded & 滚动250窗口；4717 vs 3514 差 1203 只全部为「有有效收盘但成交额缺失」，其中 832 只未复权收盘存在（纯成交额缺失），371 只未复权收盘亦缺失（疑似停牌/原始行情缺失）；成交额为 0 / 负 / 非法价格均为 0 只。v94 的 3822 只累计口径多算 308 只（停牌/缺 bar）。",
     "identity_checks": {
       "ma250_eq_both_plus_only": true,
       "pit_eq_both_plus_only": true,
-      "universe_eq_partition": true
-    }
+      "universe_eq_partition": true,
+      "breakdown_sums_to_diff": true
+    },
+    "diff_list_written": true
   },
   "adjustment": {
     "price_roles_in_source": {
       "signal_price": "arr.npy = 腾讯 qfq 前复权 OHLC（radar_update.py:kline, radar_ind_v2.py:80）",
       "adjusted_price": "arr.npy qfq，连续价格；用于 MA/HHV250/RS 等信号",
-      "execution_price": "v95 起组合成交模拟改用未复权价：buy=open_raw（qfq_open×raw_close/qfq_close），sell=raw_close.npy",
+      "execution_price": "v95.1：逐笔订单状态机用未复权价：buy=推导的未复权 open_raw（qfq_open×raw_close/qfq_close），sell=raw_close.npy",
       "total_return_price": "未接入；qfq 仅作为含分红再投资的近似代理，现金分红/送转逐笔现金核算待补"
     },
     "source_label_bug": "v90(5) 数据源标签曾误写为“未复权收盘”，已在 v94 修正为 qfq 前复权",
     "stocks_with_factor_jump_gt_0_5pct": 2856,
     "total_factor_jump_events": 6365,
     "sample_stocks": 36,
-    "sample_method": "按 板块 × 因子变化幅度（small≤2% / medium≤15% / large>15%）分层，每格最多3只，优先跳变次数多者；非全样本推断",
+    "sample_method": "目的性抽样：按 板块 × 因子变化幅度（small≤2% / medium≤15% / large>15%）分层，每格最多3只，优先跳变次数多者；非随机、不代表全市场分布",
     "sample_cells": {
       "创业板|large": 3,
       "创业板|medium": 3,
@@ -5008,6 +5120,7 @@
     "samples": [
       {
         "code": "sz300533",
+        "name": "冰川网络",
         "board": "创业板",
         "severity": "large",
         "n_factor_jumps": 6,
@@ -5057,10 +5170,12 @@
           "r126_pct": null,
           "ret20_pct": null,
           "near250_pct": null
-        }
+        },
+        "ret126_abs_diff_pct": null
       },
       {
         "code": "sz300501",
+        "name": "海顺新材",
         "board": "创业板",
         "severity": "large",
         "n_factor_jumps": 5,
@@ -5110,10 +5225,12 @@
           "r126_pct": null,
           "ret20_pct": null,
           "near250_pct": null
-        }
+        },
+        "ret126_abs_diff_pct": null
       },
       {
         "code": "sz301019",
+        "name": "宁波色母",
         "board": "创业板",
         "severity": "large",
         "n_factor_jumps": 5,
@@ -5163,10 +5280,12 @@
           "r126_pct": -35.119,
           "ret20_pct": -1.132,
           "near250_pct": 45.703
-        }
+        },
+        "ret126_abs_diff_pct": 15.739
       },
       {
         "code": "sz301207",
+        "name": "华兰疫苗",
         "board": "创业板",
         "severity": "medium",
         "n_factor_jumps": 10,
@@ -5216,10 +5335,12 @@
           "r126_pct": null,
           "ret20_pct": null,
           "near250_pct": null
-        }
+        },
+        "ret126_abs_diff_pct": null
       },
       {
         "code": "sz300770",
+        "name": "新媒股份",
         "board": "创业板",
         "severity": "medium",
         "n_factor_jumps": 9,
@@ -5269,10 +5390,12 @@
           "r126_pct": null,
           "ret20_pct": null,
           "near250_pct": null
-        }
+        },
+        "ret126_abs_diff_pct": null
       },
       {
         "code": "sz301056",
+        "name": "森赫股份",
         "board": "创业板",
         "severity": "medium",
         "n_factor_jumps": 7,
@@ -5322,10 +5445,12 @@
           "r126_pct": -27.347,
           "ret20_pct": -1.44,
           "near250_pct": 49.972
-        }
+        },
+        "ret126_abs_diff_pct": 1.206
       },
       {
         "code": "sz300176",
+        "name": "鸿特科技",
         "board": "创业板",
         "severity": "small",
         "n_factor_jumps": 38,
@@ -5375,10 +5500,12 @@
           "r126_pct": null,
           "ret20_pct": null,
           "near250_pct": null
-        }
+        },
+        "ret126_abs_diff_pct": null
       },
       {
         "code": "sz300003",
+        "name": "乐普医疗",
         "board": "创业板",
         "severity": "small",
         "n_factor_jumps": 6,
@@ -5428,10 +5555,12 @@
           "r126_pct": -7.668,
           "ret20_pct": 1.493,
           "near250_pct": 56.418
-        }
+        },
+        "ret126_abs_diff_pct": 1.196
       },
       {
         "code": "sz300760",
+        "name": "迈瑞医疗",
         "board": "创业板",
         "severity": "small",
         "n_factor_jumps": 6,
@@ -5481,10 +5610,12 @@
           "r126_pct": null,
           "ret20_pct": null,
           "near250_pct": null
-        }
+        },
+        "ret126_abs_diff_pct": null
       },
       {
         "code": "sh600426",
+        "name": "华鲁恒升",
         "board": "沪市主板",
         "severity": "large",
         "n_factor_jumps": 5,
@@ -5534,10 +5665,12 @@
           "r126_pct": -30.491,
           "ret20_pct": 1.784,
           "near250_pct": 44.096
-        }
+        },
+        "ret126_abs_diff_pct": 21.7
       },
       {
         "code": "sh600508",
+        "name": "上海能源",
         "board": "沪市主板",
         "severity": "large",
         "n_factor_jumps": 5,
@@ -5587,10 +5720,12 @@
           "r126_pct": -1.271,
           "ret20_pct": -1.396,
           "near250_pct": 52.148
-        }
+        },
+        "ret126_abs_diff_pct": 0.0
       },
       {
         "code": "sh603027",
+        "name": "千禾味业",
         "board": "沪市主板",
         "severity": "large",
         "n_factor_jumps": 5,
@@ -5640,10 +5775,12 @@
           "r126_pct": -4.704,
           "ret20_pct": 7.1,
           "near250_pct": 63.816
-        }
+        },
+        "ret126_abs_diff_pct": 2.362
       },
       {
         "code": "sh603165",
+        "name": "荣晟环保",
         "board": "沪市主板",
         "severity": "medium",
         "n_factor_jumps": 39,
@@ -5693,10 +5830,12 @@
           "r126_pct": -16.346,
           "ret20_pct": 5.504,
           "near250_pct": 57.15
-        }
+        },
+        "ret126_abs_diff_pct": 3.885
       },
       {
         "code": "sh603929",
+        "name": "亚翔集成",
         "board": "沪市主板",
         "severity": "medium",
         "n_factor_jumps": 22,
@@ -5746,10 +5885,12 @@
           "r126_pct": -68.738,
           "ret20_pct": -12.155,
           "near250_pct": 26.245
-        }
+        },
+        "ret126_abs_diff_pct": 0.224
       },
       {
         "code": "sh600329",
+        "name": "达仁堂",
         "board": "沪市主板",
         "severity": "medium",
         "n_factor_jumps": 15,
@@ -5799,10 +5940,12 @@
           "r126_pct": 0.448,
           "ret20_pct": 1.088,
           "near250_pct": 79.774
-        }
+        },
+        "ret126_abs_diff_pct": 6.605
       },
       {
         "code": "sh600369",
+        "name": "西南证券",
         "board": "沪市主板",
         "severity": "small",
         "n_factor_jumps": 6,
@@ -5852,10 +5995,12 @@
           "r126_pct": -10.049,
           "ret20_pct": -3.421,
           "near250_pct": 78.925
-        }
+        },
+        "ret126_abs_diff_pct": 1.799
       },
       {
         "code": "sh601991",
+        "name": "大唐发电",
         "board": "沪市主板",
         "severity": "small",
         "n_factor_jumps": 6,
@@ -5905,10 +6050,12 @@
           "r126_pct": -48.593,
           "ret20_pct": -10.268,
           "near250_pct": 43.791
-        }
+        },
+        "ret126_abs_diff_pct": 0.598
       },
       {
         "code": "sh600125",
+        "name": "铁龙物流",
         "board": "沪市主板",
         "severity": "small",
         "n_factor_jumps": 5,
@@ -5958,10 +6105,12 @@
           "r126_pct": 0.374,
           "ret20_pct": 0.94,
           "near250_pct": 77.266
-        }
+        },
+        "ret126_abs_diff_pct": 0.0
       },
       {
         "code": "sz002749",
+        "name": "国光股份",
         "board": "深市主板",
         "severity": "large",
         "n_factor_jumps": 6,
@@ -6011,10 +6160,12 @@
           "r126_pct": 6.125,
           "ret20_pct": -10.159,
           "near250_pct": 59.081
-        }
+        },
+        "ret126_abs_diff_pct": 3.423
       },
       {
         "code": "sz000999",
+        "name": "华润三九",
         "board": "深市主板",
         "severity": "large",
         "n_factor_jumps": 5,
@@ -6064,10 +6215,12 @@
           "r126_pct": 17.345,
           "ret20_pct": 5.547,
           "near250_pct": 90.849
-        }
+        },
+        "ret126_abs_diff_pct": 0.0
       },
       {
         "code": "sz001378",
+        "name": "德冠新材",
         "board": "深市主板",
         "severity": "large",
         "n_factor_jumps": 5,
@@ -6117,10 +6270,12 @@
           "r126_pct": -24.244,
           "ret20_pct": -2.891,
           "near250_pct": 51.678
-        }
+        },
+        "ret126_abs_diff_pct": 0.0
       },
       {
         "code": "sz000703",
+        "name": "恒逸石化",
         "board": "深市主板",
         "severity": "medium",
         "n_factor_jumps": 30,
@@ -6170,10 +6325,12 @@
           "r126_pct": -26.302,
           "ret20_pct": -4.887,
           "near250_pct": 52.404
-        }
+        },
+        "ret126_abs_diff_pct": 4.326
       },
       {
         "code": "sz002763",
+        "name": "汇洁股份",
         "board": "深市主板",
         "severity": "medium",
         "n_factor_jumps": 15,
@@ -6223,10 +6380,12 @@
           "r126_pct": -5.205,
           "ret20_pct": 1.765,
           "near250_pct": 69.548
-        }
+        },
+        "ret126_abs_diff_pct": 0.0
       },
       {
         "code": "sz000672",
+        "name": "上峰材料",
         "board": "深市主板",
         "severity": "medium",
         "n_factor_jumps": 8,
@@ -6276,10 +6435,12 @@
           "r126_pct": -44.084,
           "ret20_pct": -3.523,
           "near250_pct": 50.887
-        }
+        },
+        "ret126_abs_diff_pct": 0.392
       },
       {
         "code": "sz002555",
+        "name": "三七互娱",
         "board": "深市主板",
         "severity": "small",
         "n_factor_jumps": 9,
@@ -6329,10 +6490,12 @@
           "r126_pct": -19.66,
           "ret20_pct": 3.173,
           "near250_pct": 48.864
-        }
+        },
+        "ret126_abs_diff_pct": 0.444
       },
       {
         "code": "sz001206",
+        "name": "依依股份",
         "board": "深市主板",
         "severity": "small",
         "n_factor_jumps": 6,
@@ -6382,10 +6545,12 @@
           "r126_pct": -13.223,
           "ret20_pct": 15.862,
           "near250_pct": 53.623
-        }
+        },
+        "ret126_abs_diff_pct": 0.997
       },
       {
         "code": "sz002270",
+        "name": "华明装备",
         "board": "深市主板",
         "severity": "small",
         "n_factor_jumps": 6,
@@ -6435,10 +6600,12 @@
           "r126_pct": -1.863,
           "ret20_pct": 5.814,
           "near250_pct": 53.103
-        }
+        },
+        "ret126_abs_diff_pct": 0.0
       },
       {
         "code": "sh688267",
+        "name": "中触媒股份",
         "board": "科创板",
         "severity": "large",
         "n_factor_jumps": 5,
@@ -6488,10 +6655,12 @@
           "r126_pct": -30.936,
           "ret20_pct": 1.8,
           "near250_pct": 43.554
-        }
+        },
+        "ret126_abs_diff_pct": 0.0
       },
       {
         "code": "sh688188",
+        "name": "上海柏楚电子科技",
         "board": "科创板",
         "severity": "large",
         "n_factor_jumps": 4,
@@ -6536,10 +6705,12 @@
           "r126_pct": -29.544,
           "ret20_pct": 9.904,
           "near250_pct": 59.603
-        }
+        },
+        "ret126_abs_diff_pct": 29.459
       },
       {
         "code": "sh688231",
+        "name": "隆达超合金股份",
         "board": "科创板",
         "severity": "large",
         "n_factor_jumps": 4,
@@ -6584,10 +6755,12 @@
           "r126_pct": -50.238,
           "ret20_pct": -1.471,
           "near250_pct": 31.053
-        }
+        },
+        "ret126_abs_diff_pct": 0.0
       },
       {
         "code": "sh688128",
+        "name": "中国电器研究院",
         "board": "科创板",
         "severity": "medium",
         "n_factor_jumps": 5,
@@ -6637,10 +6810,12 @@
           "r126_pct": -9.307,
           "ret20_pct": 6.314,
           "near250_pct": 69.626
-        }
+        },
+        "ret126_abs_diff_pct": 0.907
       },
       {
         "code": "sh688187",
+        "name": "时代电气",
         "board": "科创板",
         "severity": "medium",
         "n_factor_jumps": 5,
@@ -6690,10 +6865,12 @@
           "r126_pct": -16.419,
           "ret20_pct": 8.519,
           "near250_pct": 74.585
-        }
+        },
+        "ret126_abs_diff_pct": 0.938
       },
       {
         "code": "sh688358",
+        "name": "祥生医疗科技",
         "board": "科创板",
         "severity": "medium",
         "n_factor_jumps": 5,
@@ -6743,10 +6920,12 @@
           "r126_pct": -30.539,
           "ret20_pct": 0.438,
           "near250_pct": 54.695
-        }
+        },
+        "ret126_abs_diff_pct": 1.241
       },
       {
         "code": "sh688289",
+        "name": "圣湘生物",
         "board": "科创板",
         "severity": "small",
         "n_factor_jumps": 5,
@@ -6796,10 +6975,12 @@
           "r126_pct": 1.542,
           "ret20_pct": 1.258,
           "near250_pct": 65.506
-        }
+        },
+        "ret126_abs_diff_pct": 0.0
       },
       {
         "code": "sh688566",
+        "name": "吉贝尔药业",
         "board": "科创板",
         "severity": "small",
         "n_factor_jumps": 5,
@@ -6849,10 +7030,12 @@
           "r126_pct": -6.868,
           "ret20_pct": -2.265,
           "near250_pct": 72.658
-        }
+        },
+        "ret126_abs_diff_pct": 0.96
       },
       {
         "code": "sh688016",
+        "name": "心脉医疗",
         "board": "科创板",
         "severity": "small",
         "n_factor_jumps": 4,
@@ -6897,7 +7080,8 @@
           "r126_pct": -18.547,
           "ret20_pct": -10.304,
           "near250_pct": 65.089
-        }
+        },
+        "ret126_abs_diff_pct": 0.0
       }
     ],
     "samples_by_board": {
@@ -6911,7 +7095,1448 @@
       "medium": 12,
       "large": 12
     },
-    "company_action_proxy_note": "仅凭复权因子跳变无法区分现金分红/送转/配股；按跳变幅度做代理分档，精确类型需接入公司行为明细表。",
+    "random_seed": 20261227,
+    "random_sample_method": "分层随机抽样：按 板块 × 因子变化幅度 分格，格内以 numpy RandomState(20261227) 无放回随机抽最多3只；固定种子可复现；用于观察一般股票的复权影响（与目的性样本分开披露）",
+    "random_sample_stocks": 36,
+    "random_sample_cells": {
+      "创业板|large": 3,
+      "创业板|medium": 3,
+      "创业板|small": 3,
+      "沪市主板|large": 3,
+      "沪市主板|medium": 3,
+      "沪市主板|small": 3,
+      "深市主板|large": 3,
+      "深市主板|medium": 3,
+      "深市主板|small": 3,
+      "科创板|large": 3,
+      "科创板|medium": 3,
+      "科创板|small": 3
+    },
+    "random_samples": [
+      {
+        "code": "sz300857",
+        "name": "协创数据",
+        "board": "创业板",
+        "severity": "large",
+        "n_factor_jumps": 1,
+        "first_jump": "2026-04-22",
+        "jumps": [
+          {
+            "date": "2026-04-22",
+            "factor_change_pct": 40.155,
+            "proxy_type": "大比例送转/配股代理"
+          }
+        ],
+        "max_jump_pct": 40.155,
+        "qfq": {
+          "close": 107.35,
+          "ma20": 133.227,
+          "ma250": 201.192,
+          "hhv250": 341.98,
+          "r126_pct": -68.444,
+          "ret20_pct": -22.441,
+          "near250_pct": 31.391
+        },
+        "raw": {
+          "close": 107.35,
+          "ma20": 133.227,
+          "ma250": 221.396,
+          "hhv250": 341.98,
+          "r126_pct": -68.444,
+          "ret20_pct": -22.441,
+          "near250_pct": 31.391
+        },
+        "ret126_abs_diff_pct": 0.0
+      },
+      {
+        "code": "sz301251",
+        "name": "威尔高",
+        "board": "创业板",
+        "severity": "large",
+        "n_factor_jumps": 1,
+        "first_jump": "2026-05-29",
+        "jumps": [
+          {
+            "date": "2026-05-29",
+            "factor_change_pct": 40.084,
+            "proxy_type": "大比例送转/配股代理"
+          }
+        ],
+        "max_jump_pct": 40.084,
+        "qfq": {
+          "close": 41.5,
+          "ma20": 50.049,
+          "ma250": 48.939,
+          "hhv250": 90.8,
+          "r126_pct": -25.76,
+          "ret20_pct": -15.736,
+          "near250_pct": 45.705
+        },
+        "raw": {
+          "close": 41.5,
+          "ma20": 50.049,
+          "ma250": 56.448,
+          "hhv250": 90.8,
+          "r126_pct": -25.76,
+          "ret20_pct": -15.736,
+          "near250_pct": 45.705
+        },
+        "ret126_abs_diff_pct": 0.0
+      },
+      {
+        "code": "sz301517",
+        "name": "陕西华达",
+        "board": "创业板",
+        "severity": "large",
+        "n_factor_jumps": 1,
+        "first_jump": "2025-06-18",
+        "jumps": [
+          {
+            "date": "2025-06-18",
+            "factor_change_pct": 40.142,
+            "proxy_type": "大比例送转/配股代理"
+          }
+        ],
+        "max_jump_pct": 40.142,
+        "qfq": {
+          "close": 24.92,
+          "ma20": 28.053,
+          "ma250": 49.619,
+          "hhv250": 89.58,
+          "r126_pct": -50.497,
+          "ret20_pct": -9.808,
+          "near250_pct": 27.819
+        },
+        "raw": {
+          "close": null,
+          "ma20": null,
+          "ma250": null,
+          "hhv250": null,
+          "r126_pct": null,
+          "ret20_pct": null,
+          "near250_pct": null
+        },
+        "ret126_abs_diff_pct": null
+      },
+      {
+        "code": "sz301004",
+        "name": "嘉益股份",
+        "board": "创业板",
+        "severity": "medium",
+        "n_factor_jumps": 3,
+        "first_jump": "2025-10-20",
+        "jumps": [
+          {
+            "date": "2025-10-20",
+            "factor_change_pct": 1.76,
+            "proxy_type": "现金分红/小额除息代理"
+          },
+          {
+            "date": "2026-09-07",
+            "factor_change_pct": 2.324,
+            "proxy_type": "送转/中等除权代理"
+          },
+          {
+            "date": "2026-09-23",
+            "factor_change_pct": 2.306,
+            "proxy_type": "送转/中等除权代理"
+          }
+        ],
+        "max_jump_pct": 2.324,
+        "qfq": {
+          "close": 27.86,
+          "ma20": 28.586,
+          "ma250": 39.811,
+          "hhv250": 61.83,
+          "r126_pct": -16.135,
+          "ret20_pct": 1.015,
+          "near250_pct": 45.059
+        },
+        "raw": {
+          "close": 27.86,
+          "ma20": 28.586,
+          "ma250": 39.849,
+          "hhv250": 61.83,
+          "r126_pct": -16.135,
+          "ret20_pct": 1.015,
+          "near250_pct": 45.059
+        },
+        "ret126_abs_diff_pct": 0.0
+      },
+      {
+        "code": "sz301195",
+        "name": "北路智控",
+        "board": "创业板",
+        "severity": "medium",
+        "n_factor_jumps": 2,
+        "first_jump": "2025-06-06",
+        "jumps": [
+          {
+            "date": "2025-06-06",
+            "factor_change_pct": 1.813,
+            "proxy_type": "现金分红/小额除息代理"
+          },
+          {
+            "date": "2026-06-05",
+            "factor_change_pct": 2.22,
+            "proxy_type": "送转/中等除权代理"
+          }
+        ],
+        "max_jump_pct": 2.22,
+        "qfq": {
+          "close": 25.33,
+          "ma20": 25.852,
+          "ma250": 29.476,
+          "hhv250": 36.69,
+          "r126_pct": -15.199,
+          "ret20_pct": 0.476,
+          "near250_pct": 69.038
+        },
+        "raw": {
+          "close": null,
+          "ma20": null,
+          "ma250": null,
+          "hhv250": null,
+          "r126_pct": null,
+          "ret20_pct": null,
+          "near250_pct": null
+        },
+        "ret126_abs_diff_pct": null
+      },
+      {
+        "code": "sz301303",
+        "name": "真兰仪表",
+        "board": "创业板",
+        "severity": "medium",
+        "n_factor_jumps": 5,
+        "first_jump": "2025-06-06",
+        "jumps": [
+          {
+            "date": "2025-06-06",
+            "factor_change_pct": 1.919,
+            "proxy_type": "现金分红/小额除息代理"
+          },
+          {
+            "date": "2025-09-24",
+            "factor_change_pct": 0.667,
+            "proxy_type": "现金分红/小额除息代理"
+          },
+          {
+            "date": "2026-05-26",
+            "factor_change_pct": 2.029,
+            "proxy_type": "送转/中等除权代理"
+          },
+          {
+            "date": "2026-09-10",
+            "factor_change_pct": 0.672,
+            "proxy_type": "现金分红/小额除息代理"
+          },
+          {
+            "date": "2026-09-29",
+            "factor_change_pct": 0.653,
+            "proxy_type": "现金分红/小额除息代理"
+          }
+        ],
+        "max_jump_pct": 2.029,
+        "qfq": {
+          "close": 12.94,
+          "ma20": 12.98,
+          "ma250": 14.445,
+          "hhv250": 18.3,
+          "r126_pct": -25.888,
+          "ret20_pct": 10.128,
+          "near250_pct": 70.71
+        },
+        "raw": {
+          "close": null,
+          "ma20": null,
+          "ma250": null,
+          "hhv250": null,
+          "r126_pct": null,
+          "ret20_pct": null,
+          "near250_pct": null
+        },
+        "ret126_abs_diff_pct": null
+      },
+      {
+        "code": "sz300725",
+        "name": "药石科技",
+        "board": "创业板",
+        "severity": "small",
+        "n_factor_jumps": 1,
+        "first_jump": "2026-06-10",
+        "jumps": [
+          {
+            "date": "2026-06-10",
+            "factor_change_pct": 0.886,
+            "proxy_type": "现金分红/小额除息代理"
+          }
+        ],
+        "max_jump_pct": 0.886,
+        "qfq": {
+          "close": 40.16,
+          "ma20": 39.279,
+          "ma250": 40.494,
+          "hhv250": 55.35,
+          "r126_pct": 13.607,
+          "ret20_pct": -1.953,
+          "near250_pct": 72.556
+        },
+        "raw": {
+          "close": null,
+          "ma20": null,
+          "ma250": null,
+          "hhv250": null,
+          "r126_pct": null,
+          "ret20_pct": null,
+          "near250_pct": null
+        },
+        "ret126_abs_diff_pct": null
+      },
+      {
+        "code": "sz301202",
+        "name": "朗威股份",
+        "board": "创业板",
+        "severity": "small",
+        "n_factor_jumps": 1,
+        "first_jump": "2025-10-16",
+        "jumps": [
+          {
+            "date": "2025-10-16",
+            "factor_change_pct": 0.714,
+            "proxy_type": "现金分红/小额除息代理"
+          }
+        ],
+        "max_jump_pct": 0.714,
+        "qfq": {
+          "close": 27.73,
+          "ma20": 29.547,
+          "ma250": 36.592,
+          "hhv250": 44.74,
+          "r126_pct": -24.769,
+          "ret20_pct": -3.849,
+          "near250_pct": 61.98
+        },
+        "raw": {
+          "close": 27.73,
+          "ma20": 29.547,
+          "ma250": 36.677,
+          "hhv250": 44.94,
+          "r126_pct": -24.769,
+          "ret20_pct": -3.849,
+          "near250_pct": 61.704
+        },
+        "ret126_abs_diff_pct": 0.0
+      },
+      {
+        "code": "sz301469",
+        "name": "恒达新材",
+        "board": "创业板",
+        "severity": "small",
+        "n_factor_jumps": 1,
+        "first_jump": "2026-06-16",
+        "jumps": [
+          {
+            "date": "2026-06-16",
+            "factor_change_pct": 1.254,
+            "proxy_type": "现金分红/小额除息代理"
+          }
+        ],
+        "max_jump_pct": 1.254,
+        "qfq": {
+          "close": 21.12,
+          "ma20": 22.244,
+          "ma250": 29.307,
+          "hhv250": 41.31,
+          "r126_pct": -28.793,
+          "ret20_pct": -2.358,
+          "near250_pct": 51.126
+        },
+        "raw": {
+          "close": null,
+          "ma20": null,
+          "ma250": null,
+          "hhv250": null,
+          "r126_pct": null,
+          "ret20_pct": null,
+          "near250_pct": null
+        },
+        "ret126_abs_diff_pct": null
+      },
+      {
+        "code": "sh603319",
+        "name": "美湖股份",
+        "board": "沪市主板",
+        "severity": "large",
+        "n_factor_jumps": 1,
+        "first_jump": "2025-07-09",
+        "jumps": [
+          {
+            "date": "2025-07-09",
+            "factor_change_pct": 40.902,
+            "proxy_type": "大比例送转/配股代理"
+          }
+        ],
+        "max_jump_pct": 40.902,
+        "qfq": {
+          "close": 19.26,
+          "ma20": 19.533,
+          "ma250": 30.384,
+          "hhv250": 43.83,
+          "r126_pct": -42.559,
+          "ret20_pct": 4.334,
+          "near250_pct": 43.943
+        },
+        "raw": {
+          "close": 19.26,
+          "ma20": 19.533,
+          "ma250": 30.452,
+          "hhv250": 43.94,
+          "r126_pct": -42.644,
+          "ret20_pct": 4.334,
+          "near250_pct": 43.833
+        },
+        "ret126_abs_diff_pct": 0.085
+      },
+      {
+        "code": "sh603836",
+        "name": "海程邦达",
+        "board": "沪市主板",
+        "severity": "large",
+        "n_factor_jumps": 2,
+        "first_jump": "2025-06-25",
+        "jumps": [
+          {
+            "date": "2025-06-25",
+            "factor_change_pct": 1.05,
+            "proxy_type": "现金分红/小额除息代理"
+          },
+          {
+            "date": "2026-06-22",
+            "factor_change_pct": 41.852,
+            "proxy_type": "大比例送转/配股代理"
+          }
+        ],
+        "max_jump_pct": 41.852,
+        "qfq": {
+          "close": 7.64,
+          "ma20": 7.979,
+          "ma250": 9.116,
+          "hhv250": 10.93,
+          "r126_pct": -5.679,
+          "ret20_pct": 0.526,
+          "near250_pct": 69.899
+        },
+        "raw": {
+          "close": 7.64,
+          "ma20": 7.979,
+          "ma250": 11.052,
+          "hhv250": 15.45,
+          "r126_pct": -5.679,
+          "ret20_pct": 0.526,
+          "near250_pct": 49.45
+        },
+        "ret126_abs_diff_pct": 0.0
+      },
+      {
+        "code": "sh605288",
+        "name": "凯迪股份",
+        "board": "沪市主板",
+        "severity": "large",
+        "n_factor_jumps": 2,
+        "first_jump": "2025-06-23",
+        "jumps": [
+          {
+            "date": "2025-06-23",
+            "factor_change_pct": 0.748,
+            "proxy_type": "现金分红/小额除息代理"
+          },
+          {
+            "date": "2026-06-10",
+            "factor_change_pct": 41.055,
+            "proxy_type": "大比例送转/配股代理"
+          }
+        ],
+        "max_jump_pct": 41.055,
+        "qfq": {
+          "close": 59.81,
+          "ma20": 60.589,
+          "ma250": 68.357,
+          "hhv250": 101.97,
+          "r126_pct": -30.453,
+          "ret20_pct": 6.367,
+          "near250_pct": 58.655
+        },
+        "raw": {
+          "close": 59.81,
+          "ma20": 60.589,
+          "ma250": 81.819,
+          "hhv250": 143.5,
+          "r126_pct": -30.453,
+          "ret20_pct": 6.367,
+          "near250_pct": 41.679
+        },
+        "ret126_abs_diff_pct": 0.0
+      },
+      {
+        "code": "sh600048",
+        "name": "保利发展",
+        "board": "沪市主板",
+        "severity": "medium",
+        "n_factor_jumps": 2,
+        "first_jump": "2025-08-20",
+        "jumps": [
+          {
+            "date": "2025-08-20",
+            "factor_change_pct": 2.176,
+            "proxy_type": "送转/中等除权代理"
+          },
+          {
+            "date": "2026-06-30",
+            "factor_change_pct": 0.64,
+            "proxy_type": "现金分红/小额除息代理"
+          }
+        ],
+        "max_jump_pct": 2.176,
+        "qfq": {
+          "close": 5.28,
+          "ma20": 5.309,
+          "ma250": 5.661,
+          "hhv250": 7.16,
+          "r126_pct": 11.628,
+          "ret20_pct": 3.529,
+          "near250_pct": 73.743
+        },
+        "raw": {
+          "close": 5.28,
+          "ma20": 5.309,
+          "ma250": 5.676,
+          "hhv250": 7.19,
+          "r126_pct": 10.924,
+          "ret20_pct": 3.529,
+          "near250_pct": 73.435
+        },
+        "ret126_abs_diff_pct": 0.704
+      },
+      {
+        "code": "sh600089",
+        "name": "特变电工",
+        "board": "沪市主板",
+        "severity": "medium",
+        "n_factor_jumps": 2,
+        "first_jump": "2025-07-10",
+        "jumps": [
+          {
+            "date": "2025-07-10",
+            "factor_change_pct": 2.045,
+            "proxy_type": "送转/中等除权代理"
+          },
+          {
+            "date": "2026-07-06",
+            "factor_change_pct": 1.663,
+            "proxy_type": "现金分红/小额除息代理"
+          }
+        ],
+        "max_jump_pct": 2.045,
+        "qfq": {
+          "close": 17.8,
+          "ma20": 18.217,
+          "ma250": 22.767,
+          "hhv250": 32.42,
+          "r126_pct": -22.877,
+          "ret20_pct": -4.506,
+          "near250_pct": 54.904
+        },
+        "raw": {
+          "close": 17.8,
+          "ma20": 18.217,
+          "ma250": 22.956,
+          "hhv250": 32.78,
+          "r126_pct": -24.061,
+          "ret20_pct": -4.506,
+          "near250_pct": 54.301
+        },
+        "ret126_abs_diff_pct": 1.184
+      },
+      {
+        "code": "sh600348",
+        "name": "华阳股份",
+        "board": "沪市主板",
+        "severity": "medium",
+        "n_factor_jumps": 2,
+        "first_jump": "2025-07-15",
+        "jumps": [
+          {
+            "date": "2025-07-15",
+            "factor_change_pct": 4.511,
+            "proxy_type": "送转/中等除权代理"
+          },
+          {
+            "date": "2026-07-15",
+            "factor_change_pct": 2.854,
+            "proxy_type": "送转/中等除权代理"
+          }
+        ],
+        "max_jump_pct": 4.511,
+        "qfq": {
+          "close": 8.52,
+          "ma20": 8.175,
+          "ma250": 8.748,
+          "hhv250": 10.34,
+          "r126_pct": 7.44,
+          "ret20_pct": 5.576,
+          "near250_pct": 82.398
+        },
+        "raw": {
+          "close": 8.52,
+          "ma20": 8.175,
+          "ma250": 8.881,
+          "hhv250": 10.58,
+          "r126_pct": 4.284,
+          "ret20_pct": 5.576,
+          "near250_pct": 80.529
+        },
+        "ret126_abs_diff_pct": 3.156
+      },
+      {
+        "code": "sh600278",
+        "name": "东方创业",
+        "board": "沪市主板",
+        "severity": "small",
+        "n_factor_jumps": 2,
+        "first_jump": "2025-07-14",
+        "jumps": [
+          {
+            "date": "2025-07-14",
+            "factor_change_pct": 0.937,
+            "proxy_type": "现金分红/小额除息代理"
+          },
+          {
+            "date": "2026-08-13",
+            "factor_change_pct": 1.104,
+            "proxy_type": "现金分红/小额除息代理"
+          }
+        ],
+        "max_jump_pct": 1.104,
+        "qfq": {
+          "close": 5.44,
+          "ma20": 5.69,
+          "ma250": 6.852,
+          "hhv250": 9.05,
+          "r126_pct": -17.199,
+          "ret20_pct": -6.045,
+          "near250_pct": 60.11
+        },
+        "raw": {
+          "close": 5.44,
+          "ma20": 5.69,
+          "ma250": 6.896,
+          "hhv250": 9.12,
+          "r126_pct": -18.072,
+          "ret20_pct": -6.045,
+          "near250_pct": 59.649
+        },
+        "ret126_abs_diff_pct": 0.873
+      },
+      {
+        "code": "sh600989",
+        "name": "宝丰能源",
+        "board": "沪市主板",
+        "severity": "small",
+        "n_factor_jumps": 3,
+        "first_jump": "2025-09-08",
+        "jumps": [
+          {
+            "date": "2025-09-08",
+            "factor_change_pct": 1.75,
+            "proxy_type": "现金分红/小额除息代理"
+          },
+          {
+            "date": "2026-04-28",
+            "factor_change_pct": 1.477,
+            "proxy_type": "现金分红/小额除息代理"
+          },
+          {
+            "date": "2026-09-01",
+            "factor_change_pct": 1.728,
+            "proxy_type": "现金分红/小额除息代理"
+          }
+        ],
+        "max_jump_pct": 1.75,
+        "qfq": {
+          "close": 21.44,
+          "ma20": 21.069,
+          "ma250": 23.31,
+          "hhv250": 33.86,
+          "r126_pct": -2.501,
+          "ret20_pct": 6.667,
+          "near250_pct": 63.32
+        },
+        "raw": {
+          "close": 21.44,
+          "ma20": 21.069,
+          "ma250": 23.743,
+          "hhv250": 34.7,
+          "r126_pct": -4.328,
+          "ret20_pct": 6.667,
+          "near250_pct": 61.787
+        },
+        "ret126_abs_diff_pct": 1.827
+      },
+      {
+        "code": "sh603290",
+        "name": "斯达半导",
+        "board": "沪市主板",
+        "severity": "small",
+        "n_factor_jumps": 1,
+        "first_jump": "2025-06-17",
+        "jumps": [
+          {
+            "date": "2025-06-17",
+            "factor_change_pct": 0.8,
+            "proxy_type": "现金分红/小额除息代理"
+          }
+        ],
+        "max_jump_pct": 0.8,
+        "qfq": {
+          "close": 61.51,
+          "ma20": 65.388,
+          "ma250": 95.744,
+          "hhv250": 152.94,
+          "r126_pct": -55.812,
+          "ret20_pct": -3.012,
+          "near250_pct": 40.218
+        },
+        "raw": {
+          "close": 61.51,
+          "ma20": 65.388,
+          "ma250": 95.985,
+          "hhv250": 152.94,
+          "r126_pct": -55.812,
+          "ret20_pct": -3.012,
+          "near250_pct": 40.218
+        },
+        "ret126_abs_diff_pct": 0.0
+      },
+      {
+        "code": "sz001299",
+        "name": "美能能源",
+        "board": "深市主板",
+        "severity": "large",
+        "n_factor_jumps": 2,
+        "first_jump": "2025-09-23",
+        "jumps": [
+          {
+            "date": "2025-09-23",
+            "factor_change_pct": 1.322,
+            "proxy_type": "现金分红/小额除息代理"
+          },
+          {
+            "date": "2026-04-29",
+            "factor_change_pct": 33.762,
+            "proxy_type": "大比例送转/配股代理"
+          }
+        ],
+        "max_jump_pct": 33.762,
+        "qfq": {
+          "close": 7.7,
+          "ma20": 8.138,
+          "ma250": 10.042,
+          "hhv250": 13.94,
+          "r126_pct": -26.945,
+          "ret20_pct": -2.284,
+          "near250_pct": 55.237
+        },
+        "raw": {
+          "close": 7.7,
+          "ma20": 8.138,
+          "ma250": 11.252,
+          "hhv250": 18.54,
+          "r126_pct": -26.945,
+          "ret20_pct": -2.284,
+          "near250_pct": 41.532
+        },
+        "ret126_abs_diff_pct": 0.0
+      },
+      {
+        "code": "sz001301",
+        "name": "尚太科技",
+        "board": "深市主板",
+        "severity": "large",
+        "n_factor_jumps": 1,
+        "first_jump": "2026-07-03",
+        "jumps": [
+          {
+            "date": "2026-07-03",
+            "factor_change_pct": 41.116,
+            "proxy_type": "大比例送转/配股代理"
+          }
+        ],
+        "max_jump_pct": 41.116,
+        "qfq": {
+          "close": 42.14,
+          "ma20": 41.733,
+          "ma250": 54.169,
+          "hhv250": 69.1,
+          "r126_pct": -36.402,
+          "ret20_pct": -0.824,
+          "near250_pct": 60.984
+        },
+        "raw": {
+          "close": 42.14,
+          "ma20": 41.733,
+          "ma250": 66.587,
+          "hhv250": 97.42,
+          "r126_pct": -54.906,
+          "ret20_pct": -0.824,
+          "near250_pct": 43.256
+        },
+        "ret126_abs_diff_pct": 18.504
+      },
+      {
+        "code": "sz001311",
+        "name": "多利科技",
+        "board": "深市主板",
+        "severity": "large",
+        "n_factor_jumps": 2,
+        "first_jump": "2025-06-10",
+        "jumps": [
+          {
+            "date": "2025-06-10",
+            "factor_change_pct": 33.288,
+            "proxy_type": "大比例送转/配股代理"
+          },
+          {
+            "date": "2026-05-26",
+            "factor_change_pct": 30.027,
+            "proxy_type": "大比例送转/配股代理"
+          }
+        ],
+        "max_jump_pct": 33.288,
+        "qfq": {
+          "close": 15.94,
+          "ma20": 14.662,
+          "ma250": 20.369,
+          "hhv250": 34.38,
+          "r126_pct": -7.594,
+          "ret20_pct": 16.35,
+          "near250_pct": 46.364
+        },
+        "raw": {
+          "close": 15.94,
+          "ma20": 14.662,
+          "ma250": 23.578,
+          "hhv250": 44.7,
+          "r126_pct": -7.594,
+          "ret20_pct": 16.35,
+          "near250_pct": 35.66
+        },
+        "ret126_abs_diff_pct": 0.0
+      },
+      {
+        "code": "sz000544",
+        "name": "中原环保",
+        "board": "深市主板",
+        "severity": "medium",
+        "n_factor_jumps": 2,
+        "first_jump": "2025-06-05",
+        "jumps": [
+          {
+            "date": "2025-06-05",
+            "factor_change_pct": 3.21,
+            "proxy_type": "送转/中等除权代理"
+          },
+          {
+            "date": "2026-06-18",
+            "factor_change_pct": 3.576,
+            "proxy_type": "送转/中等除权代理"
+          }
+        ],
+        "max_jump_pct": 3.576,
+        "qfq": {
+          "close": 6.72,
+          "ma20": 6.991,
+          "ma250": 7.638,
+          "hhv250": 9.01,
+          "r126_pct": -9.312,
+          "ret20_pct": 1.511,
+          "near250_pct": 74.584
+        },
+        "raw": {
+          "close": 6.72,
+          "ma20": 6.991,
+          "ma250": 7.767,
+          "hhv250": 9.28,
+          "r126_pct": -9.312,
+          "ret20_pct": 1.511,
+          "near250_pct": 72.414
+        },
+        "ret126_abs_diff_pct": 0.0
+      },
+      {
+        "code": "sz001218",
+        "name": "丽臣实业",
+        "board": "深市主板",
+        "severity": "medium",
+        "n_factor_jumps": 2,
+        "first_jump": "2025-07-04",
+        "jumps": [
+          {
+            "date": "2025-07-04",
+            "factor_change_pct": 2.851,
+            "proxy_type": "送转/中等除权代理"
+          },
+          {
+            "date": "2026-07-03",
+            "factor_change_pct": 2.347,
+            "proxy_type": "送转/中等除权代理"
+          }
+        ],
+        "max_jump_pct": 2.851,
+        "qfq": {
+          "close": 19.15,
+          "ma20": 19.272,
+          "ma250": 23.202,
+          "hhv250": 27.78,
+          "r126_pct": -20.998,
+          "ret20_pct": 4.474,
+          "near250_pct": 68.934
+        },
+        "raw": {
+          "close": 19.15,
+          "ma20": 19.272,
+          "ma250": 23.493,
+          "hhv250": 28.34,
+          "r126_pct": -22.782,
+          "ret20_pct": 4.474,
+          "near250_pct": 67.572
+        },
+        "ret126_abs_diff_pct": 1.784
+      },
+      {
+        "code": "sz002941",
+        "name": "新疆交建",
+        "board": "深市主板",
+        "severity": "medium",
+        "n_factor_jumps": 2,
+        "first_jump": "2025-06-25",
+        "jumps": [
+          {
+            "date": "2025-06-25",
+            "factor_change_pct": 1.41,
+            "proxy_type": "现金分红/小额除息代理"
+          },
+          {
+            "date": "2026-07-09",
+            "factor_change_pct": 2.141,
+            "proxy_type": "送转/中等除权代理"
+          }
+        ],
+        "max_jump_pct": 2.141,
+        "qfq": {
+          "close": 9.24,
+          "ma20": 9.514,
+          "ma250": 12.493,
+          "hhv250": 17.49,
+          "r126_pct": -7.784,
+          "ret20_pct": -1.176,
+          "near250_pct": 52.83
+        },
+        "raw": {
+          "close": 9.24,
+          "ma20": 9.514,
+          "ma250": 12.602,
+          "hhv250": 17.69,
+          "r126_pct": -9.589,
+          "ret20_pct": -1.176,
+          "near250_pct": 52.233
+        },
+        "ret126_abs_diff_pct": 1.805
+      },
+      {
+        "code": "sz000758",
+        "name": "中色股份",
+        "board": "深市主板",
+        "severity": "small",
+        "n_factor_jumps": 2,
+        "first_jump": "2025-06-26",
+        "jumps": [
+          {
+            "date": "2025-06-26",
+            "factor_change_pct": 1.002,
+            "proxy_type": "现金分红/小额除息代理"
+          },
+          {
+            "date": "2026-07-09",
+            "factor_change_pct": 0.843,
+            "proxy_type": "现金分红/小额除息代理"
+          }
+        ],
+        "max_jump_pct": 1.002,
+        "qfq": {
+          "close": 5.1,
+          "ma20": 5.12,
+          "ma250": 6.399,
+          "hhv250": 8.99,
+          "r126_pct": -27.35,
+          "ret20_pct": 2.0,
+          "near250_pct": 56.73
+        },
+        "raw": {
+          "close": 5.1,
+          "ma20": 5.12,
+          "ma250": 6.426,
+          "hhv250": 9.04,
+          "r126_pct": -27.864,
+          "ret20_pct": 2.0,
+          "near250_pct": 56.416
+        },
+        "ret126_abs_diff_pct": 0.514
+      },
+      {
+        "code": "sz002125",
+        "name": "湘潭电化",
+        "board": "深市主板",
+        "severity": "small",
+        "n_factor_jumps": 1,
+        "first_jump": "2026-06-11",
+        "jumps": [
+          {
+            "date": "2026-06-11",
+            "factor_change_pct": 0.589,
+            "proxy_type": "现金分红/小额除息代理"
+          }
+        ],
+        "max_jump_pct": 0.589,
+        "qfq": {
+          "close": 10.22,
+          "ma20": 10.052,
+          "ma250": 13.084,
+          "hhv250": 19.9,
+          "r126_pct": -35.275,
+          "ret20_pct": 5.252,
+          "near250_pct": 51.357
+        },
+        "raw": {
+          "close": 10.22,
+          "ma20": 10.052,
+          "ma250": 13.135,
+          "hhv250": 19.9,
+          "r126_pct": -35.275,
+          "ret20_pct": 5.252,
+          "near250_pct": 51.357
+        },
+        "ret126_abs_diff_pct": 0.0
+      },
+      {
+        "code": "sz002983",
+        "name": "芯瑞达",
+        "board": "深市主板",
+        "severity": "small",
+        "n_factor_jumps": 3,
+        "first_jump": "2025-07-10",
+        "jumps": [
+          {
+            "date": "2025-07-10",
+            "factor_change_pct": 1.19,
+            "proxy_type": "现金分红/小额除息代理"
+          },
+          {
+            "date": "2026-01-16",
+            "factor_change_pct": 0.664,
+            "proxy_type": "现金分红/小额除息代理"
+          },
+          {
+            "date": "2026-07-10",
+            "factor_change_pct": 1.051,
+            "proxy_type": "现金分红/小额除息代理"
+          }
+        ],
+        "max_jump_pct": 1.19,
+        "qfq": {
+          "close": 20.18,
+          "ma20": 23.268,
+          "ma250": 22.923,
+          "hhv250": 28.8,
+          "r126_pct": -20.832,
+          "ret20_pct": -24.814,
+          "near250_pct": 70.069
+        },
+        "raw": {
+          "close": 20.18,
+          "ma20": 23.268,
+          "ma250": 23.071,
+          "hhv250": 28.8,
+          "r126_pct": -21.601,
+          "ret20_pct": -24.814,
+          "near250_pct": 70.069
+        },
+        "ret126_abs_diff_pct": 0.769
+      },
+      {
+        "code": "sh688531",
+        "name": "日联科技股份",
+        "board": "科创板",
+        "severity": "large",
+        "n_factor_jumps": 1,
+        "first_jump": "2025-07-10",
+        "jumps": [
+          {
+            "date": "2025-07-10",
+            "factor_change_pct": 45.795,
+            "proxy_type": "大比例送转/配股代理"
+          }
+        ],
+        "max_jump_pct": 45.795,
+        "qfq": {
+          "close": 66.99,
+          "ma20": 76.871,
+          "ma250": null,
+          "hhv250": null,
+          "r126_pct": -59.771,
+          "ret20_pct": -8.981,
+          "near250_pct": null
+        },
+        "raw": {
+          "close": 66.99,
+          "ma20": 76.871,
+          "ma250": null,
+          "hhv250": null,
+          "r126_pct": -59.771,
+          "ret20_pct": -8.981,
+          "near250_pct": null
+        },
+        "ret126_abs_diff_pct": 0.0
+      },
+      {
+        "code": "sh688556",
+        "name": "高测科技股份",
+        "board": "科创板",
+        "severity": "large",
+        "n_factor_jumps": 1,
+        "first_jump": "2025-06-27",
+        "jumps": [
+          {
+            "date": "2025-06-27",
+            "factor_change_pct": 42.632,
+            "proxy_type": "大比例送转/配股代理"
+          }
+        ],
+        "max_jump_pct": 42.632,
+        "qfq": {
+          "close": 8.1,
+          "ma20": 6.856,
+          "ma250": 10.751,
+          "hhv250": 17.84,
+          "r126_pct": -31.933,
+          "ret20_pct": 34.775,
+          "near250_pct": 45.404
+        },
+        "raw": {
+          "close": 8.1,
+          "ma20": 6.856,
+          "ma250": 10.751,
+          "hhv250": 17.84,
+          "r126_pct": -31.933,
+          "ret20_pct": 34.775,
+          "near250_pct": 45.404
+        },
+        "ret126_abs_diff_pct": 0.0
+      },
+      {
+        "code": "sh688662",
+        "name": "广东富信科技",
+        "board": "科创板",
+        "severity": "large",
+        "n_factor_jumps": 2,
+        "first_jump": "2025-06-23",
+        "jumps": [
+          {
+            "date": "2025-06-23",
+            "factor_change_pct": 1.001,
+            "proxy_type": "现金分红/小额除息代理"
+          },
+          {
+            "date": "2026-06-15",
+            "factor_change_pct": 30.337,
+            "proxy_type": "大比例送转/配股代理"
+          }
+        ],
+        "max_jump_pct": 30.337,
+        "qfq": {
+          "close": 48.3,
+          "ma20": 56.855,
+          "ma250": 70.523,
+          "hhv250": 187.1,
+          "r126_pct": -74.185,
+          "ret20_pct": -18.371,
+          "near250_pct": 25.815
+        },
+        "raw": {
+          "close": 48.3,
+          "ma20": 56.855,
+          "ma250": 77.848,
+          "hhv250": 187.1,
+          "r126_pct": -74.185,
+          "ret20_pct": -18.371,
+          "near250_pct": 25.815
+        },
+        "ret126_abs_diff_pct": 0.0
+      },
+      {
+        "code": "sh688073",
+        "name": "毕得医药科技股份",
+        "board": "科创板",
+        "severity": "medium",
+        "n_factor_jumps": 2,
+        "first_jump": "2025-06-09",
+        "jumps": [
+          {
+            "date": "2025-06-09",
+            "factor_change_pct": 2.085,
+            "proxy_type": "送转/中等除权代理"
+          },
+          {
+            "date": "2026-06-10",
+            "factor_change_pct": 2.397,
+            "proxy_type": "送转/中等除权代理"
+          }
+        ],
+        "max_jump_pct": 2.397,
+        "qfq": {
+          "close": 74.38,
+          "ma20": 65.001,
+          "ma250": 59.833,
+          "hhv250": 84.83,
+          "r126_pct": 50.415,
+          "ret20_pct": 15.139,
+          "near250_pct": 87.681
+        },
+        "raw": {
+          "close": 74.38,
+          "ma20": 65.001,
+          "ma250": 60.335,
+          "hhv250": 84.83,
+          "r126_pct": 50.415,
+          "ret20_pct": 15.139,
+          "near250_pct": 87.681
+        },
+        "ret126_abs_diff_pct": 0.0
+      },
+      {
+        "code": "sh688571",
+        "name": "杭华油墨股份",
+        "board": "科创板",
+        "severity": "medium",
+        "n_factor_jumps": 2,
+        "first_jump": "2025-06-11",
+        "jumps": [
+          {
+            "date": "2025-06-11",
+            "factor_change_pct": 2.77,
+            "proxy_type": "送转/中等除权代理"
+          },
+          {
+            "date": "2026-06-09",
+            "factor_change_pct": 1.794,
+            "proxy_type": "现金分红/小额除息代理"
+          }
+        ],
+        "max_jump_pct": 2.77,
+        "qfq": {
+          "close": 6.36,
+          "ma20": 6.371,
+          "ma250": 7.859,
+          "hhv250": 11.06,
+          "r126_pct": -29.333,
+          "ret20_pct": 3.415,
+          "near250_pct": 57.505
+        },
+        "raw": {
+          "close": 6.36,
+          "ma20": 6.371,
+          "ma250": 7.927,
+          "hhv250": 11.06,
+          "r126_pct": -29.333,
+          "ret20_pct": 3.415,
+          "near250_pct": 57.505
+        },
+        "ret126_abs_diff_pct": 0.0
+      },
+      {
+        "code": "sh688819",
+        "name": "天能电池集团股份",
+        "board": "科创板",
+        "severity": "medium",
+        "n_factor_jumps": 2,
+        "first_jump": "2025-06-13",
+        "jumps": [
+          {
+            "date": "2025-06-13",
+            "factor_change_pct": 1.594,
+            "proxy_type": "现金分红/小额除息代理"
+          },
+          {
+            "date": "2026-06-11",
+            "factor_change_pct": 2.414,
+            "proxy_type": "送转/中等除权代理"
+          }
+        ],
+        "max_jump_pct": 2.414,
+        "qfq": {
+          "close": 18.85,
+          "ma20": 18.607,
+          "ma250": 25.572,
+          "hhv250": 36.72,
+          "r126_pct": -17.65,
+          "ret20_pct": 8.458,
+          "near250_pct": 51.334
+        },
+        "raw": {
+          "close": 18.85,
+          "ma20": 18.607,
+          "ma250": 25.825,
+          "hhv250": 37.27,
+          "r126_pct": -17.65,
+          "ret20_pct": 8.458,
+          "near250_pct": 50.577
+        },
+        "ret126_abs_diff_pct": 0.0
+      },
+      {
+        "code": "sh688209",
+        "name": "英集芯科技",
+        "board": "科创板",
+        "severity": "small",
+        "n_factor_jumps": 1,
+        "first_jump": "2025-06-19",
+        "jumps": [
+          {
+            "date": "2025-06-19",
+            "factor_change_pct": 0.522,
+            "proxy_type": "现金分红/小额除息代理"
+          }
+        ],
+        "max_jump_pct": 0.522,
+        "qfq": {
+          "close": 21.9,
+          "ma20": 24.228,
+          "ma250": 24.381,
+          "hhv250": 37.78,
+          "r126_pct": -16.348,
+          "ret20_pct": -0.137,
+          "near250_pct": 57.967
+        },
+        "raw": {
+          "close": 21.9,
+          "ma20": 24.228,
+          "ma250": 24.412,
+          "hhv250": 37.78,
+          "r126_pct": -16.54,
+          "ret20_pct": -0.137,
+          "near250_pct": 57.967
+        },
+        "ret126_abs_diff_pct": 0.192
+      },
+      {
+        "code": "sh688218",
+        "name": "江苏北人",
+        "board": "科创板",
+        "severity": "small",
+        "n_factor_jumps": 1,
+        "first_jump": "2025-06-13",
+        "jumps": [
+          {
+            "date": "2025-06-13",
+            "factor_change_pct": 0.879,
+            "proxy_type": "现金分红/小额除息代理"
+          }
+        ],
+        "max_jump_pct": 0.879,
+        "qfq": {
+          "close": 35.45,
+          "ma20": 34.017,
+          "ma250": 34.051,
+          "hhv250": 55.0,
+          "r126_pct": -31.232,
+          "ret20_pct": 19.764,
+          "near250_pct": 64.455
+        },
+        "raw": {
+          "close": 35.45,
+          "ma20": 34.017,
+          "ma250": 34.051,
+          "hhv250": 55.0,
+          "r126_pct": -31.232,
+          "ret20_pct": 19.764,
+          "near250_pct": 64.455
+        },
+        "ret126_abs_diff_pct": 0.0
+      },
+      {
+        "code": "sh688276",
+        "name": "长春百克生物科技",
+        "board": "科创板",
+        "severity": "small",
+        "n_factor_jumps": 1,
+        "first_jump": "2025-06-18",
+        "jumps": [
+          {
+            "date": "2025-06-18",
+            "factor_change_pct": 0.807,
+            "proxy_type": "现金分红/小额除息代理"
+          }
+        ],
+        "max_jump_pct": 0.807,
+        "qfq": {
+          "close": 13.88,
+          "ma20": 14.593,
+          "ma250": 16.865,
+          "hhv250": 21.43,
+          "r126_pct": -3.208,
+          "ret20_pct": -5.898,
+          "near250_pct": 64.769
+        },
+        "raw": {
+          "close": 13.88,
+          "ma20": 14.593,
+          "ma250": 16.865,
+          "hhv250": 21.43,
+          "r126_pct": -3.208,
+          "ret20_pct": -5.898,
+          "near250_pct": 64.769
+        },
+        "ret126_abs_diff_pct": 0.0
+      }
+    ],
+    "random_samples_by_board": {
+      "创业板": 9,
+      "沪市主板": 9,
+      "深市主板": 9,
+      "科创板": 9
+    },
+    "random_samples_by_severity": {
+      "small": 12,
+      "medium": 12,
+      "large": 12
+    },
+    "random_sample_missing": 5,
+    "purposive_sample_ret126_abs_diff": {
+      "n": 30,
+      "missing": 6,
+      "mean": 3.28,
+      "median": 0.9225,
+      "max": 29.459
+    },
+    "random_sample_ret126_abs_diff": {
+      "n": 31,
+      "missing": 5,
+      "mean": 1.0128,
+      "median": 0.0,
+      "max": 18.504
+    },
+    "company_action_verified": false,
+    "company_action_proxy_note": "仅凭复权因子跳变无法区分现金分红/送转/配股；按跳变幅度做代理分档，复权事件类型未经真实公司行为数据（分红/送转/配股公告）验证，精确类型需接入公司行为明细表。",
     "cross_section_return_diff_pct": {
       "ret20": {
         "n": 4266,
@@ -6936,6 +8561,6 @@
       "missing_stocks_ret20": 954,
       "missing_stocks_ret126": 976
     },
-    "conclusion": "主指标用 qfq 前复权；v95 成交模拟已切换未复权买卖价。qfq 收益与 raw 收益在 126 日存在实质差异，说明公司行为对长周期收益有影响；但现金分红再投资与逐笔公司行为现金仍未入账，保留 CORPORATE_ACTION_TOTAL_RETURN_NOT_RESOLVED。"
+    "conclusion": "主指标用 qfq 前复权；v95.1 成交模拟用未复权价逐笔记账。qfq 收益与 raw 收益在 126 日存在实质差异；复权因子跳变幅度仅为公司行为代理；现金分红再投资与逐笔公司行为现金仍未入账，保留 CORPORATE_ACTION_TOTAL_RETURN_NOT_RESOLVED。"
   }
 }

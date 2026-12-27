@@ -712,6 +712,29 @@ def independent_sample_positions(n, step):
     return list(range(0, int(n), s))
 
 
+def independent_sample_positions_dated(signal_dates_idx, w, min_step=None):
+    """v95.1 P1-4：按实际交易日期选择独立样本（纯函数，供单测）。
+    signal_dates_idx: 逐日信号在日期序列中的下标（时间顺序）。
+    规则：首个可评估信号入选；后续样本须同时满足
+      (a) 信号下标间隔 >= min_step（默认 max(20, w) 交易日，保持与 v95 抽样步长的可比性）
+      (b) 建仓日下标 (i0+1) 严格晚于上一笔退出日下标 (i0_prev+1+w)
+    返回入选样本在输入序列中的位置列表。"""
+    idx = [int(x) for x in signal_dates_idx]
+    step = max(20, int(w)) if min_step is None else int(min_step)
+    out = []
+    last_i = None
+    last_exit = None
+    for pos, i0 in enumerate(idx):
+        entry = i0 + 1
+        exit_ = i0 + 1 + w
+        if last_i is None:
+            out.append(pos); last_i = i0; last_exit = exit_
+            continue
+        if (i0 - last_i) >= step and entry > last_exit:
+            out.append(pos); last_i = i0; last_exit = exit_
+    return out
+
+
 def _independent_bootstrap(vals, n_boot=2000, seed=42):
     """v94 P1-1：对独立组合/事件簇直接有放回 Bootstrap 95% CI。
     与 _event_cluster_bootstrap（对滚动信号日时间区块重采样）严格区分；
@@ -729,7 +752,7 @@ def _independent_bootstrap(vals, n_boot=2000, seed=42):
         "mean": r2(float(np.mean(means))),
         "nOriginal": int(n),
         "bootN": int(n_boot), "seed": int(seed),
-        "samplingUnit": "单个非重叠独立组合收益（间隔=max(20,w) 交易日）",
+        "samplingUnit": "单个非重叠独立组合收益（建仓日 > 上一笔退出日，且信号间隔>=max(20,w) 交易日）",
         "method": "独立样本有放回重采样（n=%d，%d 次，seed=%d；百分位法）" % (n, n_boot, seed),
         "exploratory": bool(n <= 10),
         "exploratoryNote": "有效独立样本 N≤10，置信区间仅作探索性参考，不构成稳定统计证据" if n <= 10 else None,
@@ -757,7 +780,7 @@ def build_strong_portfolio_backtest(d, h, regime, R_dir=None):
     if T < 260 or N < 500:
         return {"available": False, "reason": "个股缓存天数/只数不足（%d×%d）" % (N, T)}
     o, hi, lo, c = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2], arr[:, :, 3]
-    valid = ~_np.isnan(c)
+    valid = _np.isfinite(c) & (c > 0)   # v95.1 P1-1：统一有效价格定义
     ax_pos = {d_: i for i, d_ in enumerate(axis)}
     # 与 hist 日期对齐
     dates = h["dates"]
@@ -846,7 +869,7 @@ def build_strong_portfolio_backtest(d, h, regime, R_dir=None):
                 continue
             sel = _np.where(sm)[0][:maxN]
             c0 = c[sel, j0]; c1 = c[sel, j0 + 1]
-            ok = ~_np.isnan(c0) & ~_np.isnan(c1) & (c0 > 0)
+            ok = _np.isfinite(c0) & _np.isfinite(c1) & (c0 > 0)
             if ok.sum() == 0:
                 continue
             nr.append(float((c1[ok] / c0[ok] - 1.0).mean()) - 2.0 * cost)
@@ -888,7 +911,7 @@ def build_strong_portfolio_backtest(d, h, regime, R_dir=None):
                 continue
             buy = o[sel, j0 + 1]
             sell = c[sel, j0 + 1 + w]
-            ok = ~_np.isnan(buy) & ~_np.isnan(sell) & (buy > 0)
+            ok = _np.isfinite(buy) & _np.isfinite(sell) & (buy > 0)
             if ok.sum() == 0:
                 continue
             sel2 = sel[ok]; buy2 = buy[ok]; sell2 = sell[ok]
@@ -981,9 +1004,9 @@ def build_strong_portfolio_backtest(d, h, regime, R_dir=None):
                     "win": r2((na > 0).mean() * 100),
                     "worst": r2(na.min()), "best": r2(na.max()),
                 }
-        # ---- v93 P0-2：有效样本审计（Rolling / Non-overlap / Event Cluster Bootstrap / 年度 / Regime / 成本 / NAV） ----
+        # ---- v93 P0-2 / v95.1 P1-4：有效样本审计（Date-driven 独立样本 + Event Cluster Bootstrap + 年度/Regime/成本/NAV） ----
         step_ind = max(20, w)
-        ind_pos = independent_sample_positions(len(daily), step_ind)
+        ind_pos = independent_sample_positions_dated(daily_idx, w, min_step=step_ind)
         ind_vals = [daily[k] for k in ind_pos]
         ind_dates = [daily_date[k] for k in ind_pos]
         boot_cluster = _event_cluster_bootstrap(daily, block=step_ind)
@@ -1012,24 +1035,48 @@ def build_strong_portfolio_backtest(d, h, regime, R_dir=None):
         no20 = out["nonOverlap"].get(str(w), {}).get("20", {})
         no60 = out["nonOverlap"].get(str(w), {}).get("60", {})
         ai = _np.array(ind_vals) * 100.0
-        # v95 P1-1：披露每个独立组合的起止日期与收益，避免只给 Bootstrap 次数
+        # v95.1 P1-4：逐笔输出 signal_date/entry_date/exit_date/return_pct/regime/holding_days/overlap_check
         ind_samples = []
+        prev_exit_i = -1
+        overlap_viol = 0
+        gaps = []
         for _k, _pos in enumerate(ind_pos):
-            _i0 = daily_idx[_pos]
-            _exit_i = min(len(dates) - 1, _i0 + w)
+            _i0 = int(daily_idx[_pos])
+            _entry_i = _i0 + 1
+            _exit_i = min(len(dates) - 1, _i0 + 1 + w)
+            _ov = bool(_entry_i > prev_exit_i) if prev_exit_i >= 0 else True
+            if not _ov:
+                overlap_viol += 1
+            if prev_exit_i >= 0:
+                gaps.append(int(_entry_i - prev_exit_i))
+            _ret = r2(float(daily[_pos]) * 100.0)
+            _regime = states[_i0] if _i0 < len(states) else "Neutral"
             ind_samples.append({
                 "index": _k + 1,
-                "entryDate": daily_date[_pos],
-                "exitDate": dates[_exit_i],
-                "retPct": r2(float(daily[_pos]) * 100.0),
-                "regime": states[_i0] if _i0 < len(states) else "Neutral",
+                "signal_date": daily_date[_pos],
+                "entry_date": dates[_entry_i],
+                "exit_date": dates[_exit_i],
+                "return_pct": _ret,
+                "regime": _regime,
+                "holding_days": int(_exit_i - _entry_i),
+                "overlap_check": "no_overlap" if _ov else "overlap",
+                "overlap_with_prev": (not _ov),
+                "entryIdx": _entry_i, "exitIdx": _exit_i,
+                # 兼容字段（注意：v95 旧字段 entryDate 实际存的是信号日；v95.1 改为真实建仓日）
+                "entryDate": dates[_entry_i], "exitDate": dates[_exit_i], "signalDate": daily_date[_pos],
+                "retPct": _ret,
             })
-        # 时间顺序 Walk-forward：前 70% 信号为训练段，后 30% 为样本外观察段
+            prev_exit_i = _exit_i
+        # v95.1 P1-5：时间顺序切分只能叫「时间顺序样本外观察」，不是完整策略 Walk-forward 验证
         _split = max(1, int(len(daily) * 0.7))
         _test = daily[_split:]
         _test_dates = daily_date[_split:]
         wf_ci = _event_cluster_bootstrap(_test, block=step_ind) if len(_test) >= 2 else None
-        wf = {
+        oos = {
+            "label": "时间顺序样本外观察",
+            "isFullWalkForward": False,
+            "namingNote": "v95.1 P1-5：仅按时间顺序切分（前70%观察段 / 后30%样本外观察段），没有参数训练、验证、冻结与再优化流程，"
+                          "不得称为完整策略 Walk-forward 验证；样本外段仍为滚动信号，非独立样本。",
             "splitDate": daily_date[_split] if _split < len(daily_date) else daily_date[-1],
             "trainSignals": int(_split),
             "testSignals": int(len(_test)),
@@ -1038,7 +1085,6 @@ def build_strong_portfolio_backtest(d, h, regime, R_dir=None):
             "testMeanPct": r2(float(_np.mean(_test)) * 100.0) if len(_test) else None,
             "testWinPct": r2(float((_np.array(_test) > 0).mean() * 100.0)) if len(_test) else None,
             "testClusterCi95": wf_ci,
-            "note": "按信号日期时间顺序切分（前70%训练/后30%样本外）；样本外仍为滚动信号，非独立样本，仅作稳定性观察。",
         }
         blk["sampleAudit"] = {
             "nRawSignals": int(len(daily)),
@@ -1047,21 +1093,28 @@ def build_strong_portfolio_backtest(d, h, regime, R_dir=None):
             "nNonOverlap60": int(no60.get("n", 0)),
             "effectiveIndependentN": int(len(ind_vals)),
             "independentStep": step_ind,
+            "independentSelectionRule": "按实际交易日期贪心选择：首个可评估信号入选；下一笔须满足 (a) 信号下标间隔>=max(20,w) 交易日 且 (b) 建仓日严格晚于上一笔退出日",
             "independentMean": r2(float(ai.mean())) if len(ai) else None,
             "independentWin": r2(float((ai > 0).mean()) * 100.0) if len(ai) else None,
             "independentCi95": boot_ind,
             "rollingClusterCi95": boot_cluster,
             "effectiveClusterN": int(len(ind_pos)),
             "independentSamples": ind_samples,
+            "overlapChecks": {
+                "n": len(ind_samples), "violations": int(overlap_viol),
+                "allNonOverlapping": bool(overlap_viol == 0),
+                "definition": "entry_date 严格晚于上一笔 exit_date（交易日索引 entryIdx > 前笔 exitIdx）",
+                "entryMinusPrevExitDays": gaps,
+            },
             "independentMin": r2(float(ai.min())) if len(ai) else None,
             "independentMax": r2(float(ai.max())) if len(ai) else None,
             "independentStd": r2(float(ai.std(ddof=1))) if len(ai) > 1 else None,
-            "walkForward": wf,
+            "timeOrderedOos": oos,
             "bootstrapAudit": {
                 "rawN": int(len(daily)), "evaluableN": int(len(daily)),
                 "nonOverlap20N": int(no20.get("n", 0)), "nonOverlap60N": int(no60.get("n", 0)),
                 "effectiveClusterN": int(len(ind_pos)), "independentStep": step_ind,
-                "samplingUnitIndependent": "单个非重叠独立组合收益（间隔=max(20,w) 交易日）",
+                "samplingUnitIndependent": "单个非重叠独立组合收益（建仓日 > 上一笔退出日，且信号间隔>=max(20,w) 交易日）",
                 "samplingUnitRolling": "滚动信号日时间区块（block=%d 交易日，%d 簇）" % (step_ind, boot_cluster["nClusters"] if boot_cluster else 0),
                 "blockLen": step_ind,
                 "bootN": 2000, "seed": 42, "ciMethod": "percentile",
@@ -1069,10 +1122,11 @@ def build_strong_portfolio_backtest(d, h, regime, R_dir=None):
                 "rollingCluster": boot_cluster,
                 "independent": boot_ind,
                 "exploratory": bool(boot_ind and boot_ind.get("exploratory")),
-                "note": "v94 P1-1：rollingClusterCi95 的抽样单位是「滚动信号日时间区块」（block=%d 日，%d 簇，仅控制序列相关）；"
-                        "independentCi95 的抽样单位才是「非重叠独立组合」（n=%d，间隔=%d 日）。"
-                        "两者不得混用；有效独立样本 N≤10 时区间标记为探索性，禁止据此宣称稳定预测能力。" %
-                        (step_ind, boot_cluster["nClusters"] if boot_cluster else 0, len(ind_pos), step_ind),
+                "note": "v95.1 P1-4：rollingClusterCi95 的抽样单位是「滚动信号日时间区块」（block=%d 日，%d 簇，仅控制序列相关）；"
+                        "independentCi95 的抽样单位才是「非重叠独立组合」（n=%d，日期驱动选择：建仓日>前笔退出日）。"
+                        "两者不得混用；有效独立样本 N≤10 时区间标记为探索性，Bootstrap 重采样不会增加独立信息量，"
+                        "禁止据此宣称稳定预测能力；时间顺序切分仅作样本外观察，非完整 Walk-forward 验证。" %
+                        (step_ind, boot_cluster["nClusters"] if boot_cluster else 0, len(ind_pos)),
             },
             "independentFirstDate": ind_dates[0] if ind_dates else None,
             "independentLastDate": ind_dates[-1] if ind_dates else None,
@@ -1104,7 +1158,7 @@ def build_strong_portfolio_backtest(d, h, regime, R_dir=None):
                     continue
                 sel = _np.where(sm)[0][:maxN]
                 buy = o[sel, j0 + 1]; sell = c[sel, j0 + 1 + w]
-                ok = ~_np.isnan(buy) & ~_np.isnan(sell) & (buy > 0)
+                ok = _np.isfinite(buy) & _np.isfinite(sell) & (buy > 0)
                 if ok.sum() == 0:
                     continue
                 sel2 = sel[ok]; buy2 = buy[ok]
@@ -1173,7 +1227,7 @@ def build_execution_constraints(d, h, R_dir=None):
     rawc = _np.array(raw, dtype=_np.float64)
     amt = _np.array(ext[:, :, 0], dtype=_np.float64)
     prec = _np.array(ext[:, :, 3], dtype=_np.float64)
-    valid = ~_np.isnan(c)
+    valid = _np.isfinite(c) & (c > 0)   # v95.1 P1-1：统一有效价格定义
     ax_pos = {dd: i for i, dd in enumerate(axis)}
     dates = h["dates"]
     pos = _np.array([ax_pos.get(dd, -1) for dd in dates], dtype=int)
@@ -2496,9 +2550,9 @@ def main():
         print("executionConstraints failed:", e)
     d["v90"] = {
         "versionInfo": {
-            "programVersion": "v95",
-            "reportVersion": "v90(7)",
-            "metricSpecVersion": "v95.1",
+            "programVersion": "v95.1",
+            "reportVersion": "v90(8)",
+            "metricSpecVersion": "v95.2",
             "dataAsOf": d.get("as_of"),
             "dataGeneratedAt": d.get("generated_at"),
             "generatedAt": _now_iso,
@@ -2517,7 +2571,7 @@ def main():
             "historyDays": T,
             "localStockDays": 384,
             "featureTagsNote": "页面内 v91 / v92 / v93 / v94 / v95 标签为功能引入版本溯源，不代表当前程序版本；"
-                               "当前程序版本统一为 v95，对应报告 v90(7)、指标口径 v95.1。",
+                               "当前程序版本统一为 v95.1，对应报告 v90(8)、指标口径 v95.2。",
             "changelog": [
                 "v93 P0-1：RS四象限数量N(只)与比例P(%)分列 + 四项程序断言",
                 "v93 P0-2：强势股组合有效样本审计（Rolling/Non-overlap/Event Cluster Bootstrap/年度/Regime/成本/NAV/MDD）",
@@ -2536,6 +2590,13 @@ def main():
                 "v95 P1-1：独立组合逐笔样本（起止日期/收益/极值/标准差）+ 时间顺序 Walk-forward",
                 "v95 P1-2：MA250 vs PIT 逐股对账（4717 vs 3514，1203 只 live 非 traded；旧 PIT 308 只累计口径差异）",
                 "v95 P1-3：复权样本按板块×幅度分层（36只），全样本 ret20/ret126 差异分布",
+                "v95.1 P0-1：逐笔订单状态机——卖出端 1% 成交额参与上限、部分卖出后剩余股数续挂、逐日重算卖出冲击成本、现金时点无前视",
+                "v95.1 P0-2：成交率拆分为 buy_order/buy_amount/sell_order/sell_amount/full_exit/unresolved_exit 六项，旧 fillRatePct 仅作对照",
+                "v95.1 P0-3：10 个确定性订单状态机单测（股数/现金/持仓市值/状态/NAV）",
+                "v95.1 P1-1：有效价格统一定义 isfinite&>0，非法价格/成交额缺失/零成交分类统计",
+                "v95.1 P1-2：MA250/PIT 差异 1203 只逐股分类（成交额缺失832 + 未复权收盘缺失371）并输出 CSV 清单",
+                "v95.1 P1-4：独立样本改为日期驱动（建仓日>前笔退出日）+ overlap_check；P1-5 时间顺序切分改称时间顺序样本外观察",
+                "v95.1 P1-6：复权审计新增分层随机样本（seed=20261227）与目的性样本分开披露",
             ],
         },
         "dataIntegrity": {
@@ -2550,8 +2611,13 @@ def main():
                                   "stocks_with_factor_jump_gt_0_5pct", "total_factor_jump_events",
                                   "sample_stocks", "sample_method", "sample_cells",
                                   "samples_by_board", "samples_by_severity", "company_action_proxy_note",
+                                  "random_seed", "random_sample_method", "random_sample_stocks",
+                                  "random_samples_by_board", "random_samples_by_severity",
+                                  "random_sample_missing", "purposive_sample_ret126_abs_diff",
+                                  "random_sample_ret126_abs_diff", "company_action_verified",
                                   "cross_section_return_diff_pct", "conclusion")}
                                 if _pit else {"status": "AUDIT_NOT_RUN"}),
+            "validPriceAudit": (_pit.get("valid_price_audit") if _pit else {"status": "AUDIT_NOT_RUN"}),
         },
         "executionConstraints": _exec,
         "tunable": TUNABLE,
