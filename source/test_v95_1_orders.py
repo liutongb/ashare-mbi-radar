@@ -181,12 +181,15 @@ for j in range(6, 10):
     am[0, j] = np.nan
 r = run(op, raw, am, fees=True, limits=True, liq=False)
 o = r["orders"][0]
-check("8 数据末端窗口未走完仍持股：标记 UNRESOLVED_EXIT 并按期末盯市，不虚构平仓",
-      o["status"] == "unresolved_exit" and o["exitDay"] is None and o["remaining_shares"] == o["filled_buy_shares"]
-      and near(o["unresolved_market_value"], o["filled_buy_shares"] * 10.0, 0.05)
+check("8 数据末端窗口未走完仍持股：v95.2 标记 DATA_END_OPEN（pending_exit）并按期末盯市，不虚构平仓",
+      o["status"] == "data_end_open" and o["open_phase"] == "pending_exit"
+      and o["exitDay"] is None and o["remaining_shares"] == o["filled_buy_shares"]
+      and o["unresolved_shares"] == 0 and o["data_end_open_shares"] == o["filled_buy_shares"]
+      and near(o["data_end_open_market_value"], o["filled_buy_shares"] * 10.0, 0.05)
+      and r["unresolvedDaysList"] == [] and r["dataEndOpenDaysList"] == [9 - 6]
       and near(r["nav"][-1], FUND - o["buy_amount"] - o["buy_amount"] * E.BASE_COST
                + o["filled_buy_shares"] * 10.0, 1.0),
-      "mv=%.2f nav_end=%.2f" % (o["unresolved_market_value"], r["nav"][-1]))
+      "status=%s/%s mv=%.2f nav_end=%.2f" % (o["status"], o["open_phase"], o["data_end_open_market_value"], r["nav"][-1]))
 
 # ---------------- 场景 9：部分卖出后剩余股数继续挂单 ----------------
 op, raw, am = make()
