@@ -1,0 +1,84 @@
+{
+  "version": "v95.3-phase1",
+  "scope": "环境审查 + 自动化架构 + 模拟日历/故障注入测试一致性（非三交易日验收）",
+  "frozen_version": "v95.2.1",
+  "frozen_git_sha": "a9961fa78c183afdfd3a8bfca9bf9b487a68772d",
+  "nTotal": 12,
+  "nPass": 12,
+  "allPass": true,
+  "checks": [
+    {
+      "name": "preflight 存在且按任务书阻断",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "冻结 SHA 与版本一致",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "本地核心源码全部匹配冻结 blob",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "线上版本不一致已如实披露",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "未来三个实际交易日由交易所日历确定",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "状态机处于 PRECHECK 且 0/3 通过（未冒充运行）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "实施计划含架构/调度/权限/批准事项",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "五份独立模块齐全",
+      "pass": true,
+      "detail": [
+        "v95_3_calendar.py",
+        "v95_3_state.py",
+        "v95_3_checks.py",
+        "v95_3_verify.py",
+        "test_v95_3_verify.py"
+      ]
+    },
+    {
+      "name": "v95.3 故障注入/幂等/锁/恢复测试 31 PASS",
+      "pass": true,
+      "detail": "V95.3 VERIFICATION TESTS: 31 PASS / 0 FAIL"
+    },
+    {
+      "name": "真实生产基线只读检查 0 个 P0",
+      "pass": true,
+      "detail": {
+        "p0": [],
+        "p1": [
+          "INDUSTRY_MODULE_ABSENT"
+        ]
+      }
+    },
+    {
+      "name": "审计文件与源码无凭证泄漏",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "GitHub main 仍为冻结提交（未擅自改生产分支）",
+      "pass": true,
+      "detail": "a9961fa78c183afdfd3a8bfca9bf9b487a68772d"
+    }
+  ],
+  "verification_completed": false,
+  "deployment_status": "NOT_ENABLED_PENDING_APPROVAL"
+}

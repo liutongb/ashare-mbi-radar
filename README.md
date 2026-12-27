@@ -51,3 +51,11 @@
 - 涨跌停参考价在停牌/除权场景为价格代理（qfq_prev×因子），除权除息、送转、配股的精确类型未经真实公司行为数据验证；LIMIT_REFERENCE_UNAVAILABLE 保守不成交。
 - 成交率为模型估算值，不是真实历史成交率；独立样本 N=7/6/2 统计能力有限，Bootstrap 重采样不增加独立信息量。
 - 组合回测仅覆盖 2026-06 ~ 2026-12（本地缓存 384 日、250 日预热），短样本研究，不能外推完整牛熊周期。
+
+## v95.3：三交易日自动化生产验证（第一阶段审查版本，未启用）
+
+- 目标冻结版本仍为 `v95.2.1`（main `a9961fa78c183afdfd3a8bfca9bf9b487a68772d`），**未修改任何交易策略核心代码**。
+- `artifacts/production_validation/v95.3/preflight_report.json`：环境审查留证；因线上页面仍为 v95 基线（未同步 v95.2.1 且无 Git SHA 绑定），按任务书 `STOP_AND_REPORT`，**不自动覆盖生产版本**。
+- `artifacts/production_validation/v95.3/implementation_plan.md`：持久化状态机 / 交易日历 / 执行锁 / 心跳与补偿调度 / 权限边界 / 批准事项。
+- `artifacts/production_validation/v95.3/v95_3_consistency_report.json`：12/12 一致性通过。
+- `source/v95_3_verify/`：独立编排模块与 31 项确定性故障注入测试（31 PASS / 0 FAIL）。状态机当前 `PRECHECK`、`0/3` 通过、`verification_completed=false`；须批准后才从 2026-12-28 起自动验证三个实际交易日。
