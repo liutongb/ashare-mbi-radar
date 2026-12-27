@@ -19,21 +19,221 @@
       "ma120": 5054,
       "ma250": 4717
     },
-    "src": "腾讯财经K线（未复权收盘 + 有效成交额）",
+    "src": "腾讯财经K线：MA/HHV250/RS/组合收益用 qfq 前复权价（arr.npy，2822日历史序列 + 384日个股缓存）；涨跌停判定与成交额用未复权价（raw_close.npy / ext.npy，384日）",
     "asOf": "2026-12-25",
     "generatedAt": "2026/12/25 16:03:35",
+    "priceRoles": {
+      "signal_price": "arr.npy（qfq 前复权 OHLC）—— MA5/20/50/120/250、HHV250/Near250D High、RS 3M/6M/9M/12M、Stage2、组合信号与收益",
+      "adjusted_price": "同 arr.npy；除权日已消除跳空，但前复权因子以最新日为基准，随未来公司行为重算",
+      "execution_price": "raw_close.npy（未复权收盘，384日）仅用于涨跌停/成交约束判定；理想成交回测用 qfq open，真实成交价口径尚未完全切换",
+      "total_return_price": "未接入（qfq 不等同于含现金分红再投资的严格总收益口径）"
+    },
+    "dataQualityFlags": [
+      "SURVIVORSHIP_BIAS_NOT_RESOLVED",
+      "CORPORATE_ACTION_TOTAL_RETURN_NOT_RESOLVED"
+    ],
     "note": "均线类指标分母=当日有交易且窗口内有效K线数≥窗口长度的股票数；AD/McClellan/UDVR 分母=当日上涨+下跌股票；新高新低/RS80 按各自有效样本。"
+  },
+  "pitUniverseAudit": {
+    "status": "SURVIVORSHIP_BIAS_NOT_RESOLVED",
+    "reason": "meta.json 的 codes 仅为 2026-12-25 抓取时的在市股票池（5220 只），窗口内已退市股票未保留；长历史 2822 日无逐日个股缓存。现已实现「上市前不纳入 + 250日预热 + 停牌排除」的逐日审计，但退市股缺失无法在现有缓存内补齐。",
+    "auditDays": 384,
+    "summary": {
+      "first_day": {
+        "date": "2025-06-03",
+        "universe_total": 5220,
+        "universe_seen_ever": 5091,
+        "universe_traded": 5091,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 129,
+        "excluded_suspended_or_missing": 0,
+        "excluded_warmup_lt_250d": 5091
+      },
+      "last_day": {
+        "date": "2026-12-25",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 3888,
+        "universe_eligible_250d": 3822,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 1332,
+        "excluded_warmup_lt_250d": 66
+      },
+      "stocks_first_seen_after_window_start": 129,
+      "stocks_never_seen": 0,
+      "stocks_missing_on_last_day": 16,
+      "min_traded": 3888,
+      "max_traded": 5212,
+      "min_eligible_250d": 0,
+      "max_eligible_250d": 5138
+    },
+    "checkpoints": [
+      {
+        "date": "2025-06-03",
+        "universe_total": 5220,
+        "universe_seen_ever": 5091,
+        "universe_traded": 5091,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 129,
+        "excluded_suspended_or_missing": 0,
+        "excluded_warmup_lt_250d": 5091
+      },
+      {
+        "date": "2025-06-04",
+        "universe_total": 5220,
+        "universe_seen_ever": 5099,
+        "universe_traded": 5097,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 121,
+        "excluded_suspended_or_missing": 2,
+        "excluded_warmup_lt_250d": 5097
+      },
+      {
+        "date": "2025-06-30",
+        "universe_total": 5220,
+        "universe_seen_ever": 5115,
+        "universe_traded": 5105,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 105,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 5105
+      },
+      {
+        "date": "2025-08-25",
+        "universe_total": 5220,
+        "universe_seen_ever": 5127,
+        "universe_traded": 5119,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 93,
+        "excluded_suspended_or_missing": 8,
+        "excluded_warmup_lt_250d": 5119
+      },
+      {
+        "date": "2025-11-25",
+        "universe_total": 5220,
+        "universe_seen_ever": 5147,
+        "universe_traded": 5134,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 73,
+        "excluded_suspended_or_missing": 13,
+        "excluded_warmup_lt_250d": 5134
+      },
+      {
+        "date": "2026-02-27",
+        "universe_total": 5220,
+        "universe_seen_ever": 5171,
+        "universe_traded": 5161,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 49,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 5161
+      },
+      {
+        "date": "2026-06-11",
+        "universe_total": 5220,
+        "universe_seen_ever": 5195,
+        "universe_traded": 5185,
+        "universe_eligible_250d": 4631,
+        "excluded_not_yet_listed": 25,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 554
+      },
+      {
+        "date": "2026-06-12",
+        "universe_total": 5220,
+        "universe_seen_ever": 5195,
+        "universe_traded": 5186,
+        "universe_eligible_250d": 4822,
+        "excluded_not_yet_listed": 25,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 364
+      },
+      {
+        "date": "2026-08-21",
+        "universe_total": 5220,
+        "universe_seen_ever": 5210,
+        "universe_traded": 5204,
+        "universe_eligible_250d": 5121,
+        "excluded_not_yet_listed": 10,
+        "excluded_suspended_or_missing": 6,
+        "excluded_warmup_lt_250d": 83
+      },
+      {
+        "date": "2026-11-09",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5210,
+        "universe_eligible_250d": 5131,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 79
+      },
+      {
+        "date": "2026-11-30",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5212,
+        "universe_eligible_250d": 5138,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 8,
+        "excluded_warmup_lt_250d": 74
+      },
+      {
+        "date": "2026-12-25",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 3888,
+        "universe_eligible_250d": 3822,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 1332,
+        "excluded_warmup_lt_250d": 66
+      }
+    ],
+    "sourceCheck": {
+      "listing_date_field_present": false,
+      "delisting_date_field_present": false,
+      "historical_st_status_present": false,
+      "historical_board_status_present": false,
+      "delisted_stocks_in_codes": "无法判定（codes 为当前在市股票列表）",
+      "pre_listing_backfill_guard": "valid = ~isnan(arr[:,t,3]) 保证上市前不纳入；无未来上市数据回填"
+    },
+    "adjustmentSummary": {
+      "stocksWithFactorJumpGt05Pct": 2856,
+      "totalFactorJumpEvents": 6365,
+      "sampleStocks": 25,
+      "crossSectionReturnDiffPct": {
+        "ret20_mean_abs_diff": 0.02,
+        "ret20_max_abs_diff": 5.428,
+        "ret126_mean_abs_diff": 0.6554,
+        "ret126_max_abs_diff": 42.963,
+        "qfq_factor_at_last_day_min": 1.0,
+        "qfq_factor_at_last_day_max": 1.0
+      },
+      "conclusion": "历史 MA/HHV250/RS/组合收益使用前复权价，未直接被未复权除权跳空污染；但成交价用 qfq open 而非真实未复权价、未含分红再投资，且前复权因子随未来公司行为重算，仍需标记为 CORPORATE_ACTION_TOTAL_RETURN_NOT_RESOLVED。"
+    }
   },
   "v90": {
     "versionInfo": {
-      "programVersion": "v93",
-      "reportVersion": "v90(5)",
-      "metricSpecVersion": "v93.1",
+      "programVersion": "v94",
+      "reportVersion": "v90(6)",
+      "metricSpecVersion": "v94.1",
       "dataAsOf": "2026-12-25",
       "dataGeneratedAt": "2026/12/25 16:03:35",
-      "generatedAt": "2026-12-27 21:38:29",
+      "generatedAt": "2026-12-27T22:27:22+08:00",
+      "timezone": "Asia/Shanghai",
+      "data_as_of": "2026-12-25",
+      "market_last_update_at": "2026-12-25T16:03:35+08:00",
+      "report_generated_at": "2026-12-27T22:27:22+08:00",
+      "summary_exported_at": "2026-12-27T22:27:22+08:00",
+      "timeSemantics": {
+        "data_as_of": "行情数据所属交易日（收盘数据日期）",
+        "market_last_update_at": "本地行情数据文件最后生成时间（非浏览器打开时间）",
+        "report_generated_at": "本报告/统计汇总生成时间（Asia/Shanghai ISO 8601）",
+        "summary_exported_at": "summary JSON 导出时间，与 report_generated_at 同源",
+        "timezone": "全部时间戳统一 Asia/Shanghai (+08:00) ISO 8601"
+      },
       "localStockDays": 384,
-      "featureTagsNote": "页面内 v91 / v92 / v93 标签为功能引入版本溯源，不代表当前程序版本；当前程序版本统一为 v93，对应报告 v90(5)、指标口径 v93.1。",
+      "featureTagsNote": "页面内 v91 / v92 / v93 / v94 标签为功能引入版本溯源，不代表当前程序版本；当前程序版本统一为 v94，对应报告 v90(6)、指标口径 v94.1。",
       "changelog": [
         "v93 P0-1：RS四象限数量N(只)与比例P(%)分列 + 四项程序断言",
         "v93 P0-2：强势股组合有效样本审计（Rolling/Non-overlap/Event Cluster Bootstrap/年度/Regime/成本/NAV/MDD）",
@@ -41,8 +241,283 @@
         "v93 P0-4：Swing Timing × 低点共振三模块解耦 + 连续确认天数与滞回",
         "v93 P1-1：背离可靠性 BH FDR + 时间区块 Bootstrap + 事件聚类",
         "v93 P1-2：广度修复质量连续天数/首次满足/最近失效/5与20日变化",
-        "v93 P1-3：程序/报告/指标口径版本与数据生成时间统一"
+        "v93 P1-3：程序/报告/指标口径版本与数据生成时间统一",
+        "v94 P0-1：Point-in-Time Universe 逐日审计与 SURVIVORSHIP_BIAS_NOT_RESOLVED 标记",
+        "v94 P0-2：复权价格/公司行为审计（20+样本）与数据源标签修正",
+        "v94 P1-1：独立样本 Bootstrap 与滚动区块 Bootstrap 分离 + N≤10 探索性标记",
+        "v94 P1-2：A股实际成交约束情景模拟（涨跌停/停牌/T+1/流动性/冲击成本/印花税）",
+        "v94 P1-3：时间语义 ISO8601 + pp/% 单位统一"
       ]
+    },
+    "dataIntegrity": {
+      "flags": [
+        "SURVIVORSHIP_BIAS_NOT_RESOLVED",
+        "CORPORATE_ACTION_TOTAL_RETURN_NOT_RESOLVED"
+      ],
+      "pitAudit": {
+        "status": "SURVIVORSHIP_BIAS_NOT_RESOLVED",
+        "reason": "meta.json 的 codes 仅为 2026-12-25 抓取时的在市股票池（5220 只），窗口内已退市股票未保留；长历史 2822 日无逐日个股缓存。现已实现「上市前不纳入 + 250日预热 + 停牌排除」的逐日审计，但退市股缺失无法在现有缓存内补齐。",
+        "audit_days": 384,
+        "summary": {
+          "first_day": {
+            "date": "2025-06-03",
+            "universe_total": 5220,
+            "universe_seen_ever": 5091,
+            "universe_traded": 5091,
+            "universe_eligible_250d": 0,
+            "excluded_not_yet_listed": 129,
+            "excluded_suspended_or_missing": 0,
+            "excluded_warmup_lt_250d": 5091
+          },
+          "last_day": {
+            "date": "2026-12-25",
+            "universe_total": 5220,
+            "universe_seen_ever": 5220,
+            "universe_traded": 3888,
+            "universe_eligible_250d": 3822,
+            "excluded_not_yet_listed": 0,
+            "excluded_suspended_or_missing": 1332,
+            "excluded_warmup_lt_250d": 66
+          },
+          "stocks_first_seen_after_window_start": 129,
+          "stocks_never_seen": 0,
+          "stocks_missing_on_last_day": 16,
+          "min_traded": 3888,
+          "max_traded": 5212,
+          "min_eligible_250d": 0,
+          "max_eligible_250d": 5138
+        },
+        "source_check": {
+          "listing_date_field_present": false,
+          "delisting_date_field_present": false,
+          "delisted_stocks_in_codes": "无法判定（codes 为当前在市股票列表）",
+          "pre_listing_backfill_guard": "valid = ~isnan(arr[:,t,3]) 保证上市前不纳入；无未来上市数据回填"
+        }
+      },
+      "adjustmentAudit": {
+        "price_roles_in_source": {
+          "signal_price": "arr.npy = 腾讯 qfq 前复权 OHLC（radar_update.py:kline, radar_ind_v2.py:80, radar_v90_stats.py:719）",
+          "execution_price": "raw_close.npy = 未复权收盘（radar_update_v2.py:173-203），仅用于涨跌停判定；组合回测实际用 qfq open 成交",
+          "adjusted_price": "arr.npy qfq，连续价格，相邻日收益率在无除权日等于未复权；除权日 qfq 已消除跳空",
+          "total_return_price": "未接入（qfq 不等同于含现金分红再投资的严格总收益口径）"
+        },
+        "source_label_bug": "radar_ind_v2.py:980 写 '腾讯财经K线（未复权收盘 + 有效成交额）' 与源码不符；主指标用前复权，仅涨跌停/成交额用未复权",
+        "stocks_with_factor_jump_gt_0_5pct": 2856,
+        "sample_stocks": 25,
+        "cross_section_return_diff_pct": {
+          "ret20_mean_abs_diff": 0.02,
+          "ret20_max_abs_diff": 5.428,
+          "ret126_mean_abs_diff": 0.6554,
+          "ret126_max_abs_diff": 42.963,
+          "qfq_factor_at_last_day_min": 1.0,
+          "qfq_factor_at_last_day_max": 1.0
+        },
+        "conclusion": "历史 MA/HHV250/RS/组合收益使用前复权价，未直接被未复权除权跳空污染；但成交价用 qfq open 而非真实未复权价、未含分红再投资，且前复权因子随未来公司行为重算，仍需标记为 CORPORATE_ACTION_TOTAL_RETURN_NOT_RESOLVED。"
+      }
+    },
+    "executionConstraints": {
+      "available": true,
+      "holds": {
+        "5": {
+          "ideal": {
+            "n": 129,
+            "meanPct": -1.27,
+            "winPct": 42.64,
+            "mddPct": -33.85,
+            "navTotalRetPct": -25.2,
+            "turnoverX": 2.0,
+            "fillRatePct": 100.0,
+            "unfilledRatePct": 0.0,
+            "avgImpactBp": 0.0,
+            "avgStocks": 161.94
+          },
+          "with_fees": {
+            "n": 129,
+            "meanPct": -1.32,
+            "winPct": 39.53,
+            "mddPct": -33.91,
+            "navTotalRetPct": -25.26,
+            "turnoverX": 2.0,
+            "fillRatePct": 99.89,
+            "unfilledRatePct": 0.11,
+            "avgImpactBp": 0.0,
+            "avgStocks": 161.77
+          },
+          "limit_suspension": {
+            "n": 129,
+            "meanPct": -1.32,
+            "winPct": 39.53,
+            "mddPct": -33.95,
+            "navTotalRetPct": -25.31,
+            "turnoverX": 1.99,
+            "fillRatePct": 99.53,
+            "unfilledRatePct": 0.47,
+            "avgImpactBp": 0.0,
+            "avgStocks": 161.17
+          },
+          "liquidity_impact": {
+            "n": 129,
+            "meanPct": -1.35,
+            "winPct": 38.76,
+            "mddPct": -34.55,
+            "navTotalRetPct": -26.09,
+            "turnoverX": 2.0,
+            "fillRatePct": 99.89,
+            "unfilledRatePct": 0.11,
+            "avgImpactBp": 2.16,
+            "avgStocks": 161.77
+          },
+          "full_realistic": {
+            "n": 129,
+            "meanPct": -1.35,
+            "winPct": 38.76,
+            "mddPct": -34.6,
+            "navTotalRetPct": -26.14,
+            "turnoverX": 1.99,
+            "fillRatePct": 99.53,
+            "unfilledRatePct": 0.47,
+            "avgImpactBp": 2.15,
+            "avgStocks": 161.17
+          }
+        },
+        "20": {
+          "ideal": {
+            "n": 114,
+            "meanPct": -5.42,
+            "winPct": 37.72,
+            "mddPct": -31.64,
+            "navTotalRetPct": -27.77,
+            "turnoverX": 2.0,
+            "fillRatePct": 100.0,
+            "unfilledRatePct": 0.0,
+            "avgImpactBp": 0.0,
+            "avgStocks": 160.42
+          },
+          "with_fees": {
+            "n": 114,
+            "meanPct": -5.47,
+            "winPct": 35.96,
+            "mddPct": -31.6,
+            "navTotalRetPct": -27.74,
+            "turnoverX": 2.0,
+            "fillRatePct": 99.9,
+            "unfilledRatePct": 0.1,
+            "avgImpactBp": 0.0,
+            "avgStocks": 160.25
+          },
+          "limit_suspension": {
+            "n": 114,
+            "meanPct": -5.47,
+            "winPct": 35.96,
+            "mddPct": -31.61,
+            "navTotalRetPct": -27.78,
+            "turnoverX": 1.99,
+            "fillRatePct": 99.61,
+            "unfilledRatePct": 0.39,
+            "avgImpactBp": 0.0,
+            "avgStocks": 159.8
+          },
+          "liquidity_impact": {
+            "n": 114,
+            "meanPct": -5.48,
+            "winPct": 35.96,
+            "mddPct": -31.68,
+            "navTotalRetPct": -27.83,
+            "turnoverX": 2.0,
+            "fillRatePct": 99.9,
+            "unfilledRatePct": 0.1,
+            "avgImpactBp": 1.09,
+            "avgStocks": 160.25
+          },
+          "full_realistic": {
+            "n": 114,
+            "meanPct": -5.48,
+            "winPct": 35.96,
+            "mddPct": -31.68,
+            "navTotalRetPct": -27.87,
+            "turnoverX": 1.99,
+            "fillRatePct": 99.61,
+            "unfilledRatePct": 0.39,
+            "avgImpactBp": 1.08,
+            "avgStocks": 159.8
+          }
+        },
+        "60": {
+          "ideal": {
+            "n": 74,
+            "meanPct": -9.96,
+            "winPct": 8.11,
+            "mddPct": -14.13,
+            "navTotalRetPct": -11.18,
+            "turnoverX": 2.0,
+            "fillRatePct": 100.0,
+            "unfilledRatePct": 0.0,
+            "avgImpactBp": 0.0,
+            "avgStocks": 169.5
+          },
+          "with_fees": {
+            "n": 74,
+            "meanPct": -10.01,
+            "winPct": 8.11,
+            "mddPct": -14.1,
+            "navTotalRetPct": -11.16,
+            "turnoverX": 2.0,
+            "fillRatePct": 99.87,
+            "unfilledRatePct": 0.13,
+            "avgImpactBp": 0.0,
+            "avgStocks": 169.28
+          },
+          "limit_suspension": {
+            "n": 74,
+            "meanPct": -9.9,
+            "winPct": 8.11,
+            "mddPct": -13.96,
+            "navTotalRetPct": -11.03,
+            "turnoverX": 1.99,
+            "fillRatePct": 99.02,
+            "unfilledRatePct": 0.98,
+            "avgImpactBp": 0.0,
+            "avgStocks": 167.84
+          },
+          "liquidity_impact": {
+            "n": 74,
+            "meanPct": -10.02,
+            "winPct": 8.11,
+            "mddPct": -14.11,
+            "navTotalRetPct": -11.17,
+            "turnoverX": 2.0,
+            "fillRatePct": 99.87,
+            "unfilledRatePct": 0.13,
+            "avgImpactBp": 0.6,
+            "avgStocks": 169.28
+          },
+          "full_realistic": {
+            "n": 74,
+            "meanPct": -9.91,
+            "winPct": 8.11,
+            "mddPct": -13.97,
+            "navTotalRetPct": -11.04,
+            "turnoverX": 1.99,
+            "fillRatePct": 99.02,
+            "unfilledRatePct": 0.98,
+            "avgImpactBp": 0.59,
+            "avgStocks": 167.84
+          }
+        }
+      },
+      "assumptions": {
+        "fundPerLot": 100000000.0,
+        "participationCap": 0.01,
+        "baseCostOneSide": 0.001,
+        "stampDutySell": 0.0005,
+        "impactModel": "sqrt(参与率/1%) × 10bp 单边",
+        "tPlus1": "买入 t+1 开盘、卖出 t+1+w 收盘（w≥5），天然满足 T+1 禁当日回转",
+        "limitUpBuy": "未复权买入价 ≥ round(前收×(1+涨跌幅限制),2) 时无法买入",
+        "limitDownSell": "卖出日收盘 ≤ 跌停价时延迟最多 5 日，仍跌停则强制平仓并计入未成交",
+        "suspension": "未复权收盘缺失或成交额≤0 视为停牌，禁止买入/延迟卖出",
+        "mddBasis": "逐日盯市 NAV 路径（现金+在持批次市值，每日按 1/w 净值分配，最多 w 笔重叠）计算最大回撤",
+        "sourceLimitation": "ST/涨跌停状态以当前名称与代码规则近似，缺少历史逐日 ST/停牌/板块变更记录"
+      }
     },
     "tunable": {
       "trend": {
@@ -1181,6 +1656,8 @@
               "independentWin": "...",
               "independentCi95": "...",
               "rollingClusterCi95": "...",
+              "effectiveClusterN": "...",
+              "bootstrapAudit": "...",
               "independentFirstDate": "...",
               "independentLastDate": "...",
               "byYear": "...",
@@ -1234,6 +1711,8 @@
               "independentWin": "...",
               "independentCi95": "...",
               "rollingClusterCi95": "...",
+              "effectiveClusterN": "...",
+              "bootstrapAudit": "...",
               "independentFirstDate": "...",
               "independentLastDate": "...",
               "byYear": "...",
@@ -1287,6 +1766,8 @@
               "independentWin": "...",
               "independentCi95": "...",
               "rollingClusterCi95": "...",
+              "effectiveClusterN": "...",
+              "bootstrapAudit": "...",
               "independentFirstDate": "...",
               "independentLastDate": "...",
               "byYear": "...",
@@ -1554,11 +2035,13 @@
               "ci95Low": "...",
               "ci95High": "...",
               "mean": "...",
-              "nClusters": "...",
-              "blockLen": "...",
+              "nOriginal": "...",
               "bootN": "...",
               "seed": "...",
-              "method": "..."
+              "samplingUnit": "...",
+              "method": "...",
+              "exploratory": "...",
+              "exploratoryNote": "..."
             },
             "rollingClusterCi95": {
               "ci95Low": "...",
@@ -1569,6 +2052,19 @@
               "bootN": "...",
               "seed": "...",
               "method": "..."
+            },
+            "effectiveClusterN": 7,
+            "bootstrapAudit": {
+              "rawN": "...",
+              "evaluableN": "...",
+              "nonOverlap20N": "...",
+              "nonOverlap60N": "...",
+              "effectiveClusterN": "...",
+              "independentStep": "...",
+              "rollingCluster": "...",
+              "independent": "...",
+              "exploratory": "...",
+              "note": "..."
             },
             "independentFirstDate": "2026-06-11",
             "independentLastDate": "2026-12-07",
@@ -1605,11 +2101,13 @@
               "ci95Low": "...",
               "ci95High": "...",
               "mean": "...",
-              "nClusters": "...",
-              "blockLen": "...",
+              "nOriginal": "...",
               "bootN": "...",
               "seed": "...",
-              "method": "..."
+              "samplingUnit": "...",
+              "method": "...",
+              "exploratory": "...",
+              "exploratoryNote": "..."
             },
             "rollingClusterCi95": {
               "ci95Low": "...",
@@ -1620,6 +2118,19 @@
               "bootN": "...",
               "seed": "...",
               "method": "..."
+            },
+            "effectiveClusterN": 6,
+            "bootstrapAudit": {
+              "rawN": "...",
+              "evaluableN": "...",
+              "nonOverlap20N": "...",
+              "nonOverlap60N": "...",
+              "effectiveClusterN": "...",
+              "independentStep": "...",
+              "rollingCluster": "...",
+              "independent": "...",
+              "exploratory": "...",
+              "note": "..."
             },
             "independentFirstDate": "2026-06-11",
             "independentLastDate": "2026-11-09",
@@ -1656,11 +2167,13 @@
               "ci95Low": "...",
               "ci95High": "...",
               "mean": "...",
-              "nClusters": "...",
-              "blockLen": "...",
+              "nOriginal": "...",
               "bootN": "...",
               "seed": "...",
-              "method": "..."
+              "samplingUnit": "...",
+              "method": "...",
+              "exploratory": "...",
+              "exploratoryNote": "..."
             },
             "rollingClusterCi95": {
               "ci95Low": "...",
@@ -1671,6 +2184,19 @@
               "bootN": "...",
               "seed": "...",
               "method": "..."
+            },
+            "effectiveClusterN": 2,
+            "bootstrapAudit": {
+              "rawN": "...",
+              "evaluableN": "...",
+              "nonOverlap20N": "...",
+              "nonOverlap60N": "...",
+              "effectiveClusterN": "...",
+              "independentStep": "...",
+              "rollingCluster": "...",
+              "independent": "...",
+              "exploratory": "...",
+              "note": "..."
             },
             "independentFirstDate": "2026-06-11",
             "independentLastDate": "2026-09-04",
@@ -2637,7 +3163,9 @@
           "lastFailedDate": "2026-12-25",
           "change5pp": -10.33,
           "change20pp": -79.56,
-          "changeBasis": "核心指标 MA5占比 的 5/20 日百分点变化",
+          "change5RelPct": -42.62,
+          "change20RelPct": -85.12,
+          "changeBasis": "核心指标 MA5占比 的绝对变化用 pp（百分点），相对变化用 %：change5pp/change20pp=绝对百分点差，change5RelPct/change20RelPct=相对变化百分比",
           "satisfiedDaysTotal": 248
         },
         "L2_中期修复": {
@@ -2648,7 +3176,9 @@
           "lastFailedDate": "2026-12-25",
           "change5pp": -5.23,
           "change20pp": 8.45,
-          "changeBasis": "核心指标 MA50占比 的 5/20 日百分点变化",
+          "change5RelPct": -19.15,
+          "change20RelPct": 62.0,
+          "changeBasis": "核心指标 MA50占比 的绝对变化用 pp（百分点），相对变化用 %：change5pp/change20pp=绝对百分点差，change5RelPct/change20RelPct=相对变化百分比",
           "satisfiedDaysTotal": 1092
         },
         "L3_领导股修复": {
@@ -2659,7 +3189,9 @@
           "lastFailedDate": "2026-12-22",
           "change5pp": 0.25,
           "change20pp": 0.46,
-          "changeBasis": "核心指标 Stage2占比 的 5/20 日百分点变化",
+          "change5RelPct": 15.34,
+          "change20RelPct": 32.39,
+          "changeBasis": "核心指标 Stage2占比 的绝对变化用 pp（百分点），相对变化用 %：change5pp/change20pp=绝对百分点差，change5RelPct/change20RelPct=相对变化百分比",
           "satisfiedDaysTotal": 1220
         }
       },

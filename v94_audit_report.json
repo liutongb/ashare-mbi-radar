@@ -1,0 +1,5042 @@
+{
+  "audit_scope": {
+    "local_cache_days": 384,
+    "cache_start": "2025-06-03",
+    "cache_end": "2026-12-25",
+    "local_cache_stocks": 5220,
+    "long_history_days": 2822,
+    "long_history_note": "2015-2025 长历史广度序列无逐日个股日线缓存，无法重建 Point-in-Time 股票池"
+  },
+  "pit": {
+    "status": "SURVIVORSHIP_BIAS_NOT_RESOLVED",
+    "reason": "meta.json 的 codes 仅为 2026-12-25 抓取时的在市股票池（5220 只），窗口内已退市股票未保留；长历史 2822 日无逐日个股缓存。现已实现「上市前不纳入 + 250日预热 + 停牌排除」的逐日审计，但退市股缺失无法在现有缓存内补齐。",
+    "audit_days": 384,
+    "daily": [
+      {
+        "date": "2025-06-03",
+        "universe_total": 5220,
+        "universe_seen_ever": 5091,
+        "universe_traded": 5091,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 129,
+        "excluded_suspended_or_missing": 0,
+        "excluded_warmup_lt_250d": 5091
+      },
+      {
+        "date": "2025-06-04",
+        "universe_total": 5220,
+        "universe_seen_ever": 5099,
+        "universe_traded": 5097,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 121,
+        "excluded_suspended_or_missing": 2,
+        "excluded_warmup_lt_250d": 5097
+      },
+      {
+        "date": "2025-06-05",
+        "universe_total": 5220,
+        "universe_seen_ever": 5103,
+        "universe_traded": 5099,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 117,
+        "excluded_suspended_or_missing": 4,
+        "excluded_warmup_lt_250d": 5099
+      },
+      {
+        "date": "2025-06-06",
+        "universe_total": 5220,
+        "universe_seen_ever": 5105,
+        "universe_traded": 5101,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 115,
+        "excluded_suspended_or_missing": 4,
+        "excluded_warmup_lt_250d": 5101
+      },
+      {
+        "date": "2025-06-09",
+        "universe_total": 5220,
+        "universe_seen_ever": 5105,
+        "universe_traded": 5097,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 115,
+        "excluded_suspended_or_missing": 8,
+        "excluded_warmup_lt_250d": 5097
+      },
+      {
+        "date": "2025-06-10",
+        "universe_total": 5220,
+        "universe_seen_ever": 5110,
+        "universe_traded": 5101,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 110,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 5101
+      },
+      {
+        "date": "2025-06-11",
+        "universe_total": 5220,
+        "universe_seen_ever": 5111,
+        "universe_traded": 5104,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 109,
+        "excluded_suspended_or_missing": 7,
+        "excluded_warmup_lt_250d": 5104
+      },
+      {
+        "date": "2025-06-12",
+        "universe_total": 5220,
+        "universe_seen_ever": 5112,
+        "universe_traded": 5104,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 108,
+        "excluded_suspended_or_missing": 8,
+        "excluded_warmup_lt_250d": 5104
+      },
+      {
+        "date": "2025-06-13",
+        "universe_total": 5220,
+        "universe_seen_ever": 5112,
+        "universe_traded": 5103,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 108,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 5103
+      },
+      {
+        "date": "2025-06-16",
+        "universe_total": 5220,
+        "universe_seen_ever": 5112,
+        "universe_traded": 5105,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 108,
+        "excluded_suspended_or_missing": 7,
+        "excluded_warmup_lt_250d": 5105
+      },
+      {
+        "date": "2025-06-17",
+        "universe_total": 5220,
+        "universe_seen_ever": 5113,
+        "universe_traded": 5110,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 107,
+        "excluded_suspended_or_missing": 3,
+        "excluded_warmup_lt_250d": 5110
+      },
+      {
+        "date": "2025-06-18",
+        "universe_total": 5220,
+        "universe_seen_ever": 5113,
+        "universe_traded": 5110,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 107,
+        "excluded_suspended_or_missing": 3,
+        "excluded_warmup_lt_250d": 5110
+      },
+      {
+        "date": "2025-06-19",
+        "universe_total": 5220,
+        "universe_seen_ever": 5113,
+        "universe_traded": 5109,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 107,
+        "excluded_suspended_or_missing": 4,
+        "excluded_warmup_lt_250d": 5109
+      },
+      {
+        "date": "2025-06-20",
+        "universe_total": 5220,
+        "universe_seen_ever": 5115,
+        "universe_traded": 5110,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 105,
+        "excluded_suspended_or_missing": 5,
+        "excluded_warmup_lt_250d": 5110
+      },
+      {
+        "date": "2025-06-23",
+        "universe_total": 5220,
+        "universe_seen_ever": 5115,
+        "universe_traded": 5105,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 105,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 5105
+      },
+      {
+        "date": "2025-06-24",
+        "universe_total": 5220,
+        "universe_seen_ever": 5115,
+        "universe_traded": 5108,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 105,
+        "excluded_suspended_or_missing": 7,
+        "excluded_warmup_lt_250d": 5108
+      },
+      {
+        "date": "2025-06-25",
+        "universe_total": 5220,
+        "universe_seen_ever": 5115,
+        "universe_traded": 5108,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 105,
+        "excluded_suspended_or_missing": 7,
+        "excluded_warmup_lt_250d": 5108
+      },
+      {
+        "date": "2025-06-26",
+        "universe_total": 5220,
+        "universe_seen_ever": 5115,
+        "universe_traded": 5110,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 105,
+        "excluded_suspended_or_missing": 5,
+        "excluded_warmup_lt_250d": 5110
+      },
+      {
+        "date": "2025-06-27",
+        "universe_total": 5220,
+        "universe_seen_ever": 5115,
+        "universe_traded": 5107,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 105,
+        "excluded_suspended_or_missing": 8,
+        "excluded_warmup_lt_250d": 5107
+      },
+      {
+        "date": "2025-06-30",
+        "universe_total": 5220,
+        "universe_seen_ever": 5115,
+        "universe_traded": 5105,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 105,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 5105
+      },
+      {
+        "date": "2025-07-01",
+        "universe_total": 5220,
+        "universe_seen_ever": 5116,
+        "universe_traded": 5106,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 104,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 5106
+      },
+      {
+        "date": "2025-07-02",
+        "universe_total": 5220,
+        "universe_seen_ever": 5116,
+        "universe_traded": 5105,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 104,
+        "excluded_suspended_or_missing": 11,
+        "excluded_warmup_lt_250d": 5105
+      },
+      {
+        "date": "2025-07-03",
+        "universe_total": 5220,
+        "universe_seen_ever": 5117,
+        "universe_traded": 5105,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 103,
+        "excluded_suspended_or_missing": 12,
+        "excluded_warmup_lt_250d": 5105
+      },
+      {
+        "date": "2025-07-04",
+        "universe_total": 5220,
+        "universe_seen_ever": 5117,
+        "universe_traded": 5107,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 103,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 5107
+      },
+      {
+        "date": "2025-07-07",
+        "universe_total": 5220,
+        "universe_seen_ever": 5117,
+        "universe_traded": 5107,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 103,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 5107
+      },
+      {
+        "date": "2025-07-08",
+        "universe_total": 5220,
+        "universe_seen_ever": 5119,
+        "universe_traded": 5106,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 101,
+        "excluded_suspended_or_missing": 13,
+        "excluded_warmup_lt_250d": 5106
+      },
+      {
+        "date": "2025-07-09",
+        "universe_total": 5220,
+        "universe_seen_ever": 5119,
+        "universe_traded": 5109,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 101,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 5109
+      },
+      {
+        "date": "2025-07-10",
+        "universe_total": 5220,
+        "universe_seen_ever": 5120,
+        "universe_traded": 5109,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 100,
+        "excluded_suspended_or_missing": 11,
+        "excluded_warmup_lt_250d": 5109
+      },
+      {
+        "date": "2025-07-11",
+        "universe_total": 5220,
+        "universe_seen_ever": 5120,
+        "universe_traded": 5113,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 100,
+        "excluded_suspended_or_missing": 7,
+        "excluded_warmup_lt_250d": 5113
+      },
+      {
+        "date": "2025-07-14",
+        "universe_total": 5220,
+        "universe_seen_ever": 5120,
+        "universe_traded": 5110,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 100,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 5110
+      },
+      {
+        "date": "2025-07-15",
+        "universe_total": 5220,
+        "universe_seen_ever": 5120,
+        "universe_traded": 5111,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 100,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 5111
+      },
+      {
+        "date": "2025-07-16",
+        "universe_total": 5220,
+        "universe_seen_ever": 5121,
+        "universe_traded": 5111,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 99,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 5111
+      },
+      {
+        "date": "2025-07-17",
+        "universe_total": 5220,
+        "universe_seen_ever": 5121,
+        "universe_traded": 5112,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 99,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 5112
+      },
+      {
+        "date": "2025-07-18",
+        "universe_total": 5220,
+        "universe_seen_ever": 5121,
+        "universe_traded": 5111,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 99,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 5111
+      },
+      {
+        "date": "2025-07-21",
+        "universe_total": 5220,
+        "universe_seen_ever": 5121,
+        "universe_traded": 5112,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 99,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 5112
+      },
+      {
+        "date": "2025-07-22",
+        "universe_total": 5220,
+        "universe_seen_ever": 5121,
+        "universe_traded": 5110,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 99,
+        "excluded_suspended_or_missing": 11,
+        "excluded_warmup_lt_250d": 5110
+      },
+      {
+        "date": "2025-07-23",
+        "universe_total": 5220,
+        "universe_seen_ever": 5123,
+        "universe_traded": 5114,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 97,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 5114
+      },
+      {
+        "date": "2025-07-24",
+        "universe_total": 5220,
+        "universe_seen_ever": 5123,
+        "universe_traded": 5113,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 97,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 5113
+      },
+      {
+        "date": "2025-07-25",
+        "universe_total": 5220,
+        "universe_seen_ever": 5123,
+        "universe_traded": 5115,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 97,
+        "excluded_suspended_or_missing": 8,
+        "excluded_warmup_lt_250d": 5115
+      },
+      {
+        "date": "2025-07-28",
+        "universe_total": 5220,
+        "universe_seen_ever": 5123,
+        "universe_traded": 5116,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 97,
+        "excluded_suspended_or_missing": 7,
+        "excluded_warmup_lt_250d": 5116
+      },
+      {
+        "date": "2025-07-29",
+        "universe_total": 5220,
+        "universe_seen_ever": 5123,
+        "universe_traded": 5120,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 97,
+        "excluded_suspended_or_missing": 3,
+        "excluded_warmup_lt_250d": 5120
+      },
+      {
+        "date": "2025-07-30",
+        "universe_total": 5220,
+        "universe_seen_ever": 5124,
+        "universe_traded": 5120,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 96,
+        "excluded_suspended_or_missing": 4,
+        "excluded_warmup_lt_250d": 5120
+      },
+      {
+        "date": "2025-07-31",
+        "universe_total": 5220,
+        "universe_seen_ever": 5124,
+        "universe_traded": 5115,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 96,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 5115
+      },
+      {
+        "date": "2025-08-01",
+        "universe_total": 5220,
+        "universe_seen_ever": 5124,
+        "universe_traded": 5116,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 96,
+        "excluded_suspended_or_missing": 8,
+        "excluded_warmup_lt_250d": 5116
+      },
+      {
+        "date": "2025-08-04",
+        "universe_total": 5220,
+        "universe_seen_ever": 5124,
+        "universe_traded": 5113,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 96,
+        "excluded_suspended_or_missing": 11,
+        "excluded_warmup_lt_250d": 5113
+      },
+      {
+        "date": "2025-08-05",
+        "universe_total": 5220,
+        "universe_seen_ever": 5124,
+        "universe_traded": 5115,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 96,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 5115
+      },
+      {
+        "date": "2025-08-06",
+        "universe_total": 5220,
+        "universe_seen_ever": 5125,
+        "universe_traded": 5117,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 95,
+        "excluded_suspended_or_missing": 8,
+        "excluded_warmup_lt_250d": 5117
+      },
+      {
+        "date": "2025-08-07",
+        "universe_total": 5220,
+        "universe_seen_ever": 5125,
+        "universe_traded": 5117,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 95,
+        "excluded_suspended_or_missing": 8,
+        "excluded_warmup_lt_250d": 5117
+      },
+      {
+        "date": "2025-08-08",
+        "universe_total": 5220,
+        "universe_seen_ever": 5126,
+        "universe_traded": 5118,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 94,
+        "excluded_suspended_or_missing": 8,
+        "excluded_warmup_lt_250d": 5118
+      },
+      {
+        "date": "2025-08-11",
+        "universe_total": 5220,
+        "universe_seen_ever": 5126,
+        "universe_traded": 5119,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 94,
+        "excluded_suspended_or_missing": 7,
+        "excluded_warmup_lt_250d": 5119
+      },
+      {
+        "date": "2025-08-12",
+        "universe_total": 5220,
+        "universe_seen_ever": 5127,
+        "universe_traded": 5121,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 93,
+        "excluded_suspended_or_missing": 6,
+        "excluded_warmup_lt_250d": 5121
+      },
+      {
+        "date": "2025-08-13",
+        "universe_total": 5220,
+        "universe_seen_ever": 5127,
+        "universe_traded": 5118,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 93,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 5118
+      },
+      {
+        "date": "2025-08-14",
+        "universe_total": 5220,
+        "universe_seen_ever": 5127,
+        "universe_traded": 5119,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 93,
+        "excluded_suspended_or_missing": 8,
+        "excluded_warmup_lt_250d": 5119
+      },
+      {
+        "date": "2025-08-15",
+        "universe_total": 5220,
+        "universe_seen_ever": 5127,
+        "universe_traded": 5118,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 93,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 5118
+      },
+      {
+        "date": "2025-08-18",
+        "universe_total": 5220,
+        "universe_seen_ever": 5127,
+        "universe_traded": 5116,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 93,
+        "excluded_suspended_or_missing": 11,
+        "excluded_warmup_lt_250d": 5116
+      },
+      {
+        "date": "2025-08-19",
+        "universe_total": 5220,
+        "universe_seen_ever": 5127,
+        "universe_traded": 5119,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 93,
+        "excluded_suspended_or_missing": 8,
+        "excluded_warmup_lt_250d": 5119
+      },
+      {
+        "date": "2025-08-20",
+        "universe_total": 5220,
+        "universe_seen_ever": 5127,
+        "universe_traded": 5116,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 93,
+        "excluded_suspended_or_missing": 11,
+        "excluded_warmup_lt_250d": 5116
+      },
+      {
+        "date": "2025-08-21",
+        "universe_total": 5220,
+        "universe_seen_ever": 5127,
+        "universe_traded": 5119,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 93,
+        "excluded_suspended_or_missing": 8,
+        "excluded_warmup_lt_250d": 5119
+      },
+      {
+        "date": "2025-08-22",
+        "universe_total": 5220,
+        "universe_seen_ever": 5127,
+        "universe_traded": 5119,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 93,
+        "excluded_suspended_or_missing": 8,
+        "excluded_warmup_lt_250d": 5119
+      },
+      {
+        "date": "2025-08-25",
+        "universe_total": 5220,
+        "universe_seen_ever": 5127,
+        "universe_traded": 5119,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 93,
+        "excluded_suspended_or_missing": 8,
+        "excluded_warmup_lt_250d": 5119
+      },
+      {
+        "date": "2025-08-26",
+        "universe_total": 5220,
+        "universe_seen_ever": 5127,
+        "universe_traded": 5120,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 93,
+        "excluded_suspended_or_missing": 7,
+        "excluded_warmup_lt_250d": 5120
+      },
+      {
+        "date": "2025-08-27",
+        "universe_total": 5220,
+        "universe_seen_ever": 5127,
+        "universe_traded": 5121,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 93,
+        "excluded_suspended_or_missing": 6,
+        "excluded_warmup_lt_250d": 5121
+      },
+      {
+        "date": "2025-08-28",
+        "universe_total": 5220,
+        "universe_seen_ever": 5127,
+        "universe_traded": 5121,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 93,
+        "excluded_suspended_or_missing": 6,
+        "excluded_warmup_lt_250d": 5121
+      },
+      {
+        "date": "2025-08-29",
+        "universe_total": 5220,
+        "universe_seen_ever": 5127,
+        "universe_traded": 5118,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 93,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 5118
+      },
+      {
+        "date": "2025-09-01",
+        "universe_total": 5220,
+        "universe_seen_ever": 5127,
+        "universe_traded": 5118,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 93,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 5118
+      },
+      {
+        "date": "2025-09-02",
+        "universe_total": 5220,
+        "universe_seen_ever": 5127,
+        "universe_traded": 5119,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 93,
+        "excluded_suspended_or_missing": 8,
+        "excluded_warmup_lt_250d": 5119
+      },
+      {
+        "date": "2025-09-03",
+        "universe_total": 5220,
+        "universe_seen_ever": 5127,
+        "universe_traded": 5121,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 93,
+        "excluded_suspended_or_missing": 6,
+        "excluded_warmup_lt_250d": 5121
+      },
+      {
+        "date": "2025-09-04",
+        "universe_total": 5220,
+        "universe_seen_ever": 5127,
+        "universe_traded": 5120,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 93,
+        "excluded_suspended_or_missing": 7,
+        "excluded_warmup_lt_250d": 5120
+      },
+      {
+        "date": "2025-09-05",
+        "universe_total": 5220,
+        "universe_seen_ever": 5128,
+        "universe_traded": 5121,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 92,
+        "excluded_suspended_or_missing": 7,
+        "excluded_warmup_lt_250d": 5121
+      },
+      {
+        "date": "2025-09-08",
+        "universe_total": 5220,
+        "universe_seen_ever": 5128,
+        "universe_traded": 5122,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 92,
+        "excluded_suspended_or_missing": 6,
+        "excluded_warmup_lt_250d": 5122
+      },
+      {
+        "date": "2025-09-09",
+        "universe_total": 5220,
+        "universe_seen_ever": 5128,
+        "universe_traded": 5123,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 92,
+        "excluded_suspended_or_missing": 5,
+        "excluded_warmup_lt_250d": 5123
+      },
+      {
+        "date": "2025-09-10",
+        "universe_total": 5220,
+        "universe_seen_ever": 5129,
+        "universe_traded": 5125,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 91,
+        "excluded_suspended_or_missing": 4,
+        "excluded_warmup_lt_250d": 5125
+      },
+      {
+        "date": "2025-09-11",
+        "universe_total": 5220,
+        "universe_seen_ever": 5129,
+        "universe_traded": 5123,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 91,
+        "excluded_suspended_or_missing": 6,
+        "excluded_warmup_lt_250d": 5123
+      },
+      {
+        "date": "2025-09-12",
+        "universe_total": 5220,
+        "universe_seen_ever": 5129,
+        "universe_traded": 5126,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 91,
+        "excluded_suspended_or_missing": 3,
+        "excluded_warmup_lt_250d": 5126
+      },
+      {
+        "date": "2025-09-15",
+        "universe_total": 5220,
+        "universe_seen_ever": 5129,
+        "universe_traded": 5124,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 91,
+        "excluded_suspended_or_missing": 5,
+        "excluded_warmup_lt_250d": 5124
+      },
+      {
+        "date": "2025-09-16",
+        "universe_total": 5220,
+        "universe_seen_ever": 5129,
+        "universe_traded": 5125,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 91,
+        "excluded_suspended_or_missing": 4,
+        "excluded_warmup_lt_250d": 5125
+      },
+      {
+        "date": "2025-09-17",
+        "universe_total": 5220,
+        "universe_seen_ever": 5129,
+        "universe_traded": 5124,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 91,
+        "excluded_suspended_or_missing": 5,
+        "excluded_warmup_lt_250d": 5124
+      },
+      {
+        "date": "2025-09-18",
+        "universe_total": 5220,
+        "universe_seen_ever": 5129,
+        "universe_traded": 5123,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 91,
+        "excluded_suspended_or_missing": 6,
+        "excluded_warmup_lt_250d": 5123
+      },
+      {
+        "date": "2025-09-19",
+        "universe_total": 5220,
+        "universe_seen_ever": 5129,
+        "universe_traded": 5124,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 91,
+        "excluded_suspended_or_missing": 5,
+        "excluded_warmup_lt_250d": 5124
+      },
+      {
+        "date": "2025-09-22",
+        "universe_total": 5220,
+        "universe_seen_ever": 5129,
+        "universe_traded": 5120,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 91,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 5120
+      },
+      {
+        "date": "2025-09-23",
+        "universe_total": 5220,
+        "universe_seen_ever": 5130,
+        "universe_traded": 5125,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 90,
+        "excluded_suspended_or_missing": 5,
+        "excluded_warmup_lt_250d": 5125
+      },
+      {
+        "date": "2025-09-24",
+        "universe_total": 5220,
+        "universe_seen_ever": 5130,
+        "universe_traded": 5123,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 90,
+        "excluded_suspended_or_missing": 7,
+        "excluded_warmup_lt_250d": 5123
+      },
+      {
+        "date": "2025-09-25",
+        "universe_total": 5220,
+        "universe_seen_ever": 5132,
+        "universe_traded": 5126,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 88,
+        "excluded_suspended_or_missing": 6,
+        "excluded_warmup_lt_250d": 5126
+      },
+      {
+        "date": "2025-09-26",
+        "universe_total": 5220,
+        "universe_seen_ever": 5133,
+        "universe_traded": 5126,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 87,
+        "excluded_suspended_or_missing": 7,
+        "excluded_warmup_lt_250d": 5126
+      },
+      {
+        "date": "2025-09-29",
+        "universe_total": 5220,
+        "universe_seen_ever": 5133,
+        "universe_traded": 5121,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 87,
+        "excluded_suspended_or_missing": 12,
+        "excluded_warmup_lt_250d": 5121
+      },
+      {
+        "date": "2025-09-30",
+        "universe_total": 5220,
+        "universe_seen_ever": 5135,
+        "universe_traded": 5124,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 85,
+        "excluded_suspended_or_missing": 11,
+        "excluded_warmup_lt_250d": 5124
+      },
+      {
+        "date": "2025-10-09",
+        "universe_total": 5220,
+        "universe_seen_ever": 5135,
+        "universe_traded": 5120,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 85,
+        "excluded_suspended_or_missing": 15,
+        "excluded_warmup_lt_250d": 5120
+      },
+      {
+        "date": "2025-10-10",
+        "universe_total": 5220,
+        "universe_seen_ever": 5135,
+        "universe_traded": 5122,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 85,
+        "excluded_suspended_or_missing": 13,
+        "excluded_warmup_lt_250d": 5122
+      },
+      {
+        "date": "2025-10-13",
+        "universe_total": 5220,
+        "universe_seen_ever": 5135,
+        "universe_traded": 5124,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 85,
+        "excluded_suspended_or_missing": 11,
+        "excluded_warmup_lt_250d": 5124
+      },
+      {
+        "date": "2025-10-14",
+        "universe_total": 5220,
+        "universe_seen_ever": 5135,
+        "universe_traded": 5125,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 85,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 5125
+      },
+      {
+        "date": "2025-10-15",
+        "universe_total": 5220,
+        "universe_seen_ever": 5135,
+        "universe_traded": 5125,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 85,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 5125
+      },
+      {
+        "date": "2025-10-16",
+        "universe_total": 5220,
+        "universe_seen_ever": 5135,
+        "universe_traded": 5128,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 85,
+        "excluded_suspended_or_missing": 7,
+        "excluded_warmup_lt_250d": 5128
+      },
+      {
+        "date": "2025-10-17",
+        "universe_total": 5220,
+        "universe_seen_ever": 5136,
+        "universe_traded": 5131,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 84,
+        "excluded_suspended_or_missing": 5,
+        "excluded_warmup_lt_250d": 5131
+      },
+      {
+        "date": "2025-10-20",
+        "universe_total": 5220,
+        "universe_seen_ever": 5136,
+        "universe_traded": 5130,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 84,
+        "excluded_suspended_or_missing": 6,
+        "excluded_warmup_lt_250d": 5130
+      },
+      {
+        "date": "2025-10-21",
+        "universe_total": 5220,
+        "universe_seen_ever": 5136,
+        "universe_traded": 5129,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 84,
+        "excluded_suspended_or_missing": 7,
+        "excluded_warmup_lt_250d": 5129
+      },
+      {
+        "date": "2025-10-22",
+        "universe_total": 5220,
+        "universe_seen_ever": 5137,
+        "universe_traded": 5129,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 83,
+        "excluded_suspended_or_missing": 8,
+        "excluded_warmup_lt_250d": 5129
+      },
+      {
+        "date": "2025-10-23",
+        "universe_total": 5220,
+        "universe_seen_ever": 5137,
+        "universe_traded": 5131,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 83,
+        "excluded_suspended_or_missing": 6,
+        "excluded_warmup_lt_250d": 5131
+      },
+      {
+        "date": "2025-10-24",
+        "universe_total": 5220,
+        "universe_seen_ever": 5138,
+        "universe_traded": 5132,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 82,
+        "excluded_suspended_or_missing": 6,
+        "excluded_warmup_lt_250d": 5132
+      },
+      {
+        "date": "2025-10-27",
+        "universe_total": 5220,
+        "universe_seen_ever": 5138,
+        "universe_traded": 5131,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 82,
+        "excluded_suspended_or_missing": 7,
+        "excluded_warmup_lt_250d": 5131
+      },
+      {
+        "date": "2025-10-28",
+        "universe_total": 5220,
+        "universe_seen_ever": 5141,
+        "universe_traded": 5131,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 79,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 5131
+      },
+      {
+        "date": "2025-10-29",
+        "universe_total": 5220,
+        "universe_seen_ever": 5141,
+        "universe_traded": 5131,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 79,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 5131
+      },
+      {
+        "date": "2025-10-30",
+        "universe_total": 5220,
+        "universe_seen_ever": 5141,
+        "universe_traded": 5130,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 79,
+        "excluded_suspended_or_missing": 11,
+        "excluded_warmup_lt_250d": 5130
+      },
+      {
+        "date": "2025-10-31",
+        "universe_total": 5220,
+        "universe_seen_ever": 5141,
+        "universe_traded": 5131,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 79,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 5131
+      },
+      {
+        "date": "2025-11-03",
+        "universe_total": 5220,
+        "universe_seen_ever": 5141,
+        "universe_traded": 5132,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 79,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 5132
+      },
+      {
+        "date": "2025-11-04",
+        "universe_total": 5220,
+        "universe_seen_ever": 5141,
+        "universe_traded": 5132,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 79,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 5132
+      },
+      {
+        "date": "2025-11-05",
+        "universe_total": 5220,
+        "universe_seen_ever": 5142,
+        "universe_traded": 5132,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 78,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 5132
+      },
+      {
+        "date": "2025-11-06",
+        "universe_total": 5220,
+        "universe_seen_ever": 5143,
+        "universe_traded": 5132,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 77,
+        "excluded_suspended_or_missing": 11,
+        "excluded_warmup_lt_250d": 5132
+      },
+      {
+        "date": "2025-11-07",
+        "universe_total": 5220,
+        "universe_seen_ever": 5144,
+        "universe_traded": 5133,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 76,
+        "excluded_suspended_or_missing": 11,
+        "excluded_warmup_lt_250d": 5133
+      },
+      {
+        "date": "2025-11-10",
+        "universe_total": 5220,
+        "universe_seen_ever": 5144,
+        "universe_traded": 5136,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 76,
+        "excluded_suspended_or_missing": 8,
+        "excluded_warmup_lt_250d": 5136
+      },
+      {
+        "date": "2025-11-11",
+        "universe_total": 5220,
+        "universe_seen_ever": 5144,
+        "universe_traded": 5137,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 76,
+        "excluded_suspended_or_missing": 7,
+        "excluded_warmup_lt_250d": 5137
+      },
+      {
+        "date": "2025-11-12",
+        "universe_total": 5220,
+        "universe_seen_ever": 5144,
+        "universe_traded": 5139,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 76,
+        "excluded_suspended_or_missing": 5,
+        "excluded_warmup_lt_250d": 5139
+      },
+      {
+        "date": "2025-11-13",
+        "universe_total": 5220,
+        "universe_seen_ever": 5144,
+        "universe_traded": 5138,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 76,
+        "excluded_suspended_or_missing": 6,
+        "excluded_warmup_lt_250d": 5138
+      },
+      {
+        "date": "2025-11-14",
+        "universe_total": 5220,
+        "universe_seen_ever": 5144,
+        "universe_traded": 5136,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 76,
+        "excluded_suspended_or_missing": 8,
+        "excluded_warmup_lt_250d": 5136
+      },
+      {
+        "date": "2025-11-17",
+        "universe_total": 5220,
+        "universe_seen_ever": 5144,
+        "universe_traded": 5135,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 76,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 5135
+      },
+      {
+        "date": "2025-11-18",
+        "universe_total": 5220,
+        "universe_seen_ever": 5146,
+        "universe_traded": 5137,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 74,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 5137
+      },
+      {
+        "date": "2025-11-19",
+        "universe_total": 5220,
+        "universe_seen_ever": 5146,
+        "universe_traded": 5139,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 74,
+        "excluded_suspended_or_missing": 7,
+        "excluded_warmup_lt_250d": 5139
+      },
+      {
+        "date": "2025-11-20",
+        "universe_total": 5220,
+        "universe_seen_ever": 5146,
+        "universe_traded": 5138,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 74,
+        "excluded_suspended_or_missing": 8,
+        "excluded_warmup_lt_250d": 5138
+      },
+      {
+        "date": "2025-11-21",
+        "universe_total": 5220,
+        "universe_seen_ever": 5146,
+        "universe_traded": 5140,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 74,
+        "excluded_suspended_or_missing": 6,
+        "excluded_warmup_lt_250d": 5140
+      },
+      {
+        "date": "2025-11-24",
+        "universe_total": 5220,
+        "universe_seen_ever": 5146,
+        "universe_traded": 5136,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 74,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 5136
+      },
+      {
+        "date": "2025-11-25",
+        "universe_total": 5220,
+        "universe_seen_ever": 5147,
+        "universe_traded": 5134,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 73,
+        "excluded_suspended_or_missing": 13,
+        "excluded_warmup_lt_250d": 5134
+      },
+      {
+        "date": "2025-11-26",
+        "universe_total": 5220,
+        "universe_seen_ever": 5147,
+        "universe_traded": 5132,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 73,
+        "excluded_suspended_or_missing": 15,
+        "excluded_warmup_lt_250d": 5132
+      },
+      {
+        "date": "2025-11-27",
+        "universe_total": 5220,
+        "universe_seen_ever": 5147,
+        "universe_traded": 5131,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 73,
+        "excluded_suspended_or_missing": 16,
+        "excluded_warmup_lt_250d": 5131
+      },
+      {
+        "date": "2025-11-28",
+        "universe_total": 5220,
+        "universe_seen_ever": 5147,
+        "universe_traded": 5130,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 73,
+        "excluded_suspended_or_missing": 17,
+        "excluded_warmup_lt_250d": 5130
+      },
+      {
+        "date": "2025-12-01",
+        "universe_total": 5220,
+        "universe_seen_ever": 5147,
+        "universe_traded": 5130,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 73,
+        "excluded_suspended_or_missing": 17,
+        "excluded_warmup_lt_250d": 5130
+      },
+      {
+        "date": "2025-12-02",
+        "universe_total": 5220,
+        "universe_seen_ever": 5147,
+        "universe_traded": 5132,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 73,
+        "excluded_suspended_or_missing": 15,
+        "excluded_warmup_lt_250d": 5132
+      },
+      {
+        "date": "2025-12-03",
+        "universe_total": 5220,
+        "universe_seen_ever": 5148,
+        "universe_traded": 5138,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 72,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 5138
+      },
+      {
+        "date": "2025-12-04",
+        "universe_total": 5220,
+        "universe_seen_ever": 5148,
+        "universe_traded": 5136,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 72,
+        "excluded_suspended_or_missing": 12,
+        "excluded_warmup_lt_250d": 5136
+      },
+      {
+        "date": "2025-12-05",
+        "universe_total": 5220,
+        "universe_seen_ever": 5149,
+        "universe_traded": 5134,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 71,
+        "excluded_suspended_or_missing": 15,
+        "excluded_warmup_lt_250d": 5134
+      },
+      {
+        "date": "2025-12-08",
+        "universe_total": 5220,
+        "universe_seen_ever": 5149,
+        "universe_traded": 5136,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 71,
+        "excluded_suspended_or_missing": 13,
+        "excluded_warmup_lt_250d": 5136
+      },
+      {
+        "date": "2025-12-09",
+        "universe_total": 5220,
+        "universe_seen_ever": 5149,
+        "universe_traded": 5136,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 71,
+        "excluded_suspended_or_missing": 13,
+        "excluded_warmup_lt_250d": 5136
+      },
+      {
+        "date": "2025-12-10",
+        "universe_total": 5220,
+        "universe_seen_ever": 5150,
+        "universe_traded": 5133,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 70,
+        "excluded_suspended_or_missing": 17,
+        "excluded_warmup_lt_250d": 5133
+      },
+      {
+        "date": "2025-12-11",
+        "universe_total": 5220,
+        "universe_seen_ever": 5150,
+        "universe_traded": 5136,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 70,
+        "excluded_suspended_or_missing": 14,
+        "excluded_warmup_lt_250d": 5136
+      },
+      {
+        "date": "2025-12-12",
+        "universe_total": 5220,
+        "universe_seen_ever": 5150,
+        "universe_traded": 5138,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 70,
+        "excluded_suspended_or_missing": 12,
+        "excluded_warmup_lt_250d": 5138
+      },
+      {
+        "date": "2025-12-15",
+        "universe_total": 5220,
+        "universe_seen_ever": 5150,
+        "universe_traded": 5137,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 70,
+        "excluded_suspended_or_missing": 13,
+        "excluded_warmup_lt_250d": 5137
+      },
+      {
+        "date": "2025-12-16",
+        "universe_total": 5220,
+        "universe_seen_ever": 5151,
+        "universe_traded": 5139,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 69,
+        "excluded_suspended_or_missing": 12,
+        "excluded_warmup_lt_250d": 5139
+      },
+      {
+        "date": "2025-12-17",
+        "universe_total": 5220,
+        "universe_seen_ever": 5152,
+        "universe_traded": 5140,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 68,
+        "excluded_suspended_or_missing": 12,
+        "excluded_warmup_lt_250d": 5140
+      },
+      {
+        "date": "2025-12-18",
+        "universe_total": 5220,
+        "universe_seen_ever": 5153,
+        "universe_traded": 5143,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 67,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 5143
+      },
+      {
+        "date": "2025-12-19",
+        "universe_total": 5220,
+        "universe_seen_ever": 5154,
+        "universe_traded": 5142,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 66,
+        "excluded_suspended_or_missing": 12,
+        "excluded_warmup_lt_250d": 5142
+      },
+      {
+        "date": "2025-12-22",
+        "universe_total": 5220,
+        "universe_seen_ever": 5154,
+        "universe_traded": 5138,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 66,
+        "excluded_suspended_or_missing": 16,
+        "excluded_warmup_lt_250d": 5138
+      },
+      {
+        "date": "2025-12-23",
+        "universe_total": 5220,
+        "universe_seen_ever": 5157,
+        "universe_traded": 5143,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 63,
+        "excluded_suspended_or_missing": 14,
+        "excluded_warmup_lt_250d": 5143
+      },
+      {
+        "date": "2025-12-24",
+        "universe_total": 5220,
+        "universe_seen_ever": 5158,
+        "universe_traded": 5145,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 62,
+        "excluded_suspended_or_missing": 13,
+        "excluded_warmup_lt_250d": 5145
+      },
+      {
+        "date": "2025-12-25",
+        "universe_total": 5220,
+        "universe_seen_ever": 5158,
+        "universe_traded": 5147,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 62,
+        "excluded_suspended_or_missing": 11,
+        "excluded_warmup_lt_250d": 5147
+      },
+      {
+        "date": "2025-12-26",
+        "universe_total": 5220,
+        "universe_seen_ever": 5158,
+        "universe_traded": 5146,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 62,
+        "excluded_suspended_or_missing": 12,
+        "excluded_warmup_lt_250d": 5146
+      },
+      {
+        "date": "2025-12-29",
+        "universe_total": 5220,
+        "universe_seen_ever": 5158,
+        "universe_traded": 5148,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 62,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 5148
+      },
+      {
+        "date": "2025-12-30",
+        "universe_total": 5220,
+        "universe_seen_ever": 5161,
+        "universe_traded": 5150,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 59,
+        "excluded_suspended_or_missing": 11,
+        "excluded_warmup_lt_250d": 5150
+      },
+      {
+        "date": "2025-12-31",
+        "universe_total": 5220,
+        "universe_seen_ever": 5162,
+        "universe_traded": 5151,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 58,
+        "excluded_suspended_or_missing": 11,
+        "excluded_warmup_lt_250d": 5151
+      },
+      {
+        "date": "2026-01-05",
+        "universe_total": 5220,
+        "universe_seen_ever": 5162,
+        "universe_traded": 5151,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 58,
+        "excluded_suspended_or_missing": 11,
+        "excluded_warmup_lt_250d": 5151
+      },
+      {
+        "date": "2026-01-06",
+        "universe_total": 5220,
+        "universe_seen_ever": 5163,
+        "universe_traded": 5153,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 57,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 5153
+      },
+      {
+        "date": "2026-01-07",
+        "universe_total": 5220,
+        "universe_seen_ever": 5163,
+        "universe_traded": 5154,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 57,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 5154
+      },
+      {
+        "date": "2026-01-08",
+        "universe_total": 5220,
+        "universe_seen_ever": 5163,
+        "universe_traded": 5153,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 57,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 5153
+      },
+      {
+        "date": "2026-01-09",
+        "universe_total": 5220,
+        "universe_seen_ever": 5163,
+        "universe_traded": 5152,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 57,
+        "excluded_suspended_or_missing": 11,
+        "excluded_warmup_lt_250d": 5152
+      },
+      {
+        "date": "2026-01-12",
+        "universe_total": 5220,
+        "universe_seen_ever": 5163,
+        "universe_traded": 5153,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 57,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 5153
+      },
+      {
+        "date": "2026-01-13",
+        "universe_total": 5220,
+        "universe_seen_ever": 5163,
+        "universe_traded": 5146,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 57,
+        "excluded_suspended_or_missing": 17,
+        "excluded_warmup_lt_250d": 5146
+      },
+      {
+        "date": "2026-01-14",
+        "universe_total": 5220,
+        "universe_seen_ever": 5163,
+        "universe_traded": 5147,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 57,
+        "excluded_suspended_or_missing": 16,
+        "excluded_warmup_lt_250d": 5147
+      },
+      {
+        "date": "2026-01-15",
+        "universe_total": 5220,
+        "universe_seen_ever": 5164,
+        "universe_traded": 5150,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 56,
+        "excluded_suspended_or_missing": 14,
+        "excluded_warmup_lt_250d": 5150
+      },
+      {
+        "date": "2026-01-16",
+        "universe_total": 5220,
+        "universe_seen_ever": 5164,
+        "universe_traded": 5152,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 56,
+        "excluded_suspended_or_missing": 12,
+        "excluded_warmup_lt_250d": 5152
+      },
+      {
+        "date": "2026-01-19",
+        "universe_total": 5220,
+        "universe_seen_ever": 5164,
+        "universe_traded": 5154,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 56,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 5154
+      },
+      {
+        "date": "2026-01-20",
+        "universe_total": 5220,
+        "universe_seen_ever": 5164,
+        "universe_traded": 5159,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 56,
+        "excluded_suspended_or_missing": 5,
+        "excluded_warmup_lt_250d": 5159
+      },
+      {
+        "date": "2026-01-21",
+        "universe_total": 5220,
+        "universe_seen_ever": 5164,
+        "universe_traded": 5157,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 56,
+        "excluded_suspended_or_missing": 7,
+        "excluded_warmup_lt_250d": 5157
+      },
+      {
+        "date": "2026-01-22",
+        "universe_total": 5220,
+        "universe_seen_ever": 5164,
+        "universe_traded": 5158,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 56,
+        "excluded_suspended_or_missing": 6,
+        "excluded_warmup_lt_250d": 5158
+      },
+      {
+        "date": "2026-01-23",
+        "universe_total": 5220,
+        "universe_seen_ever": 5164,
+        "universe_traded": 5159,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 56,
+        "excluded_suspended_or_missing": 5,
+        "excluded_warmup_lt_250d": 5159
+      },
+      {
+        "date": "2026-01-26",
+        "universe_total": 5220,
+        "universe_seen_ever": 5164,
+        "universe_traded": 5156,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 56,
+        "excluded_suspended_or_missing": 8,
+        "excluded_warmup_lt_250d": 5156
+      },
+      {
+        "date": "2026-01-27",
+        "universe_total": 5220,
+        "universe_seen_ever": 5164,
+        "universe_traded": 5156,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 56,
+        "excluded_suspended_or_missing": 8,
+        "excluded_warmup_lt_250d": 5156
+      },
+      {
+        "date": "2026-01-28",
+        "universe_total": 5220,
+        "universe_seen_ever": 5165,
+        "universe_traded": 5156,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 55,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 5156
+      },
+      {
+        "date": "2026-01-29",
+        "universe_total": 5220,
+        "universe_seen_ever": 5166,
+        "universe_traded": 5157,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 54,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 5157
+      },
+      {
+        "date": "2026-01-30",
+        "universe_total": 5220,
+        "universe_seen_ever": 5166,
+        "universe_traded": 5156,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 54,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 5156
+      },
+      {
+        "date": "2026-02-02",
+        "universe_total": 5220,
+        "universe_seen_ever": 5166,
+        "universe_traded": 5158,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 54,
+        "excluded_suspended_or_missing": 8,
+        "excluded_warmup_lt_250d": 5158
+      },
+      {
+        "date": "2026-02-03",
+        "universe_total": 5220,
+        "universe_seen_ever": 5167,
+        "universe_traded": 5159,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 53,
+        "excluded_suspended_or_missing": 8,
+        "excluded_warmup_lt_250d": 5159
+      },
+      {
+        "date": "2026-02-04",
+        "universe_total": 5220,
+        "universe_seen_ever": 5167,
+        "universe_traded": 5161,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 53,
+        "excluded_suspended_or_missing": 6,
+        "excluded_warmup_lt_250d": 5161
+      },
+      {
+        "date": "2026-02-05",
+        "universe_total": 5220,
+        "universe_seen_ever": 5168,
+        "universe_traded": 5161,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 52,
+        "excluded_suspended_or_missing": 7,
+        "excluded_warmup_lt_250d": 5161
+      },
+      {
+        "date": "2026-02-06",
+        "universe_total": 5220,
+        "universe_seen_ever": 5168,
+        "universe_traded": 5160,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 52,
+        "excluded_suspended_or_missing": 8,
+        "excluded_warmup_lt_250d": 5160
+      },
+      {
+        "date": "2026-02-09",
+        "universe_total": 5220,
+        "universe_seen_ever": 5168,
+        "universe_traded": 5159,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 52,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 5159
+      },
+      {
+        "date": "2026-02-10",
+        "universe_total": 5220,
+        "universe_seen_ever": 5170,
+        "universe_traded": 5163,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 50,
+        "excluded_suspended_or_missing": 7,
+        "excluded_warmup_lt_250d": 5163
+      },
+      {
+        "date": "2026-02-11",
+        "universe_total": 5220,
+        "universe_seen_ever": 5171,
+        "universe_traded": 5162,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 49,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 5162
+      },
+      {
+        "date": "2026-02-12",
+        "universe_total": 5220,
+        "universe_seen_ever": 5171,
+        "universe_traded": 5166,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 49,
+        "excluded_suspended_or_missing": 5,
+        "excluded_warmup_lt_250d": 5166
+      },
+      {
+        "date": "2026-02-13",
+        "universe_total": 5220,
+        "universe_seen_ever": 5171,
+        "universe_traded": 5164,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 49,
+        "excluded_suspended_or_missing": 7,
+        "excluded_warmup_lt_250d": 5164
+      },
+      {
+        "date": "2026-02-24",
+        "universe_total": 5220,
+        "universe_seen_ever": 5171,
+        "universe_traded": 5165,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 49,
+        "excluded_suspended_or_missing": 6,
+        "excluded_warmup_lt_250d": 5165
+      },
+      {
+        "date": "2026-02-25",
+        "universe_total": 5220,
+        "universe_seen_ever": 5171,
+        "universe_traded": 5162,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 49,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 5162
+      },
+      {
+        "date": "2026-02-26",
+        "universe_total": 5220,
+        "universe_seen_ever": 5171,
+        "universe_traded": 5161,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 49,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 5161
+      },
+      {
+        "date": "2026-02-27",
+        "universe_total": 5220,
+        "universe_seen_ever": 5171,
+        "universe_traded": 5161,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 49,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 5161
+      },
+      {
+        "date": "2026-03-02",
+        "universe_total": 5220,
+        "universe_seen_ever": 5171,
+        "universe_traded": 5160,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 49,
+        "excluded_suspended_or_missing": 11,
+        "excluded_warmup_lt_250d": 5160
+      },
+      {
+        "date": "2026-03-03",
+        "universe_total": 5220,
+        "universe_seen_ever": 5171,
+        "universe_traded": 5162,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 49,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 5162
+      },
+      {
+        "date": "2026-03-04",
+        "universe_total": 5220,
+        "universe_seen_ever": 5171,
+        "universe_traded": 5163,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 49,
+        "excluded_suspended_or_missing": 8,
+        "excluded_warmup_lt_250d": 5163
+      },
+      {
+        "date": "2026-03-05",
+        "universe_total": 5220,
+        "universe_seen_ever": 5171,
+        "universe_traded": 5164,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 49,
+        "excluded_suspended_or_missing": 7,
+        "excluded_warmup_lt_250d": 5164
+      },
+      {
+        "date": "2026-03-06",
+        "universe_total": 5220,
+        "universe_seen_ever": 5172,
+        "universe_traded": 5165,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 48,
+        "excluded_suspended_or_missing": 7,
+        "excluded_warmup_lt_250d": 5165
+      },
+      {
+        "date": "2026-03-09",
+        "universe_total": 5220,
+        "universe_seen_ever": 5172,
+        "universe_traded": 5168,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 48,
+        "excluded_suspended_or_missing": 4,
+        "excluded_warmup_lt_250d": 5168
+      },
+      {
+        "date": "2026-03-10",
+        "universe_total": 5220,
+        "universe_seen_ever": 5172,
+        "universe_traded": 5166,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 48,
+        "excluded_suspended_or_missing": 6,
+        "excluded_warmup_lt_250d": 5166
+      },
+      {
+        "date": "2026-03-11",
+        "universe_total": 5220,
+        "universe_seen_ever": 5172,
+        "universe_traded": 5169,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 48,
+        "excluded_suspended_or_missing": 3,
+        "excluded_warmup_lt_250d": 5169
+      },
+      {
+        "date": "2026-03-12",
+        "universe_total": 5220,
+        "universe_seen_ever": 5172,
+        "universe_traded": 5169,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 48,
+        "excluded_suspended_or_missing": 3,
+        "excluded_warmup_lt_250d": 5169
+      },
+      {
+        "date": "2026-03-13",
+        "universe_total": 5220,
+        "universe_seen_ever": 5172,
+        "universe_traded": 5168,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 48,
+        "excluded_suspended_or_missing": 4,
+        "excluded_warmup_lt_250d": 5168
+      },
+      {
+        "date": "2026-03-16",
+        "universe_total": 5220,
+        "universe_seen_ever": 5172,
+        "universe_traded": 5167,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 48,
+        "excluded_suspended_or_missing": 5,
+        "excluded_warmup_lt_250d": 5167
+      },
+      {
+        "date": "2026-03-17",
+        "universe_total": 5220,
+        "universe_seen_ever": 5172,
+        "universe_traded": 5165,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 48,
+        "excluded_suspended_or_missing": 7,
+        "excluded_warmup_lt_250d": 5165
+      },
+      {
+        "date": "2026-03-18",
+        "universe_total": 5220,
+        "universe_seen_ever": 5172,
+        "universe_traded": 5165,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 48,
+        "excluded_suspended_or_missing": 7,
+        "excluded_warmup_lt_250d": 5165
+      },
+      {
+        "date": "2026-03-19",
+        "universe_total": 5220,
+        "universe_seen_ever": 5172,
+        "universe_traded": 5165,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 48,
+        "excluded_suspended_or_missing": 7,
+        "excluded_warmup_lt_250d": 5165
+      },
+      {
+        "date": "2026-03-20",
+        "universe_total": 5220,
+        "universe_seen_ever": 5172,
+        "universe_traded": 5166,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 48,
+        "excluded_suspended_or_missing": 6,
+        "excluded_warmup_lt_250d": 5166
+      },
+      {
+        "date": "2026-03-23",
+        "universe_total": 5220,
+        "universe_seen_ever": 5172,
+        "universe_traded": 5168,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 48,
+        "excluded_suspended_or_missing": 4,
+        "excluded_warmup_lt_250d": 5168
+      },
+      {
+        "date": "2026-03-24",
+        "universe_total": 5220,
+        "universe_seen_ever": 5172,
+        "universe_traded": 5166,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 48,
+        "excluded_suspended_or_missing": 6,
+        "excluded_warmup_lt_250d": 5166
+      },
+      {
+        "date": "2026-03-25",
+        "universe_total": 5220,
+        "universe_seen_ever": 5174,
+        "universe_traded": 5167,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 46,
+        "excluded_suspended_or_missing": 7,
+        "excluded_warmup_lt_250d": 5167
+      },
+      {
+        "date": "2026-03-26",
+        "universe_total": 5220,
+        "universe_seen_ever": 5174,
+        "universe_traded": 5166,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 46,
+        "excluded_suspended_or_missing": 8,
+        "excluded_warmup_lt_250d": 5166
+      },
+      {
+        "date": "2026-03-27",
+        "universe_total": 5220,
+        "universe_seen_ever": 5174,
+        "universe_traded": 5161,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 46,
+        "excluded_suspended_or_missing": 13,
+        "excluded_warmup_lt_250d": 5161
+      },
+      {
+        "date": "2026-03-30",
+        "universe_total": 5220,
+        "universe_seen_ever": 5174,
+        "universe_traded": 5158,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 46,
+        "excluded_suspended_or_missing": 16,
+        "excluded_warmup_lt_250d": 5158
+      },
+      {
+        "date": "2026-03-31",
+        "universe_total": 5220,
+        "universe_seen_ever": 5176,
+        "universe_traded": 5162,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 44,
+        "excluded_suspended_or_missing": 14,
+        "excluded_warmup_lt_250d": 5162
+      },
+      {
+        "date": "2026-04-01",
+        "universe_total": 5220,
+        "universe_seen_ever": 5177,
+        "universe_traded": 5165,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 43,
+        "excluded_suspended_or_missing": 12,
+        "excluded_warmup_lt_250d": 5165
+      },
+      {
+        "date": "2026-04-02",
+        "universe_total": 5220,
+        "universe_seen_ever": 5177,
+        "universe_traded": 5165,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 43,
+        "excluded_suspended_or_missing": 12,
+        "excluded_warmup_lt_250d": 5165
+      },
+      {
+        "date": "2026-04-03",
+        "universe_total": 5220,
+        "universe_seen_ever": 5177,
+        "universe_traded": 5166,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 43,
+        "excluded_suspended_or_missing": 11,
+        "excluded_warmup_lt_250d": 5166
+      },
+      {
+        "date": "2026-04-07",
+        "universe_total": 5220,
+        "universe_seen_ever": 5177,
+        "universe_traded": 5165,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 43,
+        "excluded_suspended_or_missing": 12,
+        "excluded_warmup_lt_250d": 5165
+      },
+      {
+        "date": "2026-04-08",
+        "universe_total": 5220,
+        "universe_seen_ever": 5178,
+        "universe_traded": 5170,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 42,
+        "excluded_suspended_or_missing": 8,
+        "excluded_warmup_lt_250d": 5170
+      },
+      {
+        "date": "2026-04-09",
+        "universe_total": 5220,
+        "universe_seen_ever": 5178,
+        "universe_traded": 5171,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 42,
+        "excluded_suspended_or_missing": 7,
+        "excluded_warmup_lt_250d": 5171
+      },
+      {
+        "date": "2026-04-10",
+        "universe_total": 5220,
+        "universe_seen_ever": 5180,
+        "universe_traded": 5174,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 40,
+        "excluded_suspended_or_missing": 6,
+        "excluded_warmup_lt_250d": 5174
+      },
+      {
+        "date": "2026-04-13",
+        "universe_total": 5220,
+        "universe_seen_ever": 5180,
+        "universe_traded": 5173,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 40,
+        "excluded_suspended_or_missing": 7,
+        "excluded_warmup_lt_250d": 5173
+      },
+      {
+        "date": "2026-04-14",
+        "universe_total": 5220,
+        "universe_seen_ever": 5180,
+        "universe_traded": 5176,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 40,
+        "excluded_suspended_or_missing": 4,
+        "excluded_warmup_lt_250d": 5176
+      },
+      {
+        "date": "2026-04-15",
+        "universe_total": 5220,
+        "universe_seen_ever": 5180,
+        "universe_traded": 5174,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 40,
+        "excluded_suspended_or_missing": 6,
+        "excluded_warmup_lt_250d": 5174
+      },
+      {
+        "date": "2026-04-16",
+        "universe_total": 5220,
+        "universe_seen_ever": 5182,
+        "universe_traded": 5177,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 38,
+        "excluded_suspended_or_missing": 5,
+        "excluded_warmup_lt_250d": 5177
+      },
+      {
+        "date": "2026-04-17",
+        "universe_total": 5220,
+        "universe_seen_ever": 5183,
+        "universe_traded": 5177,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 37,
+        "excluded_suspended_or_missing": 6,
+        "excluded_warmup_lt_250d": 5177
+      },
+      {
+        "date": "2026-04-20",
+        "universe_total": 5220,
+        "universe_seen_ever": 5183,
+        "universe_traded": 5172,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 37,
+        "excluded_suspended_or_missing": 11,
+        "excluded_warmup_lt_250d": 5172
+      },
+      {
+        "date": "2026-04-21",
+        "universe_total": 5220,
+        "universe_seen_ever": 5185,
+        "universe_traded": 5177,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 35,
+        "excluded_suspended_or_missing": 8,
+        "excluded_warmup_lt_250d": 5177
+      },
+      {
+        "date": "2026-04-22",
+        "universe_total": 5220,
+        "universe_seen_ever": 5185,
+        "universe_traded": 5176,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 35,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 5176
+      },
+      {
+        "date": "2026-04-23",
+        "universe_total": 5220,
+        "universe_seen_ever": 5185,
+        "universe_traded": 5174,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 35,
+        "excluded_suspended_or_missing": 11,
+        "excluded_warmup_lt_250d": 5174
+      },
+      {
+        "date": "2026-04-24",
+        "universe_total": 5220,
+        "universe_seen_ever": 5186,
+        "universe_traded": 5174,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 34,
+        "excluded_suspended_or_missing": 12,
+        "excluded_warmup_lt_250d": 5174
+      },
+      {
+        "date": "2026-04-27",
+        "universe_total": 5220,
+        "universe_seen_ever": 5186,
+        "universe_traded": 5172,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 34,
+        "excluded_suspended_or_missing": 14,
+        "excluded_warmup_lt_250d": 5172
+      },
+      {
+        "date": "2026-04-28",
+        "universe_total": 5220,
+        "universe_seen_ever": 5186,
+        "universe_traded": 5167,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 34,
+        "excluded_suspended_or_missing": 19,
+        "excluded_warmup_lt_250d": 5167
+      },
+      {
+        "date": "2026-04-29",
+        "universe_total": 5220,
+        "universe_seen_ever": 5186,
+        "universe_traded": 5142,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 34,
+        "excluded_suspended_or_missing": 44,
+        "excluded_warmup_lt_250d": 5142
+      },
+      {
+        "date": "2026-04-30",
+        "universe_total": 5220,
+        "universe_seen_ever": 5187,
+        "universe_traded": 5148,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 33,
+        "excluded_suspended_or_missing": 39,
+        "excluded_warmup_lt_250d": 5148
+      },
+      {
+        "date": "2026-05-06",
+        "universe_total": 5220,
+        "universe_seen_ever": 5187,
+        "universe_traded": 5179,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 33,
+        "excluded_suspended_or_missing": 8,
+        "excluded_warmup_lt_250d": 5179
+      },
+      {
+        "date": "2026-05-07",
+        "universe_total": 5220,
+        "universe_seen_ever": 5187,
+        "universe_traded": 5181,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 33,
+        "excluded_suspended_or_missing": 6,
+        "excluded_warmup_lt_250d": 5181
+      },
+      {
+        "date": "2026-05-08",
+        "universe_total": 5220,
+        "universe_seen_ever": 5187,
+        "universe_traded": 5179,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 33,
+        "excluded_suspended_or_missing": 8,
+        "excluded_warmup_lt_250d": 5179
+      },
+      {
+        "date": "2026-05-11",
+        "universe_total": 5220,
+        "universe_seen_ever": 5189,
+        "universe_traded": 5179,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 31,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 5179
+      },
+      {
+        "date": "2026-05-12",
+        "universe_total": 5220,
+        "universe_seen_ever": 5189,
+        "universe_traded": 5178,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 31,
+        "excluded_suspended_or_missing": 11,
+        "excluded_warmup_lt_250d": 5178
+      },
+      {
+        "date": "2026-05-13",
+        "universe_total": 5220,
+        "universe_seen_ever": 5189,
+        "universe_traded": 5182,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 31,
+        "excluded_suspended_or_missing": 7,
+        "excluded_warmup_lt_250d": 5182
+      },
+      {
+        "date": "2026-05-14",
+        "universe_total": 5220,
+        "universe_seen_ever": 5189,
+        "universe_traded": 5182,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 31,
+        "excluded_suspended_or_missing": 7,
+        "excluded_warmup_lt_250d": 5182
+      },
+      {
+        "date": "2026-05-15",
+        "universe_total": 5220,
+        "universe_seen_ever": 5190,
+        "universe_traded": 5183,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 30,
+        "excluded_suspended_or_missing": 7,
+        "excluded_warmup_lt_250d": 5183
+      },
+      {
+        "date": "2026-05-18",
+        "universe_total": 5220,
+        "universe_seen_ever": 5191,
+        "universe_traded": 5186,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 29,
+        "excluded_suspended_or_missing": 5,
+        "excluded_warmup_lt_250d": 5186
+      },
+      {
+        "date": "2026-05-19",
+        "universe_total": 5220,
+        "universe_seen_ever": 5191,
+        "universe_traded": 5180,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 29,
+        "excluded_suspended_or_missing": 11,
+        "excluded_warmup_lt_250d": 5180
+      },
+      {
+        "date": "2026-05-20",
+        "universe_total": 5220,
+        "universe_seen_ever": 5191,
+        "universe_traded": 5184,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 29,
+        "excluded_suspended_or_missing": 7,
+        "excluded_warmup_lt_250d": 5184
+      },
+      {
+        "date": "2026-05-21",
+        "universe_total": 5220,
+        "universe_seen_ever": 5191,
+        "universe_traded": 5187,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 29,
+        "excluded_suspended_or_missing": 4,
+        "excluded_warmup_lt_250d": 5187
+      },
+      {
+        "date": "2026-05-22",
+        "universe_total": 5220,
+        "universe_seen_ever": 5193,
+        "universe_traded": 5189,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 27,
+        "excluded_suspended_or_missing": 4,
+        "excluded_warmup_lt_250d": 5189
+      },
+      {
+        "date": "2026-05-25",
+        "universe_total": 5220,
+        "universe_seen_ever": 5193,
+        "universe_traded": 5189,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 27,
+        "excluded_suspended_or_missing": 4,
+        "excluded_warmup_lt_250d": 5189
+      },
+      {
+        "date": "2026-05-26",
+        "universe_total": 5220,
+        "universe_seen_ever": 5193,
+        "universe_traded": 5189,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 27,
+        "excluded_suspended_or_missing": 4,
+        "excluded_warmup_lt_250d": 5189
+      },
+      {
+        "date": "2026-05-27",
+        "universe_total": 5220,
+        "universe_seen_ever": 5194,
+        "universe_traded": 5189,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 26,
+        "excluded_suspended_or_missing": 5,
+        "excluded_warmup_lt_250d": 5189
+      },
+      {
+        "date": "2026-05-28",
+        "universe_total": 5220,
+        "universe_seen_ever": 5194,
+        "universe_traded": 5189,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 26,
+        "excluded_suspended_or_missing": 5,
+        "excluded_warmup_lt_250d": 5189
+      },
+      {
+        "date": "2026-05-29",
+        "universe_total": 5220,
+        "universe_seen_ever": 5194,
+        "universe_traded": 5188,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 26,
+        "excluded_suspended_or_missing": 6,
+        "excluded_warmup_lt_250d": 5188
+      },
+      {
+        "date": "2026-06-01",
+        "universe_total": 5220,
+        "universe_seen_ever": 5194,
+        "universe_traded": 5186,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 26,
+        "excluded_suspended_or_missing": 8,
+        "excluded_warmup_lt_250d": 5186
+      },
+      {
+        "date": "2026-06-02",
+        "universe_total": 5220,
+        "universe_seen_ever": 5194,
+        "universe_traded": 5185,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 26,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 5185
+      },
+      {
+        "date": "2026-06-03",
+        "universe_total": 5220,
+        "universe_seen_ever": 5194,
+        "universe_traded": 5189,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 26,
+        "excluded_suspended_or_missing": 5,
+        "excluded_warmup_lt_250d": 5189
+      },
+      {
+        "date": "2026-06-04",
+        "universe_total": 5220,
+        "universe_seen_ever": 5194,
+        "universe_traded": 5189,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 26,
+        "excluded_suspended_or_missing": 5,
+        "excluded_warmup_lt_250d": 5189
+      },
+      {
+        "date": "2026-06-05",
+        "universe_total": 5220,
+        "universe_seen_ever": 5194,
+        "universe_traded": 5191,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 26,
+        "excluded_suspended_or_missing": 3,
+        "excluded_warmup_lt_250d": 5191
+      },
+      {
+        "date": "2026-06-08",
+        "universe_total": 5220,
+        "universe_seen_ever": 5194,
+        "universe_traded": 5189,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 26,
+        "excluded_suspended_or_missing": 5,
+        "excluded_warmup_lt_250d": 5189
+      },
+      {
+        "date": "2026-06-09",
+        "universe_total": 5220,
+        "universe_seen_ever": 5195,
+        "universe_traded": 5190,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 25,
+        "excluded_suspended_or_missing": 5,
+        "excluded_warmup_lt_250d": 5190
+      },
+      {
+        "date": "2026-06-10",
+        "universe_total": 5220,
+        "universe_seen_ever": 5195,
+        "universe_traded": 5187,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 25,
+        "excluded_suspended_or_missing": 8,
+        "excluded_warmup_lt_250d": 5187
+      },
+      {
+        "date": "2026-06-11",
+        "universe_total": 5220,
+        "universe_seen_ever": 5195,
+        "universe_traded": 5185,
+        "universe_eligible_250d": 4631,
+        "excluded_not_yet_listed": 25,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 554
+      },
+      {
+        "date": "2026-06-12",
+        "universe_total": 5220,
+        "universe_seen_ever": 5195,
+        "universe_traded": 5186,
+        "universe_eligible_250d": 4822,
+        "excluded_not_yet_listed": 25,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 364
+      },
+      {
+        "date": "2026-06-15",
+        "universe_total": 5220,
+        "universe_seen_ever": 5195,
+        "universe_traded": 5181,
+        "universe_eligible_250d": 4850,
+        "excluded_not_yet_listed": 25,
+        "excluded_suspended_or_missing": 14,
+        "excluded_warmup_lt_250d": 331
+      },
+      {
+        "date": "2026-06-16",
+        "universe_total": 5220,
+        "universe_seen_ever": 5195,
+        "universe_traded": 5186,
+        "universe_eligible_250d": 4878,
+        "excluded_not_yet_listed": 25,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 308
+      },
+      {
+        "date": "2026-06-17",
+        "universe_total": 5220,
+        "universe_seen_ever": 5195,
+        "universe_traded": 5182,
+        "universe_eligible_250d": 4889,
+        "excluded_not_yet_listed": 25,
+        "excluded_suspended_or_missing": 13,
+        "excluded_warmup_lt_250d": 293
+      },
+      {
+        "date": "2026-06-18",
+        "universe_total": 5220,
+        "universe_seen_ever": 5195,
+        "universe_traded": 5179,
+        "universe_eligible_250d": 4969,
+        "excluded_not_yet_listed": 25,
+        "excluded_suspended_or_missing": 16,
+        "excluded_warmup_lt_250d": 210
+      },
+      {
+        "date": "2026-06-22",
+        "universe_total": 5220,
+        "universe_seen_ever": 5195,
+        "universe_traded": 5182,
+        "universe_eligible_250d": 4986,
+        "excluded_not_yet_listed": 25,
+        "excluded_suspended_or_missing": 13,
+        "excluded_warmup_lt_250d": 196
+      },
+      {
+        "date": "2026-06-23",
+        "universe_total": 5220,
+        "universe_seen_ever": 5195,
+        "universe_traded": 5186,
+        "universe_eligible_250d": 4990,
+        "excluded_not_yet_listed": 25,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 196
+      },
+      {
+        "date": "2026-06-24",
+        "universe_total": 5220,
+        "universe_seen_ever": 5196,
+        "universe_traded": 5185,
+        "universe_eligible_250d": 4994,
+        "excluded_not_yet_listed": 24,
+        "excluded_suspended_or_missing": 11,
+        "excluded_warmup_lt_250d": 191
+      },
+      {
+        "date": "2026-06-25",
+        "universe_total": 5220,
+        "universe_seen_ever": 5196,
+        "universe_traded": 5184,
+        "universe_eligible_250d": 5013,
+        "excluded_not_yet_listed": 24,
+        "excluded_suspended_or_missing": 12,
+        "excluded_warmup_lt_250d": 171
+      },
+      {
+        "date": "2026-06-26",
+        "universe_total": 5220,
+        "universe_seen_ever": 5197,
+        "universe_traded": 5185,
+        "universe_eligible_250d": 5085,
+        "excluded_not_yet_listed": 23,
+        "excluded_suspended_or_missing": 12,
+        "excluded_warmup_lt_250d": 100
+      },
+      {
+        "date": "2026-06-29",
+        "universe_total": 5220,
+        "universe_seen_ever": 5197,
+        "universe_traded": 5181,
+        "universe_eligible_250d": 5083,
+        "excluded_not_yet_listed": 23,
+        "excluded_suspended_or_missing": 16,
+        "excluded_warmup_lt_250d": 98
+      },
+      {
+        "date": "2026-06-30",
+        "universe_total": 5220,
+        "universe_seen_ever": 5197,
+        "universe_traded": 5181,
+        "universe_eligible_250d": 5084,
+        "excluded_not_yet_listed": 23,
+        "excluded_suspended_or_missing": 16,
+        "excluded_warmup_lt_250d": 97
+      },
+      {
+        "date": "2026-07-01",
+        "universe_total": 5220,
+        "universe_seen_ever": 5197,
+        "universe_traded": 5184,
+        "universe_eligible_250d": 5088,
+        "excluded_not_yet_listed": 23,
+        "excluded_suspended_or_missing": 13,
+        "excluded_warmup_lt_250d": 96
+      },
+      {
+        "date": "2026-07-02",
+        "universe_total": 5220,
+        "universe_seen_ever": 5198,
+        "universe_traded": 5189,
+        "universe_eligible_250d": 5094,
+        "excluded_not_yet_listed": 22,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 95
+      },
+      {
+        "date": "2026-07-03",
+        "universe_total": 5220,
+        "universe_seen_ever": 5198,
+        "universe_traded": 5188,
+        "universe_eligible_250d": 5094,
+        "excluded_not_yet_listed": 22,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 94
+      },
+      {
+        "date": "2026-07-06",
+        "universe_total": 5220,
+        "universe_seen_ever": 5198,
+        "universe_traded": 5189,
+        "universe_eligible_250d": 5095,
+        "excluded_not_yet_listed": 22,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 94
+      },
+      {
+        "date": "2026-07-07",
+        "universe_total": 5220,
+        "universe_seen_ever": 5198,
+        "universe_traded": 5189,
+        "universe_eligible_250d": 5095,
+        "excluded_not_yet_listed": 22,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 94
+      },
+      {
+        "date": "2026-07-08",
+        "universe_total": 5220,
+        "universe_seen_ever": 5198,
+        "universe_traded": 5189,
+        "universe_eligible_250d": 5095,
+        "excluded_not_yet_listed": 22,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 94
+      },
+      {
+        "date": "2026-07-09",
+        "universe_total": 5220,
+        "universe_seen_ever": 5198,
+        "universe_traded": 5189,
+        "universe_eligible_250d": 5095,
+        "excluded_not_yet_listed": 22,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 94
+      },
+      {
+        "date": "2026-07-10",
+        "universe_total": 5220,
+        "universe_seen_ever": 5199,
+        "universe_traded": 5190,
+        "universe_eligible_250d": 5099,
+        "excluded_not_yet_listed": 21,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 91
+      },
+      {
+        "date": "2026-07-13",
+        "universe_total": 5220,
+        "universe_seen_ever": 5199,
+        "universe_traded": 5193,
+        "universe_eligible_250d": 5102,
+        "excluded_not_yet_listed": 21,
+        "excluded_suspended_or_missing": 6,
+        "excluded_warmup_lt_250d": 91
+      },
+      {
+        "date": "2026-07-14",
+        "universe_total": 5220,
+        "universe_seen_ever": 5199,
+        "universe_traded": 5195,
+        "universe_eligible_250d": 5104,
+        "excluded_not_yet_listed": 21,
+        "excluded_suspended_or_missing": 4,
+        "excluded_warmup_lt_250d": 91
+      },
+      {
+        "date": "2026-07-15",
+        "universe_total": 5220,
+        "universe_seen_ever": 5199,
+        "universe_traded": 5196,
+        "universe_eligible_250d": 5107,
+        "excluded_not_yet_listed": 21,
+        "excluded_suspended_or_missing": 3,
+        "excluded_warmup_lt_250d": 89
+      },
+      {
+        "date": "2026-07-16",
+        "universe_total": 5220,
+        "universe_seen_ever": 5199,
+        "universe_traded": 5195,
+        "universe_eligible_250d": 5106,
+        "excluded_not_yet_listed": 21,
+        "excluded_suspended_or_missing": 4,
+        "excluded_warmup_lt_250d": 89
+      },
+      {
+        "date": "2026-07-17",
+        "universe_total": 5220,
+        "universe_seen_ever": 5199,
+        "universe_traded": 5194,
+        "universe_eligible_250d": 5106,
+        "excluded_not_yet_listed": 21,
+        "excluded_suspended_or_missing": 5,
+        "excluded_warmup_lt_250d": 88
+      },
+      {
+        "date": "2026-07-20",
+        "universe_total": 5220,
+        "universe_seen_ever": 5199,
+        "universe_traded": 5196,
+        "universe_eligible_250d": 5109,
+        "excluded_not_yet_listed": 21,
+        "excluded_suspended_or_missing": 3,
+        "excluded_warmup_lt_250d": 87
+      },
+      {
+        "date": "2026-07-21",
+        "universe_total": 5220,
+        "universe_seen_ever": 5200,
+        "universe_traded": 5197,
+        "universe_eligible_250d": 5110,
+        "excluded_not_yet_listed": 20,
+        "excluded_suspended_or_missing": 3,
+        "excluded_warmup_lt_250d": 87
+      },
+      {
+        "date": "2026-07-22",
+        "universe_total": 5220,
+        "universe_seen_ever": 5200,
+        "universe_traded": 5197,
+        "universe_eligible_250d": 5110,
+        "excluded_not_yet_listed": 20,
+        "excluded_suspended_or_missing": 3,
+        "excluded_warmup_lt_250d": 87
+      },
+      {
+        "date": "2026-07-23",
+        "universe_total": 5220,
+        "universe_seen_ever": 5200,
+        "universe_traded": 5197,
+        "universe_eligible_250d": 5111,
+        "excluded_not_yet_listed": 20,
+        "excluded_suspended_or_missing": 3,
+        "excluded_warmup_lt_250d": 86
+      },
+      {
+        "date": "2026-07-24",
+        "universe_total": 5220,
+        "universe_seen_ever": 5200,
+        "universe_traded": 5196,
+        "universe_eligible_250d": 5111,
+        "excluded_not_yet_listed": 20,
+        "excluded_suspended_or_missing": 4,
+        "excluded_warmup_lt_250d": 85
+      },
+      {
+        "date": "2026-07-27",
+        "universe_total": 5220,
+        "universe_seen_ever": 5201,
+        "universe_traded": 5192,
+        "universe_eligible_250d": 5107,
+        "excluded_not_yet_listed": 19,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 85
+      },
+      {
+        "date": "2026-07-28",
+        "universe_total": 5220,
+        "universe_seen_ever": 5201,
+        "universe_traded": 5193,
+        "universe_eligible_250d": 5108,
+        "excluded_not_yet_listed": 19,
+        "excluded_suspended_or_missing": 8,
+        "excluded_warmup_lt_250d": 85
+      },
+      {
+        "date": "2026-07-29",
+        "universe_total": 5220,
+        "universe_seen_ever": 5201,
+        "universe_traded": 5192,
+        "universe_eligible_250d": 5108,
+        "excluded_not_yet_listed": 19,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 84
+      },
+      {
+        "date": "2026-07-30",
+        "universe_total": 5220,
+        "universe_seen_ever": 5202,
+        "universe_traded": 5196,
+        "universe_eligible_250d": 5111,
+        "excluded_not_yet_listed": 18,
+        "excluded_suspended_or_missing": 6,
+        "excluded_warmup_lt_250d": 85
+      },
+      {
+        "date": "2026-07-31",
+        "universe_total": 5220,
+        "universe_seen_ever": 5202,
+        "universe_traded": 5196,
+        "universe_eligible_250d": 5111,
+        "excluded_not_yet_listed": 18,
+        "excluded_suspended_or_missing": 6,
+        "excluded_warmup_lt_250d": 85
+      },
+      {
+        "date": "2026-08-03",
+        "universe_total": 5220,
+        "universe_seen_ever": 5202,
+        "universe_traded": 5196,
+        "universe_eligible_250d": 5113,
+        "excluded_not_yet_listed": 18,
+        "excluded_suspended_or_missing": 6,
+        "excluded_warmup_lt_250d": 83
+      },
+      {
+        "date": "2026-08-04",
+        "universe_total": 5220,
+        "universe_seen_ever": 5203,
+        "universe_traded": 5196,
+        "universe_eligible_250d": 5112,
+        "excluded_not_yet_listed": 17,
+        "excluded_suspended_or_missing": 7,
+        "excluded_warmup_lt_250d": 84
+      },
+      {
+        "date": "2026-08-05",
+        "universe_total": 5220,
+        "universe_seen_ever": 5203,
+        "universe_traded": 5198,
+        "universe_eligible_250d": 5114,
+        "excluded_not_yet_listed": 17,
+        "excluded_suspended_or_missing": 5,
+        "excluded_warmup_lt_250d": 84
+      },
+      {
+        "date": "2026-08-06",
+        "universe_total": 5220,
+        "universe_seen_ever": 5204,
+        "universe_traded": 5199,
+        "universe_eligible_250d": 5114,
+        "excluded_not_yet_listed": 16,
+        "excluded_suspended_or_missing": 5,
+        "excluded_warmup_lt_250d": 85
+      },
+      {
+        "date": "2026-08-07",
+        "universe_total": 5220,
+        "universe_seen_ever": 5205,
+        "universe_traded": 5201,
+        "universe_eligible_250d": 5115,
+        "excluded_not_yet_listed": 15,
+        "excluded_suspended_or_missing": 4,
+        "excluded_warmup_lt_250d": 86
+      },
+      {
+        "date": "2026-08-10",
+        "universe_total": 5220,
+        "universe_seen_ever": 5205,
+        "universe_traded": 5204,
+        "universe_eligible_250d": 5119,
+        "excluded_not_yet_listed": 15,
+        "excluded_suspended_or_missing": 1,
+        "excluded_warmup_lt_250d": 85
+      },
+      {
+        "date": "2026-08-11",
+        "universe_total": 5220,
+        "universe_seen_ever": 5207,
+        "universe_traded": 5204,
+        "universe_eligible_250d": 5119,
+        "excluded_not_yet_listed": 13,
+        "excluded_suspended_or_missing": 3,
+        "excluded_warmup_lt_250d": 85
+      },
+      {
+        "date": "2026-08-12",
+        "universe_total": 5220,
+        "universe_seen_ever": 5207,
+        "universe_traded": 5203,
+        "universe_eligible_250d": 5119,
+        "excluded_not_yet_listed": 13,
+        "excluded_suspended_or_missing": 4,
+        "excluded_warmup_lt_250d": 84
+      },
+      {
+        "date": "2026-08-13",
+        "universe_total": 5220,
+        "universe_seen_ever": 5207,
+        "universe_traded": 5204,
+        "universe_eligible_250d": 5121,
+        "excluded_not_yet_listed": 13,
+        "excluded_suspended_or_missing": 3,
+        "excluded_warmup_lt_250d": 83
+      },
+      {
+        "date": "2026-08-14",
+        "universe_total": 5220,
+        "universe_seen_ever": 5207,
+        "universe_traded": 5204,
+        "universe_eligible_250d": 5121,
+        "excluded_not_yet_listed": 13,
+        "excluded_suspended_or_missing": 3,
+        "excluded_warmup_lt_250d": 83
+      },
+      {
+        "date": "2026-08-17",
+        "universe_total": 5220,
+        "universe_seen_ever": 5207,
+        "universe_traded": 5202,
+        "universe_eligible_250d": 5120,
+        "excluded_not_yet_listed": 13,
+        "excluded_suspended_or_missing": 5,
+        "excluded_warmup_lt_250d": 82
+      },
+      {
+        "date": "2026-08-18",
+        "universe_total": 5220,
+        "universe_seen_ever": 5208,
+        "universe_traded": 5203,
+        "universe_eligible_250d": 5120,
+        "excluded_not_yet_listed": 12,
+        "excluded_suspended_or_missing": 5,
+        "excluded_warmup_lt_250d": 83
+      },
+      {
+        "date": "2026-08-19",
+        "universe_total": 5220,
+        "universe_seen_ever": 5209,
+        "universe_traded": 5203,
+        "universe_eligible_250d": 5120,
+        "excluded_not_yet_listed": 11,
+        "excluded_suspended_or_missing": 6,
+        "excluded_warmup_lt_250d": 83
+      },
+      {
+        "date": "2026-08-20",
+        "universe_total": 5220,
+        "universe_seen_ever": 5210,
+        "universe_traded": 5203,
+        "universe_eligible_250d": 5119,
+        "excluded_not_yet_listed": 10,
+        "excluded_suspended_or_missing": 7,
+        "excluded_warmup_lt_250d": 84
+      },
+      {
+        "date": "2026-08-21",
+        "universe_total": 5220,
+        "universe_seen_ever": 5210,
+        "universe_traded": 5204,
+        "universe_eligible_250d": 5121,
+        "excluded_not_yet_listed": 10,
+        "excluded_suspended_or_missing": 6,
+        "excluded_warmup_lt_250d": 83
+      },
+      {
+        "date": "2026-08-24",
+        "universe_total": 5220,
+        "universe_seen_ever": 5210,
+        "universe_traded": 5206,
+        "universe_eligible_250d": 5123,
+        "excluded_not_yet_listed": 10,
+        "excluded_suspended_or_missing": 4,
+        "excluded_warmup_lt_250d": 83
+      },
+      {
+        "date": "2026-08-25",
+        "universe_total": 5220,
+        "universe_seen_ever": 5211,
+        "universe_traded": 5207,
+        "universe_eligible_250d": 5123,
+        "excluded_not_yet_listed": 9,
+        "excluded_suspended_or_missing": 4,
+        "excluded_warmup_lt_250d": 84
+      },
+      {
+        "date": "2026-08-26",
+        "universe_total": 5220,
+        "universe_seen_ever": 5211,
+        "universe_traded": 5208,
+        "universe_eligible_250d": 5124,
+        "excluded_not_yet_listed": 9,
+        "excluded_suspended_or_missing": 3,
+        "excluded_warmup_lt_250d": 84
+      },
+      {
+        "date": "2026-08-27",
+        "universe_total": 5220,
+        "universe_seen_ever": 5211,
+        "universe_traded": 5208,
+        "universe_eligible_250d": 5124,
+        "excluded_not_yet_listed": 9,
+        "excluded_suspended_or_missing": 3,
+        "excluded_warmup_lt_250d": 84
+      },
+      {
+        "date": "2026-08-28",
+        "universe_total": 5220,
+        "universe_seen_ever": 5211,
+        "universe_traded": 5207,
+        "universe_eligible_250d": 5123,
+        "excluded_not_yet_listed": 9,
+        "excluded_suspended_or_missing": 4,
+        "excluded_warmup_lt_250d": 84
+      },
+      {
+        "date": "2026-08-31",
+        "universe_total": 5220,
+        "universe_seen_ever": 5211,
+        "universe_traded": 5205,
+        "universe_eligible_250d": 5121,
+        "excluded_not_yet_listed": 9,
+        "excluded_suspended_or_missing": 6,
+        "excluded_warmup_lt_250d": 84
+      },
+      {
+        "date": "2026-09-01",
+        "universe_total": 5220,
+        "universe_seen_ever": 5213,
+        "universe_traded": 5206,
+        "universe_eligible_250d": 5120,
+        "excluded_not_yet_listed": 7,
+        "excluded_suspended_or_missing": 7,
+        "excluded_warmup_lt_250d": 86
+      },
+      {
+        "date": "2026-09-02",
+        "universe_total": 5220,
+        "universe_seen_ever": 5214,
+        "universe_traded": 5207,
+        "universe_eligible_250d": 5120,
+        "excluded_not_yet_listed": 6,
+        "excluded_suspended_or_missing": 7,
+        "excluded_warmup_lt_250d": 87
+      },
+      {
+        "date": "2026-09-03",
+        "universe_total": 5220,
+        "universe_seen_ever": 5214,
+        "universe_traded": 5208,
+        "universe_eligible_250d": 5121,
+        "excluded_not_yet_listed": 6,
+        "excluded_suspended_or_missing": 6,
+        "excluded_warmup_lt_250d": 87
+      },
+      {
+        "date": "2026-09-04",
+        "universe_total": 5220,
+        "universe_seen_ever": 5214,
+        "universe_traded": 5206,
+        "universe_eligible_250d": 5119,
+        "excluded_not_yet_listed": 6,
+        "excluded_suspended_or_missing": 8,
+        "excluded_warmup_lt_250d": 87
+      },
+      {
+        "date": "2026-09-07",
+        "universe_total": 5220,
+        "universe_seen_ever": 5215,
+        "universe_traded": 5206,
+        "universe_eligible_250d": 5118,
+        "excluded_not_yet_listed": 5,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 88
+      },
+      {
+        "date": "2026-09-08",
+        "universe_total": 5220,
+        "universe_seen_ever": 5215,
+        "universe_traded": 5206,
+        "universe_eligible_250d": 5118,
+        "excluded_not_yet_listed": 5,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 88
+      },
+      {
+        "date": "2026-09-09",
+        "universe_total": 5220,
+        "universe_seen_ever": 5216,
+        "universe_traded": 5206,
+        "universe_eligible_250d": 5117,
+        "excluded_not_yet_listed": 4,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 89
+      },
+      {
+        "date": "2026-09-10",
+        "universe_total": 5220,
+        "universe_seen_ever": 5217,
+        "universe_traded": 5205,
+        "universe_eligible_250d": 5115,
+        "excluded_not_yet_listed": 3,
+        "excluded_suspended_or_missing": 12,
+        "excluded_warmup_lt_250d": 90
+      },
+      {
+        "date": "2026-09-11",
+        "universe_total": 5220,
+        "universe_seen_ever": 5218,
+        "universe_traded": 5206,
+        "universe_eligible_250d": 5115,
+        "excluded_not_yet_listed": 2,
+        "excluded_suspended_or_missing": 12,
+        "excluded_warmup_lt_250d": 91
+      },
+      {
+        "date": "2026-09-14",
+        "universe_total": 5220,
+        "universe_seen_ever": 5218,
+        "universe_traded": 5206,
+        "universe_eligible_250d": 5115,
+        "excluded_not_yet_listed": 2,
+        "excluded_suspended_or_missing": 12,
+        "excluded_warmup_lt_250d": 91
+      },
+      {
+        "date": "2026-09-15",
+        "universe_total": 5220,
+        "universe_seen_ever": 5218,
+        "universe_traded": 5204,
+        "universe_eligible_250d": 5113,
+        "excluded_not_yet_listed": 2,
+        "excluded_suspended_or_missing": 14,
+        "excluded_warmup_lt_250d": 91
+      },
+      {
+        "date": "2026-09-16",
+        "universe_total": 5220,
+        "universe_seen_ever": 5219,
+        "universe_traded": 5205,
+        "universe_eligible_250d": 5114,
+        "excluded_not_yet_listed": 1,
+        "excluded_suspended_or_missing": 14,
+        "excluded_warmup_lt_250d": 91
+      },
+      {
+        "date": "2026-09-17",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5208,
+        "universe_eligible_250d": 5116,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 12,
+        "excluded_warmup_lt_250d": 92
+      },
+      {
+        "date": "2026-09-18",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5208,
+        "universe_eligible_250d": 5116,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 12,
+        "excluded_warmup_lt_250d": 92
+      },
+      {
+        "date": "2026-09-21",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5208,
+        "universe_eligible_250d": 5117,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 12,
+        "excluded_warmup_lt_250d": 91
+      },
+      {
+        "date": "2026-09-22",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5207,
+        "universe_eligible_250d": 5116,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 13,
+        "excluded_warmup_lt_250d": 91
+      },
+      {
+        "date": "2026-09-23",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5208,
+        "universe_eligible_250d": 5117,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 12,
+        "excluded_warmup_lt_250d": 91
+      },
+      {
+        "date": "2026-09-24",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5208,
+        "universe_eligible_250d": 5117,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 12,
+        "excluded_warmup_lt_250d": 91
+      },
+      {
+        "date": "2026-09-28",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5208,
+        "universe_eligible_250d": 5117,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 12,
+        "excluded_warmup_lt_250d": 91
+      },
+      {
+        "date": "2026-09-29",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5208,
+        "universe_eligible_250d": 5117,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 12,
+        "excluded_warmup_lt_250d": 91
+      },
+      {
+        "date": "2026-09-30",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5209,
+        "universe_eligible_250d": 5118,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 11,
+        "excluded_warmup_lt_250d": 91
+      },
+      {
+        "date": "2026-10-08",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5205,
+        "universe_eligible_250d": 5114,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 15,
+        "excluded_warmup_lt_250d": 91
+      },
+      {
+        "date": "2026-10-09",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5206,
+        "universe_eligible_250d": 5115,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 14,
+        "excluded_warmup_lt_250d": 91
+      },
+      {
+        "date": "2026-10-12",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5208,
+        "universe_eligible_250d": 5118,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 12,
+        "excluded_warmup_lt_250d": 90
+      },
+      {
+        "date": "2026-10-13",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5207,
+        "universe_eligible_250d": 5117,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 13,
+        "excluded_warmup_lt_250d": 90
+      },
+      {
+        "date": "2026-10-14",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5209,
+        "universe_eligible_250d": 5121,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 11,
+        "excluded_warmup_lt_250d": 88
+      },
+      {
+        "date": "2026-10-15",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5209,
+        "universe_eligible_250d": 5122,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 11,
+        "excluded_warmup_lt_250d": 87
+      },
+      {
+        "date": "2026-10-16",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5210,
+        "universe_eligible_250d": 5123,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 87
+      },
+      {
+        "date": "2026-10-19",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5207,
+        "universe_eligible_250d": 5121,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 13,
+        "excluded_warmup_lt_250d": 86
+      },
+      {
+        "date": "2026-10-20",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5211,
+        "universe_eligible_250d": 5125,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 86
+      },
+      {
+        "date": "2026-10-21",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5210,
+        "universe_eligible_250d": 5124,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 86
+      },
+      {
+        "date": "2026-10-22",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5211,
+        "universe_eligible_250d": 5125,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 86
+      },
+      {
+        "date": "2026-10-23",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5212,
+        "universe_eligible_250d": 5126,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 8,
+        "excluded_warmup_lt_250d": 86
+      },
+      {
+        "date": "2026-10-26",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5210,
+        "universe_eligible_250d": 5124,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 86
+      },
+      {
+        "date": "2026-10-27",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5210,
+        "universe_eligible_250d": 5124,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 86
+      },
+      {
+        "date": "2026-10-28",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5210,
+        "universe_eligible_250d": 5125,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 85
+      },
+      {
+        "date": "2026-10-29",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5209,
+        "universe_eligible_250d": 5124,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 11,
+        "excluded_warmup_lt_250d": 85
+      },
+      {
+        "date": "2026-10-30",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5210,
+        "universe_eligible_250d": 5125,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 85
+      },
+      {
+        "date": "2026-11-02",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5210,
+        "universe_eligible_250d": 5127,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 83
+      },
+      {
+        "date": "2026-11-03",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5208,
+        "universe_eligible_250d": 5125,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 12,
+        "excluded_warmup_lt_250d": 83
+      },
+      {
+        "date": "2026-11-04",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5210,
+        "universe_eligible_250d": 5128,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 82
+      },
+      {
+        "date": "2026-11-05",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5209,
+        "universe_eligible_250d": 5127,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 11,
+        "excluded_warmup_lt_250d": 82
+      },
+      {
+        "date": "2026-11-06",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5210,
+        "universe_eligible_250d": 5131,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 79
+      },
+      {
+        "date": "2026-11-09",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5210,
+        "universe_eligible_250d": 5131,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 79
+      },
+      {
+        "date": "2026-11-10",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5209,
+        "universe_eligible_250d": 5130,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 11,
+        "excluded_warmup_lt_250d": 79
+      },
+      {
+        "date": "2026-11-11",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5210,
+        "universe_eligible_250d": 5131,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 79
+      },
+      {
+        "date": "2026-11-12",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5209,
+        "universe_eligible_250d": 5130,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 11,
+        "excluded_warmup_lt_250d": 79
+      },
+      {
+        "date": "2026-11-13",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5207,
+        "universe_eligible_250d": 5128,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 13,
+        "excluded_warmup_lt_250d": 79
+      },
+      {
+        "date": "2026-11-16",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5208,
+        "universe_eligible_250d": 5130,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 12,
+        "excluded_warmup_lt_250d": 78
+      },
+      {
+        "date": "2026-11-17",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5208,
+        "universe_eligible_250d": 5131,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 12,
+        "excluded_warmup_lt_250d": 77
+      },
+      {
+        "date": "2026-11-18",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5208,
+        "universe_eligible_250d": 5132,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 12,
+        "excluded_warmup_lt_250d": 76
+      },
+      {
+        "date": "2026-11-19",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5208,
+        "universe_eligible_250d": 5132,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 12,
+        "excluded_warmup_lt_250d": 76
+      },
+      {
+        "date": "2026-11-20",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5207,
+        "universe_eligible_250d": 5131,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 13,
+        "excluded_warmup_lt_250d": 76
+      },
+      {
+        "date": "2026-11-23",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5204,
+        "universe_eligible_250d": 5128,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 16,
+        "excluded_warmup_lt_250d": 76
+      },
+      {
+        "date": "2026-11-24",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5210,
+        "universe_eligible_250d": 5134,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 76
+      },
+      {
+        "date": "2026-11-25",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5207,
+        "universe_eligible_250d": 5131,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 13,
+        "excluded_warmup_lt_250d": 76
+      },
+      {
+        "date": "2026-11-26",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5212,
+        "universe_eligible_250d": 5136,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 8,
+        "excluded_warmup_lt_250d": 76
+      },
+      {
+        "date": "2026-11-27",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5210,
+        "universe_eligible_250d": 5136,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 74
+      },
+      {
+        "date": "2026-11-30",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5212,
+        "universe_eligible_250d": 5138,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 8,
+        "excluded_warmup_lt_250d": 74
+      },
+      {
+        "date": "2026-12-01",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5207,
+        "universe_eligible_250d": 5133,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 13,
+        "excluded_warmup_lt_250d": 74
+      },
+      {
+        "date": "2026-12-02",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5208,
+        "universe_eligible_250d": 5134,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 12,
+        "excluded_warmup_lt_250d": 74
+      },
+      {
+        "date": "2026-12-03",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5208,
+        "universe_eligible_250d": 5134,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 12,
+        "excluded_warmup_lt_250d": 74
+      },
+      {
+        "date": "2026-12-04",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5210,
+        "universe_eligible_250d": 5137,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 73
+      },
+      {
+        "date": "2026-12-07",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5211,
+        "universe_eligible_250d": 5138,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 73
+      },
+      {
+        "date": "2026-12-08",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5210,
+        "universe_eligible_250d": 5137,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 10,
+        "excluded_warmup_lt_250d": 73
+      },
+      {
+        "date": "2026-12-09",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5211,
+        "universe_eligible_250d": 5138,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 73
+      },
+      {
+        "date": "2026-12-10",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5211,
+        "universe_eligible_250d": 5138,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 9,
+        "excluded_warmup_lt_250d": 73
+      },
+      {
+        "date": "2026-12-11",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5209,
+        "universe_eligible_250d": 5136,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 11,
+        "excluded_warmup_lt_250d": 73
+      },
+      {
+        "date": "2026-12-14",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5208,
+        "universe_eligible_250d": 5136,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 12,
+        "excluded_warmup_lt_250d": 72
+      },
+      {
+        "date": "2026-12-15",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5208,
+        "universe_eligible_250d": 5136,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 12,
+        "excluded_warmup_lt_250d": 72
+      },
+      {
+        "date": "2026-12-16",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5206,
+        "universe_eligible_250d": 5135,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 14,
+        "excluded_warmup_lt_250d": 71
+      },
+      {
+        "date": "2026-12-17",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5207,
+        "universe_eligible_250d": 5136,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 13,
+        "excluded_warmup_lt_250d": 71
+      },
+      {
+        "date": "2026-12-18",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5207,
+        "universe_eligible_250d": 5136,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 13,
+        "excluded_warmup_lt_250d": 71
+      },
+      {
+        "date": "2026-12-21",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5204,
+        "universe_eligible_250d": 5134,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 16,
+        "excluded_warmup_lt_250d": 70
+      },
+      {
+        "date": "2026-12-22",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5204,
+        "universe_eligible_250d": 5134,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 16,
+        "excluded_warmup_lt_250d": 70
+      },
+      {
+        "date": "2026-12-23",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5203,
+        "universe_eligible_250d": 5133,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 17,
+        "excluded_warmup_lt_250d": 70
+      },
+      {
+        "date": "2026-12-24",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 5201,
+        "universe_eligible_250d": 5131,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 19,
+        "excluded_warmup_lt_250d": 70
+      },
+      {
+        "date": "2026-12-25",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 3888,
+        "universe_eligible_250d": 3822,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 1332,
+        "excluded_warmup_lt_250d": 66
+      }
+    ],
+    "summary": {
+      "first_day": {
+        "date": "2025-06-03",
+        "universe_total": 5220,
+        "universe_seen_ever": 5091,
+        "universe_traded": 5091,
+        "universe_eligible_250d": 0,
+        "excluded_not_yet_listed": 129,
+        "excluded_suspended_or_missing": 0,
+        "excluded_warmup_lt_250d": 5091
+      },
+      "last_day": {
+        "date": "2026-12-25",
+        "universe_total": 5220,
+        "universe_seen_ever": 5220,
+        "universe_traded": 3888,
+        "universe_eligible_250d": 3822,
+        "excluded_not_yet_listed": 0,
+        "excluded_suspended_or_missing": 1332,
+        "excluded_warmup_lt_250d": 66
+      },
+      "stocks_first_seen_after_window_start": 129,
+      "stocks_never_seen": 0,
+      "stocks_missing_on_last_day": 16,
+      "min_traded": 3888,
+      "max_traded": 5212,
+      "min_eligible_250d": 0,
+      "max_eligible_250d": 5138
+    },
+    "source_check": {
+      "listing_date_field_present": false,
+      "delisting_date_field_present": false,
+      "historical_st_status_present": false,
+      "historical_board_status_present": false,
+      "delisted_stocks_in_codes": "无法判定（codes 为当前在市股票列表）",
+      "pre_listing_backfill_guard": "valid = ~isnan(arr[:,t,3]) 保证上市前不纳入；无未来上市数据回填"
+    }
+  },
+  "adjustment": {
+    "price_roles_in_source": {
+      "signal_price": "arr.npy = 腾讯 qfq 前复权 OHLC（radar_update.py:kline, radar_ind_v2.py:80, radar_v90_stats.py:719）",
+      "execution_price": "raw_close.npy = 未复权收盘（radar_update_v2.py:173-203），仅用于涨跌停判定；组合回测实际用 qfq open 成交",
+      "adjusted_price": "arr.npy qfq，连续价格，相邻日收益率在无除权日等于未复权；除权日 qfq 已消除跳空",
+      "total_return_price": "未接入（qfq 不等同于含现金分红再投资的严格总收益口径）"
+    },
+    "source_label_bug": "radar_ind_v2.py:980 写 '腾讯财经K线（未复权收盘 + 有效成交额）' 与源码不符；主指标用前复权，仅涨跌停/成交额用未复权",
+    "stocks_with_factor_jump_gt_0_5pct": 2856,
+    "total_factor_jump_events": 6365,
+    "sample_stocks": 25,
+    "samples": [
+      {
+        "code": "sh603165",
+        "n_factor_jumps": 39,
+        "first_jump": "2025-06-24",
+        "jumps": [
+          {
+            "date": "2025-06-24",
+            "factor_change_pct": 0.641
+          },
+          {
+            "date": "2025-07-07",
+            "factor_change_pct": 0.64
+          },
+          {
+            "date": "2025-07-21",
+            "factor_change_pct": 2.658
+          },
+          {
+            "date": "2025-07-23",
+            "factor_change_pct": 0.549
+          },
+          {
+            "date": "2025-08-27",
+            "factor_change_pct": 0.929
+          }
+        ],
+        "qfq": {
+          "close": 11.31,
+          "ma20": 11.105,
+          "ma250": 12.957,
+          "hhv250": 18.09,
+          "r126_pct": -12.461,
+          "ret20_pct": 5.504,
+          "near250_pct": 62.521
+        },
+        "raw": {
+          "close": 11.31,
+          "ma20": 11.105,
+          "ma250": 13.934,
+          "hhv250": 19.79,
+          "r126_pct": -16.346,
+          "ret20_pct": 5.504,
+          "near250_pct": 57.15
+        }
+      },
+      {
+        "code": "sz300176",
+        "n_factor_jumps": 38,
+        "first_jump": "2025-06-19",
+        "jumps": [
+          {
+            "date": "2025-06-19",
+            "factor_change_pct": 0.523
+          },
+          {
+            "date": "2025-06-24",
+            "factor_change_pct": 0.697
+          },
+          {
+            "date": "2025-08-26",
+            "factor_change_pct": 0.616
+          },
+          {
+            "date": "2025-08-27",
+            "factor_change_pct": 0.752
+          },
+          {
+            "date": "2025-09-17",
+            "factor_change_pct": 0.584
+          }
+        ],
+        "qfq": {
+          "close": 3.14,
+          "ma20": 3.401,
+          "ma250": null,
+          "hhv250": null,
+          "r126_pct": -32.035,
+          "ret20_pct": -7.375,
+          "near250_pct": null
+        },
+        "raw": {
+          "close": null,
+          "ma20": null,
+          "ma250": null,
+          "hhv250": null,
+          "r126_pct": null,
+          "ret20_pct": null,
+          "near250_pct": null
+        }
+      },
+      {
+        "code": "sz000703",
+        "n_factor_jumps": 30,
+        "first_jump": "2025-06-20",
+        "jumps": [
+          {
+            "date": "2025-06-20",
+            "factor_change_pct": 0.836
+          },
+          {
+            "date": "2025-07-31",
+            "factor_change_pct": 0.539
+          },
+          {
+            "date": "2025-08-15",
+            "factor_change_pct": 0.532
+          },
+          {
+            "date": "2025-08-20",
+            "factor_change_pct": 0.505
+          },
+          {
+            "date": "2025-09-08",
+            "factor_change_pct": 0.649
+          }
+        ],
+        "qfq": {
+          "close": 10.9,
+          "ma20": 11.169,
+          "ma250": 13.069,
+          "hhv250": 19.98,
+          "r126_pct": -21.976,
+          "ret20_pct": -4.887,
+          "near250_pct": 54.555
+        },
+        "raw": {
+          "close": 10.9,
+          "ma20": 11.169,
+          "ma250": 13.695,
+          "hhv250": 20.8,
+          "r126_pct": -26.302,
+          "ret20_pct": -4.887,
+          "near250_pct": 52.404
+        }
+      },
+      {
+        "code": "sh603929",
+        "n_factor_jumps": 22,
+        "first_jump": "2025-06-12",
+        "jumps": [
+          {
+            "date": "2025-06-12",
+            "factor_change_pct": 1.21
+          },
+          {
+            "date": "2025-06-25",
+            "factor_change_pct": 1.509
+          },
+          {
+            "date": "2025-06-30",
+            "factor_change_pct": 0.842
+          },
+          {
+            "date": "2025-07-03",
+            "factor_change_pct": 0.555
+          },
+          {
+            "date": "2025-07-07",
+            "factor_change_pct": 0.551
+          }
+        ],
+        "qfq": {
+          "close": 72.49,
+          "ma20": 86.218,
+          "ma250": 149.161,
+          "hhv250": 274.55,
+          "r126_pct": -68.514,
+          "ret20_pct": -12.155,
+          "near250_pct": 26.403
+        },
+        "raw": {
+          "close": 72.49,
+          "ma20": 86.218,
+          "ma250": 151.003,
+          "hhv250": 276.2,
+          "r126_pct": -68.738,
+          "ret20_pct": -12.155,
+          "near250_pct": 26.245
+        }
+      },
+      {
+        "code": "sh600329",
+        "n_factor_jumps": 15,
+        "first_jump": "2025-07-04",
+        "jumps": [
+          {
+            "date": "2025-07-04",
+            "factor_change_pct": 3.825
+          },
+          {
+            "date": "2025-07-15",
+            "factor_change_pct": 0.905
+          },
+          {
+            "date": "2025-07-30",
+            "factor_change_pct": 0.589
+          },
+          {
+            "date": "2025-08-01",
+            "factor_change_pct": 0.599
+          },
+          {
+            "date": "2025-08-04",
+            "factor_change_pct": 0.835
+          }
+        ],
+        "qfq": {
+          "close": 38.1,
+          "ma20": 38.657,
+          "ma250": 38.557,
+          "hhv250": 42.97,
+          "r126_pct": 7.053,
+          "ret20_pct": 1.088,
+          "near250_pct": 88.667
+        },
+        "raw": {
+          "close": 38.1,
+          "ma20": 38.657,
+          "ma250": 40.213,
+          "hhv250": 47.76,
+          "r126_pct": 0.448,
+          "ret20_pct": 1.088,
+          "near250_pct": 79.774
+        }
+      },
+      {
+        "code": "sz002763",
+        "n_factor_jumps": 15,
+        "first_jump": "2025-06-06",
+        "jumps": [
+          {
+            "date": "2025-06-06",
+            "factor_change_pct": 0.871
+          },
+          {
+            "date": "2025-06-13",
+            "factor_change_pct": 0.525
+          },
+          {
+            "date": "2025-08-27",
+            "factor_change_pct": 0.631
+          },
+          {
+            "date": "2025-09-01",
+            "factor_change_pct": 0.61
+          },
+          {
+            "date": "2025-09-24",
+            "factor_change_pct": 4.817
+          }
+        ],
+        "qfq": {
+          "close": 6.92,
+          "ma20": 6.933,
+          "ma250": 7.26,
+          "hhv250": 9.15,
+          "r126_pct": -5.205,
+          "ret20_pct": 1.765,
+          "near250_pct": 75.628
+        },
+        "raw": {
+          "close": 6.92,
+          "ma20": 6.933,
+          "ma250": 7.567,
+          "hhv250": 9.95,
+          "r126_pct": -5.205,
+          "ret20_pct": 1.765,
+          "near250_pct": 69.548
+        }
+      },
+      {
+        "code": "sh603167",
+        "n_factor_jumps": 12,
+        "first_jump": "2025-06-04",
+        "jumps": [
+          {
+            "date": "2025-06-04",
+            "factor_change_pct": 0.974
+          },
+          {
+            "date": "2025-06-05",
+            "factor_change_pct": 0.683
+          },
+          {
+            "date": "2025-06-12",
+            "factor_change_pct": 0.747
+          },
+          {
+            "date": "2025-06-17",
+            "factor_change_pct": 0.583
+          },
+          {
+            "date": "2025-06-19",
+            "factor_change_pct": 0.979
+          }
+        ],
+        "qfq": {
+          "close": 7.72,
+          "ma20": 7.735,
+          "ma250": 8.489,
+          "hhv250": 9.45,
+          "r126_pct": -8.531,
+          "ret20_pct": 1.18,
+          "near250_pct": 81.693
+        },
+        "raw": {
+          "close": 7.72,
+          "ma20": 7.735,
+          "ma250": 8.776,
+          "hhv250": 9.95,
+          "r126_pct": -13.647,
+          "ret20_pct": 1.18,
+          "near250_pct": 77.588
+        }
+      },
+      {
+        "code": "sh603444",
+        "n_factor_jumps": 10,
+        "first_jump": "2025-06-30",
+        "jumps": [
+          {
+            "date": "2025-06-30",
+            "factor_change_pct": 1.094
+          },
+          {
+            "date": "2025-07-01",
+            "factor_change_pct": 0.626
+          },
+          {
+            "date": "2025-07-21",
+            "factor_change_pct": 0.642
+          },
+          {
+            "date": "2025-08-20",
+            "factor_change_pct": 0.758
+          },
+          {
+            "date": "2025-09-19",
+            "factor_change_pct": 1.237
+          }
+        ],
+        "qfq": {
+          "close": 337.5,
+          "ma20": 328.539,
+          "ma250": 364.485,
+          "hhv250": 463.07,
+          "r126_pct": 4.019,
+          "ret20_pct": 4.603,
+          "near250_pct": 72.883
+        },
+        "raw": {
+          "close": 337.5,
+          "ma20": 328.539,
+          "ma250": 374.89,
+          "hhv250": 480.0,
+          "r126_pct": 0.921,
+          "ret20_pct": 4.603,
+          "near250_pct": 70.312
+        }
+      },
+      {
+        "code": "sz301207",
+        "n_factor_jumps": 10,
+        "first_jump": "2025-06-17",
+        "jumps": [
+          {
+            "date": "2025-06-17",
+            "factor_change_pct": 1.308
+          },
+          {
+            "date": "2025-07-24",
+            "factor_change_pct": 0.563
+          },
+          {
+            "date": "2025-10-17",
+            "factor_change_pct": 0.759
+          },
+          {
+            "date": "2025-10-21",
+            "factor_change_pct": 0.655
+          },
+          {
+            "date": "2025-10-27",
+            "factor_change_pct": 2.852
+          }
+        ],
+        "qfq": {
+          "close": 12.54,
+          "ma20": 13.171,
+          "ma250": 17.607,
+          "hhv250": 25.26,
+          "r126_pct": -24.458,
+          "ret20_pct": -4.202,
+          "near250_pct": 49.644
+        },
+        "raw": {
+          "close": null,
+          "ma20": null,
+          "ma250": null,
+          "hhv250": null,
+          "r126_pct": null,
+          "ret20_pct": null,
+          "near250_pct": null
+        }
+      },
+      {
+        "code": "sh600219",
+        "n_factor_jumps": 9,
+        "first_jump": "2025-07-21",
+        "jumps": [
+          {
+            "date": "2025-07-21",
+            "factor_change_pct": 0.553
+          },
+          {
+            "date": "2025-09-25",
+            "factor_change_pct": 1.022
+          },
+          {
+            "date": "2025-10-29",
+            "factor_change_pct": 0.953
+          },
+          {
+            "date": "2025-11-06",
+            "factor_change_pct": 0.835
+          },
+          {
+            "date": "2025-12-05",
+            "factor_change_pct": 0.68
+          }
+        ],
+        "qfq": {
+          "close": 4.16,
+          "ma20": 4.2,
+          "ma250": 5.129,
+          "hhv250": 8.02,
+          "r126_pct": -5.023,
+          "ret20_pct": -1.422,
+          "near250_pct": 51.87
+        },
+        "raw": {
+          "close": 4.16,
+          "ma20": 4.2,
+          "ma250": 5.197,
+          "hhv250": 8.16,
+          "r126_pct": -5.023,
+          "ret20_pct": -1.422,
+          "near250_pct": 50.98
+        }
+      },
+      {
+        "code": "sh600382",
+        "n_factor_jumps": 9,
+        "first_jump": "2025-06-06",
+        "jumps": [
+          {
+            "date": "2025-06-06",
+            "factor_change_pct": 0.544
+          },
+          {
+            "date": "2025-07-11",
+            "factor_change_pct": 1.67
+          },
+          {
+            "date": "2025-10-10",
+            "factor_change_pct": 0.603
+          },
+          {
+            "date": "2025-10-13",
+            "factor_change_pct": 0.551
+          },
+          {
+            "date": "2025-10-17",
+            "factor_change_pct": 0.555
+          }
+        ],
+        "qfq": {
+          "close": 4.27,
+          "ma20": 4.567,
+          "ma250": 6.97,
+          "hhv250": 9.94,
+          "r126_pct": -41.427,
+          "ret20_pct": -5.947,
+          "near250_pct": 42.958
+        },
+        "raw": {
+          "close": 4.27,
+          "ma20": 4.57,
+          "ma250": 7.07,
+          "hhv250": 10.14,
+          "r126_pct": -41.427,
+          "ret20_pct": -7.375,
+          "near250_pct": 42.11
+        }
+      },
+      {
+        "code": "sh600475",
+        "n_factor_jumps": 9,
+        "first_jump": "2025-06-17",
+        "jumps": [
+          {
+            "date": "2025-06-17",
+            "factor_change_pct": 0.641
+          },
+          {
+            "date": "2025-07-03",
+            "factor_change_pct": 0.647
+          },
+          {
+            "date": "2025-07-04",
+            "factor_change_pct": 0.583
+          },
+          {
+            "date": "2025-07-07",
+            "factor_change_pct": 0.529
+          },
+          {
+            "date": "2025-07-16",
+            "factor_change_pct": 2.304
+          }
+        ],
+        "qfq": {
+          "close": 10.12,
+          "ma20": 10.795,
+          "ma250": 15.892,
+          "hhv250": 24.3,
+          "r126_pct": -31.852,
+          "ret20_pct": -3.527,
+          "near250_pct": 41.646
+        },
+        "raw": {
+          "close": 10.12,
+          "ma20": 10.795,
+          "ma250": 16.016,
+          "hhv250": 24.55,
+          "r126_pct": -31.852,
+          "ret20_pct": -3.527,
+          "near250_pct": 41.222
+        }
+      },
+      {
+        "code": "sh601339",
+        "n_factor_jumps": 9,
+        "first_jump": "2025-07-03",
+        "jumps": [
+          {
+            "date": "2025-07-03",
+            "factor_change_pct": 1.258
+          },
+          {
+            "date": "2025-07-04",
+            "factor_change_pct": 0.552
+          },
+          {
+            "date": "2025-07-14",
+            "factor_change_pct": 0.542
+          },
+          {
+            "date": "2025-08-28",
+            "factor_change_pct": 2.795
+          },
+          {
+            "date": "2025-10-31",
+            "factor_change_pct": 0.521
+          }
+        ],
+        "qfq": {
+          "close": 7.76,
+          "ma20": 7.484,
+          "ma250": 7.106,
+          "hhv250": 9.01,
+          "r126_pct": 13.95,
+          "ret20_pct": 15.994,
+          "near250_pct": 86.127
+        },
+        "raw": {
+          "close": 7.76,
+          "ma20": 7.544,
+          "ma250": 7.352,
+          "hhv250": 9.44,
+          "r126_pct": 11.016,
+          "ret20_pct": 15.994,
+          "near250_pct": 82.203
+        }
+      },
+      {
+        "code": "sh603365",
+        "n_factor_jumps": 9,
+        "first_jump": "2025-06-04",
+        "jumps": [
+          {
+            "date": "2025-06-04",
+            "factor_change_pct": 0.574
+          },
+          {
+            "date": "2025-06-05",
+            "factor_change_pct": 0.828
+          },
+          {
+            "date": "2025-06-13",
+            "factor_change_pct": 0.547
+          },
+          {
+            "date": "2025-06-25",
+            "factor_change_pct": 4.734
+          },
+          {
+            "date": "2025-10-15",
+            "factor_change_pct": 0.535
+          }
+        ],
+        "qfq": {
+          "close": 16.89,
+          "ma20": 16.378,
+          "ma250": 17.973,
+          "hhv250": 22.06,
+          "r126_pct": 3.114,
+          "ret20_pct": 9.889,
+          "near250_pct": 76.564
+        },
+        "raw": {
+          "close": 16.89,
+          "ma20": 16.378,
+          "ma250": 18.375,
+          "hhv250": 22.85,
+          "r126_pct": 3.114,
+          "ret20_pct": 9.889,
+          "near250_pct": 73.917
+        }
+      },
+      {
+        "code": "sh603508",
+        "n_factor_jumps": 9,
+        "first_jump": "2025-06-06",
+        "jumps": [
+          {
+            "date": "2025-06-06",
+            "factor_change_pct": 0.682
+          },
+          {
+            "date": "2025-06-12",
+            "factor_change_pct": 4.791
+          },
+          {
+            "date": "2025-07-07",
+            "factor_change_pct": 0.56
+          },
+          {
+            "date": "2025-08-06",
+            "factor_change_pct": 0.876
+          },
+          {
+            "date": "2025-09-01",
+            "factor_change_pct": 0.676
+          }
+        ],
+        "qfq": {
+          "close": 21.63,
+          "ma20": 20.079,
+          "ma250": null,
+          "hhv250": null,
+          "r126_pct": 0.046,
+          "ret20_pct": 11.61,
+          "near250_pct": null
+        },
+        "raw": {
+          "close": 21.63,
+          "ma20": 20.271,
+          "ma250": null,
+          "hhv250": null,
+          "r126_pct": 0.046,
+          "ret20_pct": 11.61,
+          "near250_pct": null
+        }
+      },
+      {
+        "code": "sz002555",
+        "n_factor_jumps": 9,
+        "first_jump": "2025-07-14",
+        "jumps": [
+          {
+            "date": "2025-07-14",
+            "factor_change_pct": 0.657
+          },
+          {
+            "date": "2025-08-26",
+            "factor_change_pct": 0.615
+          },
+          {
+            "date": "2025-09-04",
+            "factor_change_pct": 1.115
+          },
+          {
+            "date": "2025-11-06",
+            "factor_change_pct": 0.835
+          },
+          {
+            "date": "2026-05-22",
+            "factor_change_pct": 1.955
+          }
+        ],
+        "qfq": {
+          "close": 14.63,
+          "ma20": 14.405,
+          "ma250": 19.612,
+          "hhv250": 29.23,
+          "r126_pct": -19.216,
+          "ret20_pct": 3.173,
+          "near250_pct": 50.051
+        },
+        "raw": {
+          "close": 14.63,
+          "ma20": 14.405,
+          "ma250": 19.939,
+          "hhv250": 29.94,
+          "r126_pct": -19.66,
+          "ret20_pct": 3.173,
+          "near250_pct": 48.864
+        }
+      },
+      {
+        "code": "sz300770",
+        "n_factor_jumps": 9,
+        "first_jump": "2025-06-06",
+        "jumps": [
+          {
+            "date": "2025-06-06",
+            "factor_change_pct": 1.864
+          },
+          {
+            "date": "2025-08-27",
+            "factor_change_pct": 0.676
+          },
+          {
+            "date": "2025-10-24",
+            "factor_change_pct": 2.238
+          },
+          {
+            "date": "2025-12-31",
+            "factor_change_pct": 2.567
+          },
+          {
+            "date": "2026-05-22",
+            "factor_change_pct": 1.92
+          }
+        ],
+        "qfq": {
+          "close": 39.42,
+          "ma20": 39.109,
+          "ma250": 37.974,
+          "hhv250": 49.06,
+          "r126_pct": 15.398,
+          "ret20_pct": 0.613,
+          "near250_pct": 80.351
+        },
+        "raw": {
+          "close": null,
+          "ma20": null,
+          "ma250": null,
+          "hhv250": null,
+          "r126_pct": null,
+          "ret20_pct": null,
+          "near250_pct": null
+        }
+      },
+      {
+        "code": "sh600742",
+        "n_factor_jumps": 8,
+        "first_jump": "2025-06-27",
+        "jumps": [
+          {
+            "date": "2025-06-27",
+            "factor_change_pct": 2.656
+          },
+          {
+            "date": "2025-10-14",
+            "factor_change_pct": 2.845
+          },
+          {
+            "date": "2026-01-23",
+            "factor_change_pct": 1.4
+          },
+          {
+            "date": "2026-05-29",
+            "factor_change_pct": 1.236
+          },
+          {
+            "date": "2026-09-11",
+            "factor_change_pct": 1.987
+          }
+        ],
+        "qfq": {
+          "close": 7.2,
+          "ma20": 7.043,
+          "ma250": 8.449,
+          "hhv250": 10.93,
+          "r126_pct": -4.382,
+          "ret20_pct": 6.195,
+          "near250_pct": 65.874
+        },
+        "raw": {
+          "close": 7.2,
+          "ma20": 7.088,
+          "ma250": 8.518,
+          "hhv250": 11.03,
+          "r126_pct": -4.382,
+          "ret20_pct": 4.651,
+          "near250_pct": 65.277
+        }
+      },
+      {
+        "code": "sh603998",
+        "n_factor_jumps": 8,
+        "first_jump": "2025-06-09",
+        "jumps": [
+          {
+            "date": "2025-06-09",
+            "factor_change_pct": 2.367
+          },
+          {
+            "date": "2025-08-20",
+            "factor_change_pct": 0.544
+          },
+          {
+            "date": "2025-09-18",
+            "factor_change_pct": 1.304
+          },
+          {
+            "date": "2026-01-16",
+            "factor_change_pct": 1.239
+          },
+          {
+            "date": "2026-05-29",
+            "factor_change_pct": 1.563
+          }
+        ],
+        "qfq": {
+          "close": 11.57,
+          "ma20": 11.192,
+          "ma250": 10.477,
+          "hhv250": 12.33,
+          "r126_pct": 24.946,
+          "ret20_pct": 9.564,
+          "near250_pct": 93.836
+        },
+        "raw": {
+          "close": 11.57,
+          "ma20": 11.192,
+          "ma250": 10.702,
+          "hhv250": 12.68,
+          "r126_pct": 22.304,
+          "ret20_pct": 9.564,
+          "near250_pct": 91.246
+        }
+      },
+      {
+        "code": "sz000672",
+        "n_factor_jumps": 8,
+        "first_jump": "2025-07-21",
+        "jumps": [
+          {
+            "date": "2025-07-21",
+            "factor_change_pct": 0.725
+          },
+          {
+            "date": "2025-07-22",
+            "factor_change_pct": 0.65
+          },
+          {
+            "date": "2025-07-23",
+            "factor_change_pct": 0.661
+          },
+          {
+            "date": "2025-09-24",
+            "factor_change_pct": 0.703
+          },
+          {
+            "date": "2025-09-30",
+            "factor_change_pct": 0.609
+          }
+        ],
+        "qfq": {
+          "close": 12.05,
+          "ma20": 12.312,
+          "ma250": 14.215,
+          "hhv250": 23.53,
+          "r126_pct": -43.692,
+          "ret20_pct": -3.523,
+          "near250_pct": 51.211
+        },
+        "raw": {
+          "close": 12.05,
+          "ma20": 12.312,
+          "ma250": 14.525,
+          "hhv250": 23.68,
+          "r126_pct": -44.084,
+          "ret20_pct": -3.523,
+          "near250_pct": 50.887
+        }
+      },
+      {
+        "code": "sz002170",
+        "n_factor_jumps": 8,
+        "first_jump": "2025-07-01",
+        "jumps": [
+          {
+            "date": "2025-07-01",
+            "factor_change_pct": 0.563
+          },
+          {
+            "date": "2025-07-04",
+            "factor_change_pct": 2.535
+          },
+          {
+            "date": "2025-09-08",
+            "factor_change_pct": 0.584
+          },
+          {
+            "date": "2025-10-28",
+            "factor_change_pct": 1.532
+          },
+          {
+            "date": "2025-11-06",
+            "factor_change_pct": 0.666
+          }
+        ],
+        "qfq": {
+          "close": 10.22,
+          "ma20": 9.807,
+          "ma250": 11.366,
+          "hhv250": 14.11,
+          "r126_pct": -10.82,
+          "ret20_pct": 7.579,
+          "near250_pct": 72.431
+        },
+        "raw": {
+          "close": 10.22,
+          "ma20": 9.807,
+          "ma250": 11.731,
+          "hhv250": 14.88,
+          "r126_pct": -12.35,
+          "ret20_pct": 7.579,
+          "near250_pct": 68.683
+        }
+      },
+      {
+        "code": "sz002532",
+        "n_factor_jumps": 8,
+        "first_jump": "2025-06-09",
+        "jumps": [
+          {
+            "date": "2025-06-09",
+            "factor_change_pct": 0.709
+          },
+          {
+            "date": "2025-07-21",
+            "factor_change_pct": 0.755
+          },
+          {
+            "date": "2025-10-30",
+            "factor_change_pct": 1.463
+          },
+          {
+            "date": "2026-02-11",
+            "factor_change_pct": 0.583
+          },
+          {
+            "date": "2026-05-15",
+            "factor_change_pct": 1.338
+          }
+        ],
+        "qfq": {
+          "close": 9.92,
+          "ma20": 10.135,
+          "ma250": 13.971,
+          "hhv250": 20.08,
+          "r126_pct": -14.409,
+          "ret20_pct": -1.097,
+          "near250_pct": 49.402
+        },
+        "raw": {
+          "close": 9.92,
+          "ma20": 10.135,
+          "ma250": 14.289,
+          "hhv250": 20.72,
+          "r126_pct": -16.569,
+          "ret20_pct": -1.097,
+          "near250_pct": 47.876
+        }
+      },
+      {
+        "code": "sh600211",
+        "n_factor_jumps": 7,
+        "first_jump": "2025-07-21",
+        "jumps": [
+          {
+            "date": "2025-07-21",
+            "factor_change_pct": 0.589
+          },
+          {
+            "date": "2025-08-04",
+            "factor_change_pct": 0.67
+          },
+          {
+            "date": "2025-08-12",
+            "factor_change_pct": 0.642
+          },
+          {
+            "date": "2025-08-28",
+            "factor_change_pct": 0.567
+          },
+          {
+            "date": "2025-09-01",
+            "factor_change_pct": 2.102
+          }
+        ],
+        "qfq": {
+          "close": 36.86,
+          "ma20": 36.705,
+          "ma250": 38.374,
+          "hhv250": 43.2,
+          "r126_pct": 1.264,
+          "ret20_pct": 4.567,
+          "near250_pct": 85.324
+        },
+        "raw": {
+          "close": 36.86,
+          "ma20": 36.705,
+          "ma250": 39.548,
+          "hhv250": 45.2,
+          "r126_pct": -1.785,
+          "ret20_pct": 4.567,
+          "near250_pct": 81.549
+        }
+      },
+      {
+        "code": "sh601216",
+        "n_factor_jumps": 7,
+        "first_jump": "2025-06-06",
+        "jumps": [
+          {
+            "date": "2025-06-06",
+            "factor_change_pct": 2.845
+          },
+          {
+            "date": "2025-09-09",
+            "factor_change_pct": 0.518
+          },
+          {
+            "date": "2026-01-06",
+            "factor_change_pct": 0.736
+          },
+          {
+            "date": "2026-01-14",
+            "factor_change_pct": 0.731
+          },
+          {
+            "date": "2026-01-19",
+            "factor_change_pct": 0.617
+          }
+        ],
+        "qfq": {
+          "close": 5.04,
+          "ma20": 4.922,
+          "ma250": 4.868,
+          "hhv250": 6.3,
+          "r126_pct": 12.0,
+          "ret20_pct": 5.0,
+          "near250_pct": 80.0
+        },
+        "raw": {
+          "close": 5.04,
+          "ma20": 4.922,
+          "ma250": 5.07,
+          "hhv250": 6.68,
+          "r126_pct": 3.279,
+          "ret20_pct": 5.0,
+          "near250_pct": 75.449
+        }
+      },
+      {
+        "code": "sz002867",
+        "n_factor_jumps": 7,
+        "first_jump": "2025-06-05",
+        "jumps": [
+          {
+            "date": "2025-06-05",
+            "factor_change_pct": 1.114
+          },
+          {
+            "date": "2025-06-11",
+            "factor_change_pct": 4.85
+          },
+          {
+            "date": "2025-11-11",
+            "factor_change_pct": 1.907
+          },
+          {
+            "date": "2026-04-29",
+            "factor_change_pct": 0.515
+          },
+          {
+            "date": "2026-07-17",
+            "factor_change_pct": 5.381
+          }
+        ],
+        "qfq": {
+          "close": 13.15,
+          "ma20": 12.424,
+          "ma250": 11.578,
+          "hhv250": 13.52,
+          "r126_pct": 19.328,
+          "ret20_pct": 22.897,
+          "near250_pct": 97.263
+        },
+        "raw": {
+          "close": 13.15,
+          "ma20": 12.424,
+          "ma250": 11.949,
+          "hhv250": 14.04,
+          "r126_pct": 12.682,
+          "ret20_pct": 22.897,
+          "near250_pct": 93.661
+        }
+      }
+    ],
+    "cross_section_return_diff_pct": {
+      "ret20_mean_abs_diff": 0.02,
+      "ret20_max_abs_diff": 5.428,
+      "ret126_mean_abs_diff": 0.6554,
+      "ret126_max_abs_diff": 42.963,
+      "qfq_factor_at_last_day_min": 1.0,
+      "qfq_factor_at_last_day_max": 1.0
+    },
+    "conclusion": "历史 MA/HHV250/RS/组合收益使用前复权价，未直接被未复权除权跳空污染；但成交价用 qfq open 而非真实未复权价、未含分红再投资，且前复权因子随未来公司行为重算，仍需标记为 CORPORATE_ACTION_TOTAL_RETURN_NOT_RESOLVED。"
+  }
+}
