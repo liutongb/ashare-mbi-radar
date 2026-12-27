@@ -1,0 +1,3483 @@
+{
+  "as_of": "2026-12-25",
+  "universe": {
+    "poolTotal": 5220,
+    "poolEff": 5204,
+    "boards": {
+      "沪市主板": 1702,
+      "科创板": 617,
+      "深市主板": 1494,
+      "创业板": 1407
+    },
+    "st": 201,
+    "bj": 0,
+    "missing": 16,
+    "eff": {
+      "ma5": 5197,
+      "ma20": 5186,
+      "ma50": 5155,
+      "ma120": 5054,
+      "ma250": 4717
+    },
+    "src": "腾讯财经K线（未复权收盘 + 有效成交额）",
+    "asOf": "2026-12-25",
+    "generatedAt": "2026/12/25 16:03:35",
+    "note": "均线类指标分母=当日有交易且窗口内有效K线数≥窗口长度的股票数；AD/McClellan/UDVR 分母=当日上涨+下跌股票；新高新低/RS80 按各自有效样本。"
+  },
+  "v90": {
+    "versionInfo": {
+      "programVersion": "v93",
+      "reportVersion": "v90(5)",
+      "metricSpecVersion": "v93.1",
+      "dataAsOf": "2026-12-25",
+      "dataGeneratedAt": "2026/12/25 16:03:35",
+      "generatedAt": "2026-12-27 21:38:29",
+      "localStockDays": 384,
+      "featureTagsNote": "页面内 v91 / v92 / v93 标签为功能引入版本溯源，不代表当前程序版本；当前程序版本统一为 v93，对应报告 v90(5)、指标口径 v93.1。",
+      "changelog": [
+        "v93 P0-1：RS四象限数量N(只)与比例P(%)分列 + 四项程序断言",
+        "v93 P0-2：强势股组合有效样本审计（Rolling/Non-overlap/Event Cluster Bootstrap/年度/Regime/成本/NAV/MDD）",
+        "v93 P0-3：Risk Safety 仓位边界测试与覆盖率/状态/回退比例披露",
+        "v93 P0-4：Swing Timing × 低点共振三模块解耦 + 连续确认天数与滞回",
+        "v93 P1-1：背离可靠性 BH FDR + 时间区块 Bootstrap + 事件聚类",
+        "v93 P1-2：广度修复质量连续天数/首次满足/最近失效/5与20日变化",
+        "v93 P1-3：程序/报告/指标口径版本与数据生成时间统一"
+      ]
+    },
+    "tunable": {
+      "trend": {
+        "ma50": [
+          20,
+          30,
+          45,
+          60
+        ],
+        "ma120": [
+          15,
+          25,
+          40,
+          55
+        ],
+        "ma250": [
+          15,
+          25,
+          40,
+          55
+        ],
+        "stage2": [
+          3,
+          8,
+          16,
+          26
+        ]
+      },
+      "breadth": {
+        "ma20": [
+          25,
+          40,
+          55,
+          70
+        ],
+        "ma50": [
+          20,
+          32,
+          45,
+          58
+        ]
+      },
+      "momentum": {
+        "bm20_pos": 0,
+        "ba_pos": 0,
+        "mo_pos": 0,
+        "ma20_chg_pos": 0
+      },
+      "risk": {
+        "vol21": [
+          4,
+          9,
+          15,
+          22
+        ],
+        "dt": [
+          10,
+          25,
+          50,
+          80
+        ],
+        "ztr": [
+          35,
+          45,
+          55,
+          65
+        ]
+      },
+      "risk_safety": true,
+      "states": {
+        "bull_trend": 2.5,
+        "bull_breadth": 2.5,
+        "bull_mom": 2.5,
+        "narrow_trend": 2.0,
+        "narrow_breadth": 2.5,
+        "narrow_mom": 2.0,
+        "bear_trend": 1.5,
+        "bear_breadth": 1.5,
+        "recovery_trend": 2.5,
+        "recovery_breadth": 1.5,
+        "recovery_mom": 2.0
+      },
+      "window": [
+        5,
+        20,
+        60
+      ],
+      "cooldown": 10,
+      "dedupMinGap": 20,
+      "portfolio": {
+        "holds": [
+          5,
+          20,
+          60
+        ],
+        "cost": 0.0,
+        "maxN": 300,
+        "costScenarios": {
+          "optimistic": 0.0005,
+          "base": 0.001,
+          "conservative": 0.002
+        }
+      },
+      "thrust": {
+        "oversold_ma50": 20,
+        "oversold_nl20_pct": 50,
+        "recovery_ma5": 45,
+        "recovery_ma5_gain": 15,
+        "recovery_nl20_drop": 25,
+        "confirmed_ma50_gain": 5,
+        "confirmed_ad_cross": true,
+        "confirmed_mo_pos": true
+      }
+    },
+    "regime": {
+      "current": {
+        "trend": 0.5,
+        "breadth": 0.25,
+        "momentum": 2.0,
+        "riskSafety": 1.67,
+        "risk": 2.33,
+        "state": "Bear / Deterioration",
+        "asOf": "2026-12-25",
+        "stale": false
+      },
+      "states": [
+        "Narrow Leadership",
+        "Bull Expansion",
+        "Bull Expansion",
+        "Bull Expansion",
+        "Bull Expansion",
+        "Bull Expansion",
+        "Narrow Leadership",
+        "Narrow Leadership",
+        "Narrow Leadership",
+        "Bull Expansion",
+        "Narrow Leadership",
+        "Narrow Leadership",
+        "Narrow Leadership",
+        "Narrow Leadership",
+        "Narrow Leadership",
+        "Narrow Leadership",
+        "Narrow Leadership",
+        "Narrow Leadership",
+        "Narrow Leadership",
+        "Narrow Leadership",
+        "Narrow Leadership",
+        "Narrow Leadership",
+        "Neutral",
+        "Neutral",
+        "Narrow Leadership",
+        "Neutral",
+        "Neutral",
+        "Neutral",
+        "Neutral",
+        "Neutral",
+        "Neutral",
+        "Bear / Deterioration",
+        "Bear / Deterioration",
+        "Bear / Deterioration",
+        "Bear / Deterioration",
+        "Bear / Deterioration",
+        "Bear / Deterioration",
+        "Neutral",
+        "Neutral",
+        "Bear / Deterioration"
+      ],
+      "labels": [
+        "Bull Expansion",
+        "Narrow Leadership",
+        "Bear / Deterioration",
+        "Early Recovery",
+        "Neutral"
+      ],
+      "components": {
+        "Trend": [
+          {
+            "k": "ma50",
+            "t": "MA50占比",
+            "v": 22.08,
+            "th": [
+              "...",
+              "...",
+              "...",
+              "..."
+            ],
+            "unit": "%"
+          },
+          {
+            "k": "ma120",
+            "t": "MA120占比",
+            "v": 16.68,
+            "th": [
+              "...",
+              "...",
+              "...",
+              "..."
+            ],
+            "unit": "%"
+          },
+          {
+            "k": "ma250",
+            "t": "MA250占比",
+            "v": 11.43,
+            "th": [
+              "...",
+              "...",
+              "...",
+              "..."
+            ],
+            "unit": "%"
+          },
+          {
+            "k": "stage2",
+            "t": "Stage2占比",
+            "v": 1.88,
+            "th": [
+              "...",
+              "...",
+              "...",
+              "..."
+            ],
+            "unit": "%"
+          }
+        ],
+        "Breadth": [
+          {
+            "k": "ad",
+            "t": "AD≥ADMA20",
+            "v": 0,
+            "th": [
+              "..."
+            ],
+            "unit": "0/4"
+          },
+          {
+            "k": "ma20",
+            "t": "MA20占比",
+            "v": 23.02,
+            "th": [
+              "...",
+              "...",
+              "...",
+              "..."
+            ],
+            "unit": "%"
+          },
+          {
+            "k": "ma50",
+            "t": "MA50占比",
+            "v": 22.08,
+            "th": [
+              "...",
+              "...",
+              "...",
+              "..."
+            ],
+            "unit": "%"
+          },
+          {
+            "k": "nh_nl",
+            "t": "NH20>NL20",
+            "v": 0,
+            "th": [
+              "..."
+            ],
+            "unit": "0/4"
+          }
+        ],
+        "Momentum": [
+          {
+            "k": "bm20",
+            "t": "BM20>0",
+            "v": 8.45,
+            "th": [
+              "..."
+            ],
+            "unit": ""
+          },
+          {
+            "k": "ba",
+            "t": "BA>0",
+            "v": -10.76,
+            "th": [
+              "..."
+            ],
+            "unit": ""
+          },
+          {
+            "k": "mo",
+            "t": "MO>0",
+            "v": -184.89,
+            "th": [
+              "..."
+            ],
+            "unit": ""
+          },
+          {
+            "k": "ma20chg",
+            "t": "MA20 20日升",
+            "v": 4,
+            "th": [
+              "..."
+            ],
+            "unit": "0/4"
+          }
+        ],
+        "RiskSafety": [
+          {
+            "k": "vol21",
+            "t": "21日波动率",
+            "v": 5.54,
+            "th": [
+              "...",
+              "...",
+              "...",
+              "..."
+            ],
+            "unit": "%",
+            "inv": true
+          },
+          {
+            "k": "dt",
+            "t": "跌停家数",
+            "v": 116.0,
+            "th": [
+              "...",
+              "...",
+              "...",
+              "..."
+            ],
+            "unit": "只",
+            "inv": true
+          },
+          {
+            "k": "ztr",
+            "t": "涨停打开率",
+            "v": 48.3,
+            "th": [
+              "...",
+              "...",
+              "...",
+              "..."
+            ],
+            "unit": "%",
+            "inv": true
+          }
+        ]
+      }
+    },
+    "stats": {
+      "window": [
+        5,
+        20,
+        60
+      ],
+      "cooldown": 10,
+      "dedupMinGap": 20,
+      "regime": {
+        "5": {
+          "base": 0.01,
+          "states": {
+            "Bull Expansion": {
+              "n": "...",
+              "mean": "...",
+              "med": "...",
+              "win": "...",
+              "pl": "...",
+              "mae": "...",
+              "mfe": "...",
+              "mdd": "...",
+              "excess": "...",
+              "best": "...",
+              "worst": "...",
+              "conf": "...",
+              "sampleGrade": "...",
+              "lastDate": "...",
+              "lastHit": "...",
+              "overlapSensitivity": "..."
+            },
+            "Narrow Leadership": {
+              "n": "...",
+              "mean": "...",
+              "med": "...",
+              "win": "...",
+              "pl": "...",
+              "mae": "...",
+              "mfe": "...",
+              "mdd": "...",
+              "excess": "...",
+              "best": "...",
+              "worst": "...",
+              "conf": "...",
+              "sampleGrade": "...",
+              "lastDate": "...",
+              "lastHit": "...",
+              "overlapSensitivity": "..."
+            },
+            "Bear / Deterioration": {
+              "n": "...",
+              "mean": "...",
+              "med": "...",
+              "win": "...",
+              "pl": "...",
+              "mae": "...",
+              "mfe": "...",
+              "mdd": "...",
+              "excess": "...",
+              "best": "...",
+              "worst": "...",
+              "conf": "...",
+              "sampleGrade": "...",
+              "lastDate": "...",
+              "lastHit": "...",
+              "overlapSensitivity": "..."
+            },
+            "Early Recovery": {
+              "n": "...",
+              "mean": "...",
+              "med": "...",
+              "win": "...",
+              "pl": "...",
+              "mae": "...",
+              "mfe": "...",
+              "mdd": "...",
+              "excess": "...",
+              "best": "...",
+              "worst": "...",
+              "conf": "...",
+              "sampleGrade": "...",
+              "lastDate": "...",
+              "lastHit": "...",
+              "overlapSensitivity": "..."
+            },
+            "Neutral": {
+              "n": "...",
+              "mean": "...",
+              "med": "...",
+              "win": "...",
+              "pl": "...",
+              "mae": "...",
+              "mfe": "...",
+              "mdd": "...",
+              "excess": "...",
+              "best": "...",
+              "worst": "...",
+              "conf": "...",
+              "sampleGrade": "...",
+              "lastDate": "...",
+              "lastHit": "...",
+              "overlapSensitivity": "..."
+            }
+          }
+        },
+        "20": {
+          "base": 0.02,
+          "states": {
+            "Bull Expansion": {
+              "n": "...",
+              "mean": "...",
+              "med": "...",
+              "win": "...",
+              "pl": "...",
+              "mae": "...",
+              "mfe": "...",
+              "mdd": "...",
+              "excess": "...",
+              "best": "...",
+              "worst": "...",
+              "conf": "...",
+              "sampleGrade": "...",
+              "lastDate": "...",
+              "lastHit": "...",
+              "overlapSensitivity": "..."
+            },
+            "Narrow Leadership": {
+              "n": "...",
+              "mean": "...",
+              "med": "...",
+              "win": "...",
+              "pl": "...",
+              "mae": "...",
+              "mfe": "...",
+              "mdd": "...",
+              "excess": "...",
+              "best": "...",
+              "worst": "...",
+              "conf": "...",
+              "sampleGrade": "...",
+              "lastDate": "...",
+              "lastHit": "...",
+              "overlapSensitivity": "..."
+            },
+            "Bear / Deterioration": {
+              "n": "...",
+              "mean": "...",
+              "med": "...",
+              "win": "...",
+              "pl": "...",
+              "mae": "...",
+              "mfe": "...",
+              "mdd": "...",
+              "excess": "...",
+              "best": "...",
+              "worst": "...",
+              "conf": "...",
+              "sampleGrade": "...",
+              "lastDate": "...",
+              "lastHit": "...",
+              "overlapSensitivity": "..."
+            },
+            "Early Recovery": {
+              "n": "...",
+              "mean": "...",
+              "med": "...",
+              "win": "...",
+              "pl": "...",
+              "mae": "...",
+              "mfe": "...",
+              "mdd": "...",
+              "excess": "...",
+              "best": "...",
+              "worst": "...",
+              "conf": "...",
+              "sampleGrade": "...",
+              "lastDate": "...",
+              "lastHit": "...",
+              "overlapSensitivity": "..."
+            },
+            "Neutral": {
+              "n": "...",
+              "mean": "...",
+              "med": "...",
+              "win": "...",
+              "pl": "...",
+              "mae": "...",
+              "mfe": "...",
+              "mdd": "...",
+              "excess": "...",
+              "best": "...",
+              "worst": "...",
+              "conf": "...",
+              "sampleGrade": "...",
+              "lastDate": "...",
+              "lastHit": "...",
+              "overlapSensitivity": "..."
+            }
+          }
+        },
+        "60": {
+          "base": 0.39,
+          "states": {
+            "Bull Expansion": {
+              "n": "...",
+              "mean": "...",
+              "med": "...",
+              "win": "...",
+              "pl": "...",
+              "mae": "...",
+              "mfe": "...",
+              "mdd": "...",
+              "excess": "...",
+              "best": "...",
+              "worst": "...",
+              "conf": "...",
+              "sampleGrade": "...",
+              "lastDate": "...",
+              "lastHit": "...",
+              "overlapSensitivity": "..."
+            },
+            "Narrow Leadership": {
+              "n": "...",
+              "mean": "...",
+              "med": "...",
+              "win": "...",
+              "pl": "...",
+              "mae": "...",
+              "mfe": "...",
+              "mdd": "...",
+              "excess": "...",
+              "best": "...",
+              "worst": "...",
+              "conf": "...",
+              "sampleGrade": "...",
+              "lastDate": "...",
+              "lastHit": "...",
+              "overlapSensitivity": "..."
+            },
+            "Bear / Deterioration": {
+              "n": "...",
+              "mean": "...",
+              "med": "...",
+              "win": "...",
+              "pl": "...",
+              "mae": "...",
+              "mfe": "...",
+              "mdd": "...",
+              "excess": "...",
+              "best": "...",
+              "worst": "...",
+              "conf": "...",
+              "sampleGrade": "...",
+              "lastDate": "...",
+              "lastHit": "...",
+              "overlapSensitivity": "..."
+            },
+            "Early Recovery": {
+              "n": "...",
+              "mean": "...",
+              "med": "...",
+              "win": "...",
+              "pl": "...",
+              "mae": "...",
+              "mfe": "...",
+              "mdd": "...",
+              "excess": "...",
+              "best": "...",
+              "worst": "...",
+              "conf": "...",
+              "sampleGrade": "...",
+              "lastDate": "...",
+              "lastHit": "...",
+              "overlapSensitivity": "..."
+            },
+            "Neutral": {
+              "n": "...",
+              "mean": "...",
+              "med": "...",
+              "win": "...",
+              "pl": "...",
+              "mae": "...",
+              "mfe": "...",
+              "mdd": "...",
+              "excess": "...",
+              "best": "...",
+              "worst": "...",
+              "conf": "...",
+              "sampleGrade": "...",
+              "lastDate": "...",
+              "lastHit": "...",
+              "overlapSensitivity": "..."
+            }
+          }
+        }
+      },
+      "thrust": {
+        "5": {
+          "base": 0.01
+        },
+        "20": {
+          "base": 0.02
+        },
+        "60": {
+          "base": 0.39
+        }
+      }
+    },
+    "thrust": {
+      "current": {
+        "phase": "Oversold",
+        "start": 2820,
+        "startDate": "2026-12-24",
+        "asOf": "2026-12-25",
+        "days": 2,
+        "o": {
+          "ma50Low": false,
+          "nlHigh": true,
+          "ma250Low": true
+        },
+        "r": {
+          "ma20Up": false,
+          "ma5Up": false,
+          "nlDown": false,
+          "bmUp": true,
+          "adUp": false
+        },
+        "c": {
+          "adCross": false,
+          "moPos": false,
+          "ma50Up": true,
+          "ma20Up": false,
+          "nh20Up": true,
+          "rsUp": false
+        },
+        "nO": 2,
+        "nR": 1,
+        "nC": 2,
+        "nlPct": 80.4,
+        "incomplete": false,
+        "resonanceActive": true,
+        "resonanceState": "ResonanceActive",
+        "resonanceClearStreak": 0,
+        "resonanceTrigger": true,
+        "resonanceClear": false,
+        "swingRecoveryActive": false,
+        "confirmedThrustActive": false,
+        "recStreak": 0,
+        "confStreak": 0,
+        "failStreak": 0,
+        "daysInPhase": 2,
+        "hysteresisDays": 2
+      },
+      "means": {
+        "oversold": 2.62,
+        "recovery": 0.64,
+        "confirmed": 1.31
+      },
+      "decoupled": {
+        "resonance": {
+          "state": "ResonanceActive",
+          "active": true,
+          "meaning": "风险预警条件是否成立；解除仅代表风险预警不再成立，不等于 Swing Recovery",
+          "enter": "MA5<25 且 MA50<25 且 BTI<40",
+          "exit": "MA5>25 或 MA50>25 或 BTI≥40 连续 2 日"
+        },
+        "swingRecovery": {
+          "active": false,
+          "meaning": "短期广度修复条件满足（需在 Resonance 框架之外独立判定）",
+          "enter": "rec ≥2/5 连续 2 日（滞回）",
+          "exit": "连续 2 日不满足 rec 或重新极弱"
+        },
+        "confirmedThrust": {
+          "active": false,
+          "meaning": "中短期广度与趋势条件共同满足",
+          "enter": "confirmed ≥4/6 连续 2 日（滞回）",
+          "exit": "连续 2 日不满足 confirmed"
+        },
+        "rule": "Resonance解除 ≠ Swing Recovery ≠ Confirmed Thrust；三模块独立维护状态，Swing Timing 阶段升级只由连续确认天数驱动，解除预警不自动升级进攻信号。",
+        "hysteresis": {
+          "enterDays": 2,
+          "exitDays": 2,
+          "resonanceClearDays": 2
+        }
+      },
+      "transitionCount": 26,
+      "transitionLog": [
+        {
+          "date": "2026-06-12",
+          "from": "Normal",
+          "to": "Oversold",
+          "recStreak": 1,
+          "confStreak": 0,
+          "resonanceActive": true
+        },
+        {
+          "date": "2026-06-15",
+          "from": "Oversold",
+          "to": "Breadth Recovery",
+          "recStreak": 2,
+          "confStreak": 0,
+          "resonanceActive": false
+        },
+        {
+          "date": "2026-06-17",
+          "from": "Breadth Recovery",
+          "to": "Oversold",
+          "recStreak": 0,
+          "confStreak": 0,
+          "resonanceActive": false
+        },
+        {
+          "date": "2026-07-02",
+          "from": "Oversold",
+          "to": "Breadth Recovery",
+          "recStreak": 2,
+          "confStreak": 0,
+          "resonanceActive": false
+        },
+        {
+          "date": "2026-07-08",
+          "from": "Breadth Recovery",
+          "to": "Oversold",
+          "recStreak": 0,
+          "confStreak": 0,
+          "resonanceActive": true
+        },
+        {
+          "date": "2026-07-28",
+          "from": "Oversold",
+          "to": "Breadth Recovery",
+          "recStreak": 2,
+          "confStreak": 0,
+          "resonanceActive": false
+        },
+        {
+          "date": "2026-07-30",
+          "from": "Breadth Recovery",
+          "to": "Oversold",
+          "recStreak": 4,
+          "confStreak": 0,
+          "resonanceActive": false
+        },
+        {
+          "date": "2026-07-31",
+          "from": "Oversold",
+          "to": "Breadth Recovery",
+          "recStreak": 5,
+          "confStreak": 1,
+          "resonanceActive": false
+        },
+        {
+          "date": "2026-08-03",
+          "from": "Breadth Recovery",
+          "to": "Confirmed Thrust",
+          "recStreak": 6,
+          "confStreak": 2,
+          "resonanceActive": false
+        },
+        {
+          "date": "2026-09-03",
+          "from": "Confirmed Thrust",
+          "to": "Normal",
+          "recStreak": 0,
+          "confStreak": 0,
+          "resonanceActive": false
+        },
+        {
+          "date": "2026-09-10",
+          "from": "Normal",
+          "to": "Oversold",
+          "recStreak": 0,
+          "confStreak": 0,
+          "resonanceActive": false
+        },
+        {
+          "date": "2026-09-21",
+          "from": "Oversold",
+          "to": "Breadth Recovery",
+          "recStreak": 2,
+          "confStreak": 1,
+          "resonanceActive": false
+        },
+        {
+          "date": "2026-09-22",
+          "from": "Breadth Recovery",
+          "to": "Confirmed Thrust",
+          "recStreak": 3,
+          "confStreak": 2,
+          "resonanceActive": false
+        },
+        {
+          "date": "2026-09-24",
+          "from": "Confirmed Thrust",
+          "to": "Oversold",
+          "recStreak": 0,
+          "confStreak": 0,
+          "resonanceActive": false
+        },
+        {
+          "date": "2026-10-21",
+          "from": "Oversold",
+          "to": "Breadth Recovery",
+          "recStreak": 2,
+          "confStreak": 0,
+          "resonanceActive": false
+        },
+        {
+          "date": "2026-10-23",
+          "from": "Breadth Recovery",
+          "to": "Oversold",
+          "recStreak": 0,
+          "confStreak": 0,
+          "resonanceActive": true
+        },
+        {
+          "date": "2026-11-06",
+          "from": "Oversold",
+          "to": "Breadth Recovery",
+          "recStreak": 2,
+          "confStreak": 0,
+          "resonanceActive": false
+        },
+        {
+          "date": "2026-11-10",
+          "from": "Breadth Recovery",
+          "to": "Oversold",
+          "recStreak": 4,
+          "confStreak": 1,
+          "resonanceActive": false
+        },
+        {
+          "date": "2026-11-11",
+          "from": "Oversold",
+          "to": "Confirmed Thrust",
+          "recStreak": 5,
+          "confStreak": 2,
+          "resonanceActive": false
+        },
+        {
+          "date": "2026-11-16",
+          "from": "Confirmed Thrust",
+          "to": "Oversold",
+          "recStreak": 0,
+          "confStreak": 0,
+          "resonanceActive": true
+        },
+        {
+          "date": "2026-11-30",
+          "from": "Oversold",
+          "to": "Breadth Recovery",
+          "recStreak": 2,
+          "confStreak": 1,
+          "resonanceActive": false
+        },
+        {
+          "date": "2026-12-02",
+          "from": "Breadth Recovery",
+          "to": "Oversold",
+          "recStreak": 4,
+          "confStreak": 0,
+          "resonanceActive": false
+        },
+        {
+          "date": "2026-12-03",
+          "from": "Oversold",
+          "to": "Breadth Recovery",
+          "recStreak": 5,
+          "confStreak": 0,
+          "resonanceActive": false
+        },
+        {
+          "date": "2026-12-07",
+          "from": "Breadth Recovery",
+          "to": "Oversold",
+          "recStreak": 0,
+          "confStreak": 0,
+          "resonanceActive": false
+        },
+        {
+          "date": "2026-12-11",
+          "from": "Oversold",
+          "to": "Confirmed Thrust",
+          "recStreak": 2,
+          "confStreak": 2,
+          "resonanceActive": false
+        },
+        {
+          "date": "2026-12-24",
+          "from": "Confirmed Thrust",
+          "to": "Oversold",
+          "recStreak": 11,
+          "confStreak": 0,
+          "resonanceActive": false
+        }
+      ]
+    },
+    "leader": {
+      "rs80": 20.0,
+      "rs80Abs": 20.0,
+      "rs80New": 1.9,
+      "rs80NewInRs80": 9.5,
+      "rs80Chg5": -0.01,
+      "rs80Chg20": -0.02,
+      "rs80Pctile": 12.0,
+      "rs80RawPos": 13.44,
+      "stage2": 1.88,
+      "strong": 3.77,
+      "strongChg20": -8.61,
+      "rs80Med": 20.01,
+      "rs80AbsMed": 20.01,
+      "rs80RankMed": 20.01,
+      "stage2Med": 8.14,
+      "strongMed": 6.88,
+      "quadMature": 1.9,
+      "quadEarly": 18.1,
+      "quadSlow": 0.0,
+      "quadWeak": 80.0,
+      "quadNOk": 5104.0,
+      "quadRsHigh": 20.0,
+      "quadSt2High": 1.9,
+      "quadNMature": 97.0,
+      "quadNEarly": 924.0,
+      "quadNSlow": 0.0,
+      "quadNWeak": 4083.0,
+      "quadNRsHigh": 1021.0,
+      "quadNSt2High": 97.0,
+      "quadSum": 100.0,
+      "quadThreshold": {
+        "rs80HighAt": 20.01,
+        "stage2HighAt": 8.14,
+        "basis": "四象限为个股级条件：RS 高 = 个股 RS Rank ≥ 80（横截面排名，恒约 20% 股票）；Stage2 高 = 个股 Stage2 掩码。rs80HighAt/stage2HighAt 为「市场级占比」的历史中位数，仅用于市场 RS80% 状态对照，不是四象限阈值。",
+        "marketLevel": {
+          "rs80Med": 20.01,
+          "stage2Med": 8.14,
+          "rs80Now": 20.0,
+          "stage2Now": 1.88,
+          "rs80AboveMed": false,
+          "stage2AboveMed": false
+        }
+      },
+      "rsBasis": "rs80Abs",
+      "rsBasisNote": "RS80 Market Breadth：RS_raw=0.4R3M+0.2R6M+0.2R9M+0.2R12M，当日有效池横截面百分位排名→RS Rank≥80 的股票占比(RS80%)；Abs 为『绝对市场占比』后缀，非绝对值。",
+      "rs80Definitions": {
+        "RS_raw": "0.4×R3M + 0.2×R6M + 0.2×R9M + 0.2×R12M（前复权收盘）",
+        "RS_Rank": "当日有效池横截面百分位排名 1~100（1=最弱，100=最强）",
+        "RS80%": "#(RS Rank≥80) / #有效股票 × 100"
+      },
+      "quad": "弱势环境",
+      "note": "相对强势与趋势供给都不足，降低进攻性，等待广度修复",
+      "quadrants": {
+        "成熟强势": "RS80 高 / Stage2 高",
+        "早期领导股": "RS80 高 / Stage2 低",
+        "趋势减速": "RS80 低 / Stage2 高",
+        "弱势环境": "RS80 低 / Stage2 低"
+      },
+      "rsBreadth": 68.71,
+      "rsBreadthStrong": 60.78,
+      "rsBreadthPctile": 99.0,
+      "rsBreadthChg5": 2.58,
+      "rsBreadthChg20": 12.68,
+      "benchRet126": -31.31,
+      "posReturnBreadth": 18.55,
+      "strongLeaderBreadth": 18.55,
+      "absMomentumLeaders": 14.71,
+      "matureLeaders": 1.88,
+      "netBreadth": -72.3669,
+      "adRatio": -1641.68,
+      "adRatioMa20": -1500.25,
+      "adRatioMa60": -1310.49,
+      "adRatioCross20": 0,
+      "adRatioBreak60": 0,
+      "normMo": -3.624,
+      "normMcsi": -494.47,
+      "rsBreadthState": "扩散",
+      "windowInfo": {
+        "start": "2015-05-20",
+        "end": "2026-12-25",
+        "days": 2822,
+        "dedup": "连续同状态只记首次；间隔 ≥ max(20, 持有窗口 w) 个交易日才另起一次事件（v10：避免 w 日收益区间重叠）",
+        "cooldown": 10,
+        "dedupMinGap": 20,
+        "benchmark": "基准 = 全样本未来 w 日收益均值（深证综指收盘）",
+        "baseDef": "基准收益 = mean( idxC[t+w]/idxC[t] − 1 )",
+        "plDef": "盈亏比 = 盈利日收益合计 / |亏损日收益合计|（r>0 为盈利，r≤0 为亏损）",
+        "winDef": "胜率 = 盈利事件数 / 总事件数",
+        "confDef": "样本量等级（非统计置信度）：N<10 → 低(LOW)；10≤N<30 → 中(MID)；N≥30 → 高(HIGH，仍非统计显著性证明)",
+        "sampleGradeDef": "样本量等级只反映观测次数多少，不代表统计显著性/置信水平",
+        "excessDef": "超额 = 事件均值 − 基准均值",
+        "overlapNote": "overlapSensitivity = 旧口径（cooldown=10，收益区间可能重叠）的 N/均值/胜率，仅作敏感性对照，不作为主结论",
+        "methodology": "A) 关系研究 leaderRegimeBT：强势股供给 → 指数后 w 日收益（非策略收益）；B) 真实组合回测 strongPortfolio：个股等权买入次日开盘、持有 w 日收盘卖出"
+      },
+      "leaderRegimeBT": {
+        "method": "【关系研究 · 非策略回测】强势股供给（strong 占比）/ 市场状态 → 指数后 w 日收益；衡量的是「强势股供给增加是否预示市场未来更有机会」，而不是「买入强势股能否获利」。真实的个股组合回测见 strongPortfolio。",
+        "byState": {
+          "5": {
+            "base": 0.01,
+            "states": {
+              "Bull Expansion": "...",
+              "Narrow Leadership": "...",
+              "Bear / Deterioration": "...",
+              "Early Recovery": "...",
+              "Neutral": "..."
+            }
+          },
+          "20": {
+            "base": 0.02,
+            "states": {
+              "Bull Expansion": "...",
+              "Narrow Leadership": "...",
+              "Bear / Deterioration": "...",
+              "Early Recovery": "...",
+              "Neutral": "..."
+            }
+          },
+          "60": {
+            "base": 0.39,
+            "states": {
+              "Bull Expansion": "...",
+              "Narrow Leadership": "...",
+              "Bear / Deterioration": "...",
+              "Early Recovery": "...",
+              "Neutral": "..."
+            }
+          }
+        }
+      },
+      "strongPortfolio": {
+        "available": true,
+        "method": "个股等权组合回测：信号日 t 收盘选强势股（close/HHV250≥0.9 且上市满250日）→ 次日 t+1 开盘等权买入 → 持有 w 个交易日 → 收盘卖出；组合收益 = 个股收益等权均值（扣双边交易成本 2×cost）；基准 = 指数同区间收益；超额 = 组合 − 指数。按 Market Regime 分组给交叉表。",
+        "universe": "本地个股缓存 5220 只 / 384 个交易日（2025-06-03 ~ 2026-12-25）",
+        "holds": [
+          5,
+          20,
+          60
+        ],
+        "maxN": 300,
+        "cost": 0.0,
+        "costScenarios": {
+          "optimistic": 0.0005,
+          "base": 0.001,
+          "conservative": 0.002
+        },
+        "costScenariosNote": "单边成本：optimistic 0.05% / base 0.10% / conservative 0.20%（双边=2×cost）；另给 raw（0 成本）仅作对照。cost=0.0 的旧口径不再作为主结论。",
+        "earlyWindowNote": "v11：强势股掩码改为「上市满250日（cnt≥250）」完整预热；回测起点 2025-08-25 附近因 250 日预热未满，有效信号从 250 日预热完成后才开始（早期几无信号，属正常）。",
+        "sectorNote": "板块集中度 = 交易板块（沪市主板/深市主板/创业板/科创板/北交所），非证监会行业（本地无行业映射）；行业集中度/行业HHI 需另接行业数据，本版未做（已在 v11 说明中标注）。",
+        "byHold": {
+          "5": {
+            "n": 129,
+            "mean": -1.28,
+            "med": -0.65,
+            "win": 42.64,
+            "pl": 0.37,
+            "best": 9.94,
+            "worst": -19.87,
+            "excess": -0.07,
+            "mae": -5.84,
+            "mfe": 5.77,
+            "mdd": -33.36,
+            "navTotalRet": -24.22,
+            "mddBasis": "逐日真实持仓 NAV 路径（现金+在持市值+双边成本；每日按 1/w 净值建仓，最多 w 笔重叠持仓）",
+            "firstDate": "2026-06-11",
+            "lastDate": "2026-12-17",
+            "avgStocks": 161.6,
+            "boardConc": {
+              "沪市主板": "...",
+              "深市主板": "...",
+              "科创板": "...",
+              "创业板": "..."
+            },
+            "sampleGrade": "LOW",
+            "sampleGradeNote": "v93 P0-2：本表为 Rolling Portfolio 每日滚动建仓，相邻持仓期高度重叠；即使信号日 N>100 亦不代表独立样本量，故样本量等级统一标为 LOW（短样本研究）。",
+            "byCost": {
+              "optimistic": "...",
+              "base": "...",
+              "conservative": "...",
+              "raw": "..."
+            },
+            "sampleAudit": {
+              "nRawSignals": "...",
+              "nEvaluable": "...",
+              "nNonOverlap20": "...",
+              "nNonOverlap60": "...",
+              "effectiveIndependentN": "...",
+              "independentStep": "...",
+              "independentMean": "...",
+              "independentWin": "...",
+              "independentCi95": "...",
+              "rollingClusterCi95": "...",
+              "independentFirstDate": "...",
+              "independentLastDate": "...",
+              "byYear": "...",
+              "regimeSignalCounts": "...",
+              "costSensitivity": "...",
+              "navMdd": "...",
+              "navTotalRet": "...",
+              "sampleRegime": "...",
+              "shortSampleNote": "..."
+            }
+          },
+          "20": {
+            "n": 114,
+            "mean": -5.43,
+            "med": -1.58,
+            "win": 37.72,
+            "pl": 0.08,
+            "best": 4.08,
+            "worst": -33.68,
+            "excess": -0.31,
+            "mae": -13.38,
+            "mfe": 10.39,
+            "mdd": -31.91,
+            "navTotalRet": -27.95,
+            "mddBasis": "逐日真实持仓 NAV 路径（现金+在持市值+双边成本；每日按 1/w 净值建仓，最多 w 笔重叠持仓）",
+            "firstDate": "2026-06-11",
+            "lastDate": "2026-11-26",
+            "avgStocks": 160.1,
+            "boardConc": {
+              "沪市主板": "...",
+              "深市主板": "...",
+              "科创板": "...",
+              "创业板": "..."
+            },
+            "sampleGrade": "LOW",
+            "sampleGradeNote": "v93 P0-2：本表为 Rolling Portfolio 每日滚动建仓，相邻持仓期高度重叠；即使信号日 N>100 亦不代表独立样本量，故样本量等级统一标为 LOW（短样本研究）。",
+            "byCost": {
+              "optimistic": "...",
+              "base": "...",
+              "conservative": "...",
+              "raw": "..."
+            },
+            "sampleAudit": {
+              "nRawSignals": "...",
+              "nEvaluable": "...",
+              "nNonOverlap20": "...",
+              "nNonOverlap60": "...",
+              "effectiveIndependentN": "...",
+              "independentStep": "...",
+              "independentMean": "...",
+              "independentWin": "...",
+              "independentCi95": "...",
+              "rollingClusterCi95": "...",
+              "independentFirstDate": "...",
+              "independentLastDate": "...",
+              "byYear": "...",
+              "regimeSignalCounts": "...",
+              "costSensitivity": "...",
+              "navMdd": "...",
+              "navTotalRet": "...",
+              "sampleRegime": "...",
+              "shortSampleNote": "..."
+            }
+          },
+          "60": {
+            "n": 74,
+            "mean": -10.02,
+            "med": -9.97,
+            "win": 8.11,
+            "pl": 0.01,
+            "best": 2.43,
+            "worst": -22.3,
+            "excess": 5.47,
+            "mae": -22.9,
+            "mfe": 15.81,
+            "mdd": -14.19,
+            "navTotalRet": -11.18,
+            "mddBasis": "逐日真实持仓 NAV 路径（现金+在持市值+双边成本；每日按 1/w 净值建仓，最多 w 笔重叠持仓）",
+            "firstDate": "2026-06-11",
+            "lastDate": "2026-09-23",
+            "avgStocks": 169.1,
+            "boardConc": {
+              "沪市主板": "...",
+              "深市主板": "...",
+              "科创板": "...",
+              "创业板": "..."
+            },
+            "sampleGrade": "LOW",
+            "sampleGradeNote": "v93 P0-2：本表为 Rolling Portfolio 每日滚动建仓，相邻持仓期高度重叠；即使信号日 N>100 亦不代表独立样本量，故样本量等级统一标为 LOW（短样本研究）。",
+            "byCost": {
+              "optimistic": "...",
+              "base": "...",
+              "conservative": "...",
+              "raw": "..."
+            },
+            "sampleAudit": {
+              "nRawSignals": "...",
+              "nEvaluable": "...",
+              "nNonOverlap20": "...",
+              "nNonOverlap60": "...",
+              "effectiveIndependentN": "...",
+              "independentStep": "...",
+              "independentMean": "...",
+              "independentWin": "...",
+              "independentCi95": "...",
+              "rollingClusterCi95": "...",
+              "independentFirstDate": "...",
+              "independentLastDate": "...",
+              "byYear": "...",
+              "regimeSignalCounts": "...",
+              "costSensitivity": "...",
+              "navMdd": "...",
+              "navTotalRet": "...",
+              "sampleRegime": "...",
+              "shortSampleNote": "..."
+            }
+          }
+        },
+        "regimeCross": {
+          "5": {
+            "Bull Expansion": {
+              "n": "..."
+            },
+            "Narrow Leadership": {
+              "n": "...",
+              "mean": "...",
+              "median": "...",
+              "win": "...",
+              "pl": "...",
+              "excess": "...",
+              "mae": "...",
+              "mfe": "...",
+              "mdd": "...",
+              "mddBasis": "...",
+              "sampleGrade": "...",
+              "sampleGradeNote": "..."
+            },
+            "Bear / Deterioration": {
+              "n": "...",
+              "mean": "...",
+              "median": "...",
+              "win": "...",
+              "pl": "...",
+              "excess": "...",
+              "mae": "...",
+              "mfe": "...",
+              "mdd": "...",
+              "mddBasis": "...",
+              "sampleGrade": "...",
+              "sampleGradeNote": "..."
+            },
+            "Early Recovery": {
+              "n": "...",
+              "mean": "...",
+              "median": "...",
+              "win": "...",
+              "pl": "...",
+              "excess": "...",
+              "mae": "...",
+              "mfe": "...",
+              "mdd": "...",
+              "mddBasis": "...",
+              "sampleGrade": "...",
+              "sampleGradeNote": "..."
+            },
+            "Neutral": {
+              "n": "...",
+              "mean": "...",
+              "median": "...",
+              "win": "...",
+              "pl": "...",
+              "excess": "...",
+              "mae": "...",
+              "mfe": "...",
+              "mdd": "...",
+              "mddBasis": "...",
+              "sampleGrade": "...",
+              "sampleGradeNote": "..."
+            }
+          },
+          "20": {
+            "Bull Expansion": {
+              "n": "..."
+            },
+            "Narrow Leadership": {
+              "n": "...",
+              "mean": "...",
+              "median": "...",
+              "win": "...",
+              "pl": "...",
+              "excess": "...",
+              "mae": "...",
+              "mfe": "...",
+              "mdd": "...",
+              "mddBasis": "...",
+              "sampleGrade": "...",
+              "sampleGradeNote": "..."
+            },
+            "Bear / Deterioration": {
+              "n": "...",
+              "mean": "...",
+              "median": "...",
+              "win": "...",
+              "pl": "...",
+              "excess": "...",
+              "mae": "...",
+              "mfe": "...",
+              "mdd": "...",
+              "mddBasis": "...",
+              "sampleGrade": "...",
+              "sampleGradeNote": "..."
+            },
+            "Early Recovery": {
+              "n": "...",
+              "mean": "...",
+              "median": "...",
+              "win": "...",
+              "pl": "...",
+              "excess": "...",
+              "mae": "...",
+              "mfe": "...",
+              "mdd": "...",
+              "mddBasis": "...",
+              "sampleGrade": "...",
+              "sampleGradeNote": "..."
+            },
+            "Neutral": {
+              "n": "...",
+              "mean": "...",
+              "median": "...",
+              "win": "...",
+              "pl": "...",
+              "excess": "...",
+              "mae": "...",
+              "mfe": "...",
+              "mdd": "...",
+              "mddBasis": "...",
+              "sampleGrade": "...",
+              "sampleGradeNote": "..."
+            }
+          },
+          "60": {
+            "Bull Expansion": {
+              "n": "..."
+            },
+            "Narrow Leadership": {
+              "n": "...",
+              "mean": "...",
+              "median": "...",
+              "win": "...",
+              "pl": "...",
+              "excess": "...",
+              "mae": "...",
+              "mfe": "...",
+              "mdd": "...",
+              "mddBasis": "...",
+              "sampleGrade": "...",
+              "sampleGradeNote": "..."
+            },
+            "Bear / Deterioration": {
+              "n": "...",
+              "mean": "...",
+              "median": "...",
+              "win": "...",
+              "pl": "...",
+              "excess": "...",
+              "mae": "...",
+              "mfe": "...",
+              "mdd": "...",
+              "mddBasis": "...",
+              "sampleGrade": "...",
+              "sampleGradeNote": "..."
+            },
+            "Early Recovery": {
+              "n": "...",
+              "mean": "...",
+              "median": "...",
+              "win": "...",
+              "pl": "...",
+              "excess": "...",
+              "mae": "...",
+              "mfe": "...",
+              "mdd": "...",
+              "mddBasis": "...",
+              "sampleGrade": "...",
+              "sampleGradeNote": "..."
+            },
+            "Neutral": {
+              "n": "...",
+              "mean": "...",
+              "median": "...",
+              "win": "...",
+              "pl": "...",
+              "excess": "...",
+              "mae": "...",
+              "mfe": "...",
+              "mdd": "...",
+              "mddBasis": "...",
+              "sampleGrade": "...",
+              "sampleGradeNote": "..."
+            }
+          }
+        },
+        "nonOverlap": {
+          "5": {
+            "20": {
+              "n": "...",
+              "mean": "...",
+              "med": "...",
+              "win": "...",
+              "worst": "...",
+              "best": "..."
+            },
+            "60": {
+              "n": "...",
+              "mean": "...",
+              "med": "...",
+              "win": "...",
+              "worst": "...",
+              "best": "..."
+            }
+          },
+          "20": {
+            "20": {
+              "n": "...",
+              "mean": "...",
+              "med": "...",
+              "win": "...",
+              "worst": "...",
+              "best": "..."
+            },
+            "60": {
+              "n": "...",
+              "mean": "...",
+              "med": "...",
+              "win": "...",
+              "worst": "...",
+              "best": "..."
+            }
+          },
+          "60": {
+            "20": {
+              "n": "...",
+              "mean": "...",
+              "med": "...",
+              "win": "...",
+              "worst": "...",
+              "best": "..."
+            },
+            "60": {
+              "n": "...",
+              "mean": "...",
+              "med": "...",
+              "win": "...",
+              "worst": "...",
+              "best": "..."
+            }
+          }
+        },
+        "sampleAudit": {
+          "5": {
+            "nRawSignals": 129,
+            "nEvaluable": 129,
+            "nNonOverlap20": 7,
+            "nNonOverlap60": 3,
+            "effectiveIndependentN": 7,
+            "independentStep": 20,
+            "independentMean": -0.85,
+            "independentWin": 57.14,
+            "independentCi95": {
+              "ci95Low": "...",
+              "ci95High": "...",
+              "mean": "...",
+              "nClusters": "...",
+              "blockLen": "...",
+              "bootN": "...",
+              "seed": "...",
+              "method": "..."
+            },
+            "rollingClusterCi95": {
+              "ci95Low": "...",
+              "ci95High": "...",
+              "mean": "...",
+              "nClusters": "...",
+              "blockLen": "...",
+              "bootN": "...",
+              "seed": "...",
+              "method": "..."
+            },
+            "independentFirstDate": "2026-06-11",
+            "independentLastDate": "2026-12-07",
+            "byYear": {
+              "2026": "..."
+            },
+            "regimeSignalCounts": {
+              "Neutral": "...",
+              "Early Recovery": "...",
+              "Bear / Deterioration": "...",
+              "Narrow Leadership": "..."
+            },
+            "costSensitivity": {
+              "optimistic": "...",
+              "base": "...",
+              "conservative": "...",
+              "raw": "..."
+            },
+            "navMdd": -33.36,
+            "navTotalRet": -24.22,
+            "sampleRegime": "SHORT_SAMPLE_RESEARCH",
+            "shortSampleNote": "本地个股缓存 384 日、250 日预热后有效回测约 134 日，集中在 2026-06-11 ~ 2026-12-17；非完整牛熊周期，禁止据此认定策略长期有效或无效。"
+          },
+          "20": {
+            "nRawSignals": 114,
+            "nEvaluable": 114,
+            "nNonOverlap20": 6,
+            "nNonOverlap60": 2,
+            "effectiveIndependentN": 6,
+            "independentStep": 20,
+            "independentMean": -3.4,
+            "independentWin": 16.67,
+            "independentCi95": {
+              "ci95Low": "...",
+              "ci95High": "...",
+              "mean": "...",
+              "nClusters": "...",
+              "blockLen": "...",
+              "bootN": "...",
+              "seed": "...",
+              "method": "..."
+            },
+            "rollingClusterCi95": {
+              "ci95Low": "...",
+              "ci95High": "...",
+              "mean": "...",
+              "nClusters": "...",
+              "blockLen": "...",
+              "bootN": "...",
+              "seed": "...",
+              "method": "..."
+            },
+            "independentFirstDate": "2026-06-11",
+            "independentLastDate": "2026-11-09",
+            "byYear": {
+              "2026": "..."
+            },
+            "regimeSignalCounts": {
+              "Neutral": "...",
+              "Early Recovery": "...",
+              "Bear / Deterioration": "...",
+              "Narrow Leadership": "..."
+            },
+            "costSensitivity": {
+              "optimistic": "...",
+              "base": "...",
+              "conservative": "...",
+              "raw": "..."
+            },
+            "navMdd": -31.91,
+            "navTotalRet": -27.95,
+            "sampleRegime": "SHORT_SAMPLE_RESEARCH",
+            "shortSampleNote": "本地个股缓存 384 日、250 日预热后有效回测约 134 日，集中在 2026-06-11 ~ 2026-11-26；非完整牛熊周期，禁止据此认定策略长期有效或无效。"
+          },
+          "60": {
+            "nRawSignals": 74,
+            "nEvaluable": 74,
+            "nNonOverlap20": 4,
+            "nNonOverlap60": 2,
+            "effectiveIndependentN": 2,
+            "independentStep": 60,
+            "independentMean": -10.19,
+            "independentWin": 0.0,
+            "independentCi95": {
+              "ci95Low": "...",
+              "ci95High": "...",
+              "mean": "...",
+              "nClusters": "...",
+              "blockLen": "...",
+              "bootN": "...",
+              "seed": "...",
+              "method": "..."
+            },
+            "rollingClusterCi95": {
+              "ci95Low": "...",
+              "ci95High": "...",
+              "mean": "...",
+              "nClusters": "...",
+              "blockLen": "...",
+              "bootN": "...",
+              "seed": "...",
+              "method": "..."
+            },
+            "independentFirstDate": "2026-06-11",
+            "independentLastDate": "2026-09-04",
+            "byYear": {
+              "2026": "..."
+            },
+            "regimeSignalCounts": {
+              "Neutral": "...",
+              "Early Recovery": "...",
+              "Bear / Deterioration": "...",
+              "Narrow Leadership": "..."
+            },
+            "costSensitivity": {
+              "optimistic": "...",
+              "base": "...",
+              "conservative": "...",
+              "raw": "..."
+            },
+            "navMdd": -14.19,
+            "navTotalRet": -11.18,
+            "sampleRegime": "SHORT_SAMPLE_RESEARCH",
+            "shortSampleNote": "本地个股缓存 384 日、250 日预热后有效回测约 134 日，集中在 2026-06-11 ~ 2026-09-23；非完整牛熊周期，禁止据此认定策略长期有效或无效。"
+          }
+        },
+        "p03FixNote": "v91 P0-3：最大回撤改由「每日真实持仓市值+现金+双边成本」的逐日盯市 NAV 路径计算；入场 Regime 条件回撤取该 Regime 入场批次逐日盈亏归因的净值路径回撤，不再把重叠的 w 日信号收益直接顺序累乘（旧口径 -89%/-98% 系错误，已删除）。",
+        "v93SampleWarning": "v93 P0-2：本回测为短样本研究。本地个股缓存仅 384 个交易日，Near 250D High 需要完整 250 日预热，实际有效信号仅约 134 个交易日（半年量级），且滚动信号日高度重叠（信号日 N ≠ 独立样本 N）。不得据此认定该选股条件长期有效或长期无效；结论只适用于当前样本区间与当前市场环境。",
+        "sampleDefinitions": {
+          "nRawSignals": "原始信号日数（每日满足 Near 250D High 且可评估的日数）",
+          "nEvaluable": "可评估信号日数（有完整 t+1 开盘买入价与 t+1+w 收盘卖出价）",
+          "nNonOverlap20": "每 20 个交易日在滚动序列中取 1 笔的信号数（w=60 时仍存在持仓重叠，仅供对照）",
+          "nNonOverlap60": "每 60 个交易日在滚动序列中取 1 笔的信号数",
+          "effectiveIndependentN": "有效独立样本量 = 按间隔 max(20, w) 抽取的非重叠建仓批次数（持仓期不重叠）",
+          "clusterCI95": "Event Cluster Bootstrap 95%CI（按时间区块重采样，避免重叠信号被当作独立观测）"
+        }
+      }
+    },
+    "resonanceEvents": {
+      "method": "低点共振 = MA5占比<25 且 MA50占比<25 且 BTI<40（高点共振对称 >75/>75/>60）；基准 = 深证综指 idxC 收盘；后 w 日收益 = idxC[t+w]/idxC[t]−1。",
+      "dedup": "原始每日触发（仅计频率，不作独立样本结论） vs 独立事件（连续触发只记首次，需解除极值状态后再次触发；20日统计事件间隔≥20交易日，60日统计≥60交易日）。",
+      "signalNature": "低点共振首先是风险预警/超卖关注信号，不能仅凭历史正均值解释为有正期望的买入信号。",
+      "oldStatNote": "旧版页面 RESONANCE_STATS.lo.n=67 来自「触发间隔≥10个交易日」的旧独立事件口径，既非原始每日触发次数，也未满足 20 日收益不重叠；v91 按 ≥20/≥60 日重算，与第 12 页 Swing Timing Oversold（门控状态首次进入、间隔≥20 交易日）为不同定义，不可混用。"
+    },
+    "riskSafetyCap": {
+      "method": "逐日审计：BaseRegimeCap=RegimeCap[state_{t−1}]；FinalPositionCap=clip(BaseRegimeCap×SafetyMultiplier(safety_{t−1}),0,1)；ActualPosition=FinalPositionCap（不超配）；NAV 逐日复利 = 1+ActualPosition×r_idx−|ΔPosition|×单边成本；MaxDrawdown=min(NAV/PeakNAV−1)。全部只用 t−1 信息，无未来函数。",
+      "regimeCap": {
+        "Bull Expansion": 1.0,
+        "Early Recovery": 0.8,
+        "Narrow Leadership": 0.6,
+        "Neutral": 0.4,
+        "Bear / Deterioration": 0.2
+      },
+      "multipliers": {
+        "flat_1.00": "1.00（不联动）",
+        "linear_0.50_1.00": "0.50+0.125×s",
+        "conservative_0.25_1.00": "0.25+0.1875×s"
+      },
+      "safetyCoverage": {
+        "firstDate": "2025-06-03",
+        "lastDate": "2026-12-25",
+        "validDays": 384,
+        "totalDays": 2822,
+        "fallbackDays": 2438,
+        "coveragePct": 13.61,
+        "fallbackPct": 86.39,
+        "riskSafetyCoverageText": "RiskSafetyCoverage = 384 / 2822 = 13.6%",
+        "status": "Risk Safety有效",
+        "statusLabels": [
+          "Risk Safety有效",
+          "Risk Safety数据不足",
+          "Risk Safety回退基础仓位"
+        ],
+        "validDateRange": [
+          "2025-06-03",
+          "2026-12-25"
+        ],
+        "fallbackDateRange": [
+          "2015-05-20",
+          "2025-05-30"
+        ],
+        "note": "Risk Safety 仅覆盖 384/2822 日（13.6%）；无数据日乘数回退 1.00 = 回退基础 Regime 仓位，不代表已完成风险调整。故全样本 MDD 由 2019-01-03 决定、三档乘数完全相同；应重点看「有效子样本」统计，且边界测试已逐日验证 0≤Actual≤FinalCap≤1。"
+      },
+      "boundaryTests": {
+        "nCases": 7,
+        "nChecks": 34,
+        "allPass": true,
+        "assertions": [
+          "0 <= ActualPosition <= FinalPositionCap <= 1",
+          "FinalPositionCap = clip(BaseRegimeCap * SafetyMultiplier, 0, 1)",
+          "ActualPosition <= FinalPositionCap（不得超配）"
+        ],
+        "cases": [
+          {
+            "case": "Safety=0..4 & None × Bull",
+            "n": 6,
+            "allPass": true
+          },
+          {
+            "case": "Safety=0..4 & None × Bear",
+            "n": 6,
+            "allPass": true
+          },
+          {
+            "case": "Regime 缺失（未知/None）× Safety 有效",
+            "n": 3,
+            "allPass": true
+          },
+          {
+            "case": "Regime 与 Safety 同时缺失",
+            "n": 2,
+            "allPass": true
+          },
+          {
+            "case": "Safety 剧烈变化 4→0→4→0→None→4",
+            "n": 6,
+            "allPass": true
+          },
+          {
+            "case": "Regime 突变 Bull→Bear→Bull（Safety=4）",
+            "n": 3,
+            "allPass": true
+          },
+          {
+            "case": "极端乘数 clip(0,1)（×3.0 / ×0.0）",
+            "n": 8,
+            "allPass": true
+          }
+        ],
+        "fallbackNote": "Safety 缺失回退乘数 1.00 = 回退基础 Regime 仓位，不代表已完成风险调整；Regime 缺失回退 BaseRegimeCap=0.40（中性）；两者同时缺失则双重回退。"
+      },
+      "current": {
+        "state": "Bear / Deterioration",
+        "baseRegimeCap": 0.2,
+        "riskSafety": 1.67,
+        "multipliers": {
+          "flat_1.00": 100.0,
+          "linear_0.50_1.00": 70.88,
+          "conservative_0.25_1.00": 56.31
+        },
+        "finalCapPct": {
+          "flat_1.00": 20.0,
+          "linear_0.50_1.00": 14.18,
+          "conservative_0.25_1.00": 11.26
+        },
+        "note": "当前时点仓位上限（如 20%）≠ 全历史平均实际仓位（如 57.7%），前者是 2026-12-25 单日读数，后者是 2015 年以来均值。"
+      },
+      "layers": {
+        "L1_regimeOnly": {
+          "n": 2821,
+          "startDate": "2015-05-21",
+          "endDate": "2026-12-25",
+          "totalRet": 11.34,
+          "annRet": 2.15,
+          "annVol": 15.3,
+          "mdd": -40.5,
+          "mddDate": "2019-01-03",
+          "calmar": 0.05,
+          "baseRegimeCapAvg": 57.7,
+          "riskSafetyMultiplierAvg": 100.0,
+          "finalPositionCapAvg": 57.7,
+          "averageActualPosition": 57.7,
+          "maxActualPosition": 100.0,
+          "turnoverSum": 274.0,
+          "costDragPct": 0.0,
+          "safetyAvailableDays": 383,
+          "safetyCoveragePct": 13.58,
+          "audit": {
+            "assertions": {
+              "actual_le_finalCap": "...",
+              "maxViolation": "...",
+              "mdd_from_nav": "...",
+              "finalCap_clip_formula": "...",
+              "bounds_0_actual_cap_1": "...",
+              "noLookahead": "..."
+            },
+            "last30": [
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "..."
+            ]
+          }
+        },
+        "L2_capWithSafety": {
+          "n": 2821,
+          "startDate": "2015-05-21",
+          "endDate": "2026-12-25",
+          "totalRet": 9.17,
+          "annRet": 1.95,
+          "annVol": 15.15,
+          "mdd": -40.5,
+          "mddDate": "2019-01-03",
+          "calmar": 0.05,
+          "baseRegimeCapAvg": 57.7,
+          "riskSafetyMultiplierAvg": 98.28,
+          "finalPositionCapAvg": 56.77,
+          "averageActualPosition": 56.77,
+          "maxActualPosition": 100.0,
+          "turnoverSum": 279.94,
+          "costDragPct": 0.0,
+          "safetyAvailableDays": 383,
+          "safetyCoveragePct": 13.58,
+          "audit": {
+            "assertions": {
+              "actual_le_finalCap": "...",
+              "maxViolation": "...",
+              "mdd_from_nav": "...",
+              "finalCap_clip_formula": "...",
+              "bounds_0_actual_cap_1": "...",
+              "noLookahead": "..."
+            },
+            "last30": [
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "..."
+            ]
+          }
+        },
+        "L3_capWithSafetyCost": {
+          "n": 2821,
+          "startDate": "2015-05-21",
+          "endDate": "2026-12-25",
+          "totalRet": -17.49,
+          "annRet": -0.57,
+          "annVol": 15.16,
+          "mdd": -46.15,
+          "mddDate": "2019-01-03",
+          "calmar": -0.01,
+          "baseRegimeCapAvg": 57.7,
+          "riskSafetyMultiplierAvg": 98.28,
+          "finalPositionCapAvg": 56.77,
+          "averageActualPosition": 56.77,
+          "maxActualPosition": 100.0,
+          "turnoverSum": 279.94,
+          "costDragPct": 27.99,
+          "safetyAvailableDays": 383,
+          "safetyCoveragePct": 13.58,
+          "audit": {
+            "assertions": {
+              "actual_le_finalCap": "...",
+              "maxViolation": "...",
+              "mdd_from_nav": "...",
+              "finalCap_clip_formula": "...",
+              "bounds_0_actual_cap_1": "...",
+              "noLookahead": "..."
+            },
+            "last30": [
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "..."
+            ]
+          }
+        }
+      },
+      "backtest": {
+        "always100": {
+          "n": 2821,
+          "startDate": "2015-05-21",
+          "endDate": "2026-12-25",
+          "totalRet": -25.11,
+          "annRet": 0.66,
+          "annVol": 25.37,
+          "mdd": -60.77,
+          "mddDate": "2018-10-18",
+          "calmar": 0.01,
+          "baseRegimeCapAvg": 100.0,
+          "riskSafetyMultiplierAvg": 100.0,
+          "finalPositionCapAvg": 100.0,
+          "averageActualPosition": 100.0,
+          "maxActualPosition": 100.0,
+          "turnoverSum": 0.0,
+          "costDragPct": 0.0,
+          "safetyAvailableDays": 383,
+          "safetyCoveragePct": 13.58
+        },
+        "regimeOnly": {
+          "n": 2821,
+          "startDate": "2015-05-21",
+          "endDate": "2026-12-25",
+          "totalRet": 11.34,
+          "annRet": 2.15,
+          "annVol": 15.3,
+          "mdd": -40.5,
+          "mddDate": "2019-01-03",
+          "calmar": 0.05,
+          "baseRegimeCapAvg": 57.7,
+          "riskSafetyMultiplierAvg": 100.0,
+          "finalPositionCapAvg": 57.7,
+          "averageActualPosition": 57.7,
+          "maxActualPosition": 100.0,
+          "turnoverSum": 274.0,
+          "costDragPct": 0.0,
+          "safetyAvailableDays": 383,
+          "safetyCoveragePct": 13.58,
+          "audit": {
+            "assertions": {
+              "actual_le_finalCap": "...",
+              "maxViolation": "...",
+              "mdd_from_nav": "...",
+              "finalCap_clip_formula": "...",
+              "bounds_0_actual_cap_1": "...",
+              "noLookahead": "..."
+            },
+            "last30": [
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "..."
+            ]
+          }
+        },
+        "flat_1.00": {
+          "n": 2821,
+          "startDate": "2015-05-21",
+          "endDate": "2026-12-25",
+          "totalRet": 11.34,
+          "annRet": 2.15,
+          "annVol": 15.3,
+          "mdd": -40.5,
+          "mddDate": "2019-01-03",
+          "calmar": 0.05,
+          "baseRegimeCapAvg": 57.7,
+          "riskSafetyMultiplierAvg": 100.0,
+          "finalPositionCapAvg": 57.7,
+          "averageActualPosition": 57.7,
+          "maxActualPosition": 100.0,
+          "turnoverSum": 274.0,
+          "costDragPct": 0.0,
+          "safetyAvailableDays": 383,
+          "safetyCoveragePct": 13.58
+        },
+        "linear_0.50_1.00": {
+          "n": 2821,
+          "startDate": "2015-05-21",
+          "endDate": "2026-12-25",
+          "totalRet": 9.17,
+          "annRet": 1.95,
+          "annVol": 15.15,
+          "mdd": -40.5,
+          "mddDate": "2019-01-03",
+          "calmar": 0.05,
+          "baseRegimeCapAvg": 57.7,
+          "riskSafetyMultiplierAvg": 98.28,
+          "finalPositionCapAvg": 56.77,
+          "averageActualPosition": 56.77,
+          "maxActualPosition": 100.0,
+          "turnoverSum": 279.94,
+          "costDragPct": 0.0,
+          "safetyAvailableDays": 383,
+          "safetyCoveragePct": 13.58,
+          "audit": {
+            "assertions": {
+              "actual_le_finalCap": "...",
+              "maxViolation": "...",
+              "mdd_from_nav": "...",
+              "finalCap_clip_formula": "...",
+              "bounds_0_actual_cap_1": "...",
+              "noLookahead": "..."
+            },
+            "last30": [
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "..."
+            ]
+          }
+        },
+        "conservative_0.25_1.00": {
+          "n": 2821,
+          "startDate": "2015-05-21",
+          "endDate": "2026-12-25",
+          "totalRet": 8.08,
+          "annRet": 1.85,
+          "annVol": 15.09,
+          "mdd": -40.5,
+          "mddDate": "2019-01-03",
+          "calmar": 0.05,
+          "baseRegimeCapAvg": 57.7,
+          "riskSafetyMultiplierAvg": 97.41,
+          "finalPositionCapAvg": 56.3,
+          "averageActualPosition": 56.3,
+          "maxActualPosition": 100.0,
+          "turnoverSum": 282.92,
+          "costDragPct": 0.0,
+          "safetyAvailableDays": 383,
+          "safetyCoveragePct": 13.58,
+          "audit": {
+            "assertions": {
+              "actual_le_finalCap": "...",
+              "maxViolation": "...",
+              "mdd_from_nav": "...",
+              "finalCap_clip_formula": "...",
+              "bounds_0_actual_cap_1": "...",
+              "noLookahead": "..."
+            },
+            "last30": [
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "..."
+            ]
+          }
+        }
+      },
+      "safetyValidBacktest": {
+        "regimeOnly": {
+          "n": 383,
+          "startDate": "2025-06-04",
+          "endDate": "2026-12-25",
+          "totalRet": 10.63,
+          "annRet": 7.71,
+          "annVol": 12.47,
+          "mdd": -18.38,
+          "mddDate": "2026-12-25",
+          "calmar": 0.42,
+          "baseRegimeCapAvg": 58.8,
+          "riskSafetyMultiplierAvg": 100.0,
+          "finalPositionCapAvg": 58.8,
+          "averageActualPosition": 58.8,
+          "maxActualPosition": 100.0,
+          "turnoverSum": 34.2,
+          "costDragPct": 0.0,
+          "safetyAvailableDays": 383,
+          "safetyCoveragePct": 100.0,
+          "audit": {
+            "assertions": {
+              "actual_le_finalCap": "...",
+              "maxViolation": "...",
+              "mdd_from_nav": "...",
+              "finalCap_clip_formula": "...",
+              "bounds_0_actual_cap_1": "...",
+              "noLookahead": "..."
+            },
+            "last30": [
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "..."
+            ]
+          }
+        },
+        "linear_0.50_1.00": {
+          "n": 383,
+          "startDate": "2025-06-04",
+          "endDate": "2026-12-25",
+          "totalRet": 8.47,
+          "annRet": 6.15,
+          "annVol": 11.11,
+          "mdd": -16.78,
+          "mddDate": "2026-12-25",
+          "calmar": 0.37,
+          "baseRegimeCapAvg": 58.8,
+          "riskSafetyMultiplierAvg": 87.3,
+          "finalPositionCapAvg": 51.92,
+          "averageActualPosition": 51.92,
+          "maxActualPosition": 100.0,
+          "turnoverSum": 40.14,
+          "costDragPct": 0.0,
+          "safetyAvailableDays": 383,
+          "safetyCoveragePct": 100.0,
+          "audit": {
+            "assertions": {
+              "actual_le_finalCap": "...",
+              "maxViolation": "...",
+              "mdd_from_nav": "...",
+              "finalCap_clip_formula": "...",
+              "bounds_0_actual_cap_1": "...",
+              "noLookahead": "..."
+            },
+            "last30": [
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "..."
+            ]
+          }
+        },
+        "conservative_0.25_1.00": {
+          "n": 383,
+          "startDate": "2025-06-04",
+          "endDate": "2026-12-25",
+          "totalRet": 7.39,
+          "annRet": 5.38,
+          "annVol": 10.45,
+          "mdd": -15.98,
+          "mddDate": "2026-12-25",
+          "calmar": 0.34,
+          "baseRegimeCapAvg": 58.8,
+          "riskSafetyMultiplierAvg": 80.96,
+          "finalPositionCapAvg": 48.48,
+          "averageActualPosition": 48.48,
+          "maxActualPosition": 100.0,
+          "turnoverSum": 43.12,
+          "costDragPct": 0.0,
+          "safetyAvailableDays": 383,
+          "safetyCoveragePct": 100.0,
+          "audit": {
+            "assertions": {
+              "actual_le_finalCap": "...",
+              "maxViolation": "...",
+              "mdd_from_nav": "...",
+              "finalCap_clip_formula": "...",
+              "bounds_0_actual_cap_1": "...",
+              "noLookahead": "..."
+            },
+            "last30": [
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "..."
+            ]
+          }
+        },
+        "linear_withCost": {
+          "n": 383,
+          "startDate": "2025-06-04",
+          "endDate": "2026-12-25",
+          "totalRet": 4.2,
+          "annRet": 3.38,
+          "annVol": 11.11,
+          "mdd": -17.81,
+          "mddDate": "2026-12-25",
+          "calmar": 0.19,
+          "baseRegimeCapAvg": 58.8,
+          "riskSafetyMultiplierAvg": 87.3,
+          "finalPositionCapAvg": 51.92,
+          "averageActualPosition": 51.92,
+          "maxActualPosition": 100.0,
+          "turnoverSum": 40.14,
+          "costDragPct": 4.01,
+          "safetyAvailableDays": 383,
+          "safetyCoveragePct": 100.0,
+          "audit": {
+            "assertions": {
+              "actual_le_finalCap": "...",
+              "maxViolation": "...",
+              "mdd_from_nav": "...",
+              "finalCap_clip_formula": "...",
+              "bounds_0_actual_cap_1": "...",
+              "noLookahead": "..."
+            },
+            "last30": [
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "...",
+              "..."
+            ]
+          }
+        }
+      },
+      "costOneSide": 0.001,
+      "note": "Risk Safety 乘数为研究参数，不可写死为实盘仓位；有效子样本仅 384 日、个股 alpha 与实际成交成本未计入，且不同乘数的样本内表现不能外推为未来有效。"
+    },
+    "divergence": {
+      "method": "确认摆动高点/低点：回看 k=5 根、后续 m=5 根确认，信号只在确认日 c2=pivot2+5 之后发出（无未来函数）。顶背离=指数摆动高点抬高而宽度对应高点降低；底背离=指数摆动低点降低而宽度对应低点抬高。",
+      "swingParams": {
+        "lookback": 5,
+        "confirmDelay": 5
+      },
+      "widthSeries": "AD Line / NH-NL(250D，Hist nh−nl) / McClellan，及对应归一化版本 adRatio / normMo",
+      "status": [
+        {
+          "signal": "AD Line 顶背离",
+          "status": "待监测",
+          "last": {
+            "width": "AD Line",
+            "side": "top",
+            "pivot1": "2026-03-11",
+            "pivot2": "2026-04-23",
+            "confirmDate": "2026-04-30",
+            "idx1": 2751.9,
+            "idx2": 2796.61,
+            "w1": 14860.0,
+            "w2": 5336.0,
+            "fwd5": 4.601563991456037,
+            "fwd20": 1.0438616397056455
+          }
+        },
+        {
+          "signal": "NH-NL 顶背离",
+          "status": "待监测",
+          "last": {
+            "width": "NH-NL(250D)",
+            "side": "top",
+            "pivot1": "2026-03-11",
+            "pivot2": "2026-04-23",
+            "confirmDate": "2026-04-30",
+            "idx1": 2751.9,
+            "idx2": 2796.61,
+            "w1": 239.0,
+            "w2": 105.0,
+            "fwd5": 4.601563991456037,
+            "fwd20": 1.0438616397056455
+          }
+        },
+        {
+          "signal": "McClellan 动能背离",
+          "status": "待监测",
+          "last": {
+            "width": "McClellan",
+            "side": "top",
+            "pivot1": "2026-04-23",
+            "pivot2": "2026-05-14",
+            "confirmDate": "2026-05-21",
+            "idx1": 2796.61,
+            "idx2": 2964.93,
+            "w1": 10.38,
+            "w2": -16.7,
+            "fwd5": 2.12507632919936,
+            "fwd20": 1.8926070483543223
+          }
+        },
+        {
+          "signal": "底部背离（AD/NH-NL/MO）",
+          "status": "重点监测",
+          "last": {
+            "width": "Normalized MO",
+            "side": "bottom",
+            "pivot1": "2026-09-11",
+            "pivot2": "2026-11-02",
+            "confirmDate": "2026-11-09",
+            "idx1": 2427.59,
+            "idx2": 2050.88,
+            "w1": -7.16,
+            "w2": -1.71,
+            "fwd5": -3.820217347498256,
+            "fwd20": -6.318916917770667
+          }
+        }
+      ],
+      "nEvents": 224,
+      "rawVsNormalized": {
+        "AD Line": {
+          "n": 33,
+          "top": 25,
+          "bottom": 8,
+          "fwd20Mean": -0.16,
+          "fwd20Win": 51.52
+        },
+        "NH-NL(250D)": {
+          "n": 32,
+          "top": 20,
+          "bottom": 12,
+          "fwd20Mean": 0.39,
+          "fwd20Win": 53.12
+        },
+        "McClellan": {
+          "n": 63,
+          "top": 37,
+          "bottom": 26,
+          "fwd20Mean": 0.08,
+          "fwd20Win": 55.56
+        },
+        "Normalized AD Line": {
+          "n": 32,
+          "top": 24,
+          "bottom": 8,
+          "fwd20Mean": -0.05,
+          "fwd20Win": 53.12
+        },
+        "Normalized MO": {
+          "n": 64,
+          "top": 37,
+          "bottom": 27,
+          "fwd20Mean": 0.12,
+          "fwd20Win": 56.25
+        }
+      },
+      "note": "归一化版本消除 A 股股票池扩容影响；两版并列对照，历史背离次数与确认后 20 日收益见对照表。"
+    },
+    "breadthRecovery": {
+      "method": "三层修复质量（研究模块，不直接进仓位）：L1 短期=MA5连续3日回升/BTI自40下改善/归一化MO向零轴靠近；L2 中期=MA20 5日回升/MA50止跌/归一化AD站上MA20；L3 领导股=Stage2/StrongLeaderBreadth/250日新高 5日回升。若仅 L1 改善而 L2/L3 仍弱，则定性为短期超跌反弹，不是成长股进攻环境。",
+      "date": "2026-12-25",
+      "layers": {
+        "L1_短期修复": {
+          "MA5连续3日回升": false,
+          "BTI自40下方改善": false,
+          "归一化MO向零轴靠近": false
+        },
+        "L2_中期修复": {
+          "MA20占比5日回升": false,
+          "MA50占比止跌或回升": false,
+          "归一化AD站上MA20": false
+        },
+        "L3_领导股修复": {
+          "Stage2占比5日回升": true,
+          "StrongLeaderBreadth 5日回升": true,
+          "250日新高增加或NH-NL改善": true
+        }
+      },
+      "passed": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 3,
+        "total": 3
+      },
+      "layerDynamics": {
+        "L1_短期修复": {
+          "satisfied": false,
+          "currentStreakDays": 0,
+          "firstSatisfiedDate": null,
+          "firstEverSatisfiedDate": "2015-06-11",
+          "lastFailedDate": "2026-12-25",
+          "change5pp": -10.33,
+          "change20pp": -79.56,
+          "changeBasis": "核心指标 MA5占比 的 5/20 日百分点变化",
+          "satisfiedDaysTotal": 248
+        },
+        "L2_中期修复": {
+          "satisfied": false,
+          "currentStreakDays": 0,
+          "firstSatisfiedDate": null,
+          "firstEverSatisfiedDate": "2015-07-17",
+          "lastFailedDate": "2026-12-25",
+          "change5pp": -5.23,
+          "change20pp": 8.45,
+          "changeBasis": "核心指标 MA50占比 的 5/20 日百分点变化",
+          "satisfiedDaysTotal": 1092
+        },
+        "L3_领导股修复": {
+          "satisfied": true,
+          "currentStreakDays": 3,
+          "firstSatisfiedDate": "2026-12-23",
+          "firstEverSatisfiedDate": "2015-05-27",
+          "lastFailedDate": "2026-12-22",
+          "change5pp": 0.25,
+          "change20pp": 0.46,
+          "changeBasis": "核心指标 Stage2占比 的 5/20 日百分点变化",
+          "satisfiedDaysTotal": 1220
+        }
+      },
+      "conditionStreaks": {
+        "L1_短期修复": {
+          "MA5连续3日回升": 0,
+          "BTI自40下方改善": 0,
+          "归一化MO向零轴靠近": 0
+        },
+        "L2_中期修复": {
+          "MA20占比5日回升": 0,
+          "MA50占比止跌或回升": 0,
+          "归一化AD站上MA20": 0
+        },
+        "L3_领导股修复": {
+          "Stage2占比5日回升": 6,
+          "StrongLeaderBreadth 5日回升": 3,
+          "250日新高增加或NH-NL改善": 1
+        }
+      },
+      "verdict": "未形成广度修复",
+      "note": "v93 P1-2：新增连续满足天数/首次满足日期/最近失效日期/5与20日变化幅度；本模块保持研究定位，不直接改变仓位。历史统计仅作研究参考，不含交易成本与个股选择；修复质量是结构判断，不构成买卖信号。"
+    },
+    "divergenceReliability": {
+      "method": "确认日之后 20 日指数收益：顶/底背离分开；时间区块 Bootstrap（block=20 交易日，2000 次，seed=42）；同行情事件按确认日间隔 ≤20 日聚类（簇等权，避免跨指标同期重复贡献样本）；双尾经验 p 值由时间区块随机基准给出，并经 Benjamini-Hochberg FDR 调整为 q 值（17 组检验）。",
+      "allEvents": 224,
+      "randomPoolDays": 2802,
+      "randomPoolMean": 0.02,
+      "fdr": {
+        "method": "Benjamini-Hochberg",
+        "alpha": 0.05,
+        "nTests": 17,
+        "significantGroups": [],
+        "nSignificant": 0,
+        "note": "只以 FDR 调整后 q≤0.05 作为统计筛选门槛；未经修正的 p<0.05 不得称为显著预测信号。"
+      },
+      "bySide": {
+        "top": {
+          "n": 143,
+          "nClusters": 34,
+          "clusterGapDays": 20,
+          "mean": -0.26,
+          "clusterMean": -0.84,
+          "median": 0.01,
+          "win": 55.94,
+          "worst": -8.07,
+          "blockBootstrapCI": {
+            "ci95Low": -0.99,
+            "ci95High": 0.62,
+            "bootN": 2000,
+            "blockLen": 20,
+            "nClusters": 8
+          },
+          "bootstrapCI": {
+            "ci95Low": -0.99,
+            "ci95High": 0.62,
+            "bootN": 2000,
+            "blockLen": 20,
+            "nClusters": 8
+          },
+          "clusterBootstrapCI": {
+            "ci95Low": -2.31,
+            "ci95High": 0.8,
+            "bootN": 2000,
+            "nClusters": 34
+          },
+          "blockBaselineMean": 0.03,
+          "blockBaselineCI95": [
+            -1.99,
+            2.07
+          ],
+          "empiricalP": 0.382,
+          "legacyRandomDailyP": 0.6395,
+          "randomBaselineMean": 0.02,
+          "randomBaselineCI95": [
+            -1.14,
+            1.25
+          ],
+          "qValueBH": 0.912,
+          "fdrSignificant": false,
+          "sampleGrade": "HIGH"
+        },
+        "bottom": {
+          "n": 81,
+          "nClusters": 29,
+          "clusterGapDays": 20,
+          "mean": 0.69,
+          "clusterMean": -0.23,
+          "median": 0.33,
+          "win": 51.85,
+          "worst": -14.45,
+          "blockBootstrapCI": {
+            "ci95Low": -0.81,
+            "ci95High": 2.77,
+            "bootN": 2000,
+            "blockLen": 20,
+            "nClusters": 5
+          },
+          "bootstrapCI": {
+            "ci95Low": -0.81,
+            "ci95High": 2.77,
+            "bootN": 2000,
+            "blockLen": 20,
+            "nClusters": 5
+          },
+          "clusterBootstrapCI": {
+            "ci95Low": -2.82,
+            "ci95High": 2.57,
+            "bootN": 2000,
+            "nClusters": 29
+          },
+          "blockBaselineMean": 0.03,
+          "blockBaselineCI95": [
+            -1.96,
+            2.22
+          ],
+          "empiricalP": 0.812,
+          "legacyRandomDailyP": 0.4235,
+          "randomBaselineMean": 0.02,
+          "randomBaselineCI95": [
+            -1.64,
+            1.63
+          ],
+          "qValueBH": 0.912,
+          "fdrSignificant": false,
+          "sampleGrade": "MID"
+        }
+      },
+      "byWidth": {
+        "AD Line": {
+          "top": {
+            "n": 25,
+            "nClusters": 19,
+            "clusterGapDays": 20,
+            "mean": -0.58,
+            "clusterMean": -0.94,
+            "median": 0.01,
+            "win": 52.0,
+            "worst": -7.41,
+            "blockBootstrapCI": {
+              "ci95Low": "...",
+              "ci95High": "...",
+              "bootN": "...",
+              "blockLen": "...",
+              "nClusters": "..."
+            },
+            "bootstrapCI": {
+              "ci95Low": "...",
+              "ci95High": "...",
+              "bootN": "...",
+              "blockLen": "...",
+              "nClusters": "..."
+            },
+            "clusterBootstrapCI": {
+              "ci95Low": "...",
+              "ci95High": "...",
+              "bootN": "...",
+              "nClusters": "..."
+            },
+            "blockBaselineMean": 0.03,
+            "blockBaselineCI95": [
+              "...",
+              "..."
+            ],
+            "empiricalP": 0.47,
+            "legacyRandomDailyP": 0.6885,
+            "randomBaselineMean": 0.02,
+            "randomBaselineCI95": [
+              "...",
+              "..."
+            ],
+            "qValueBH": 0.912,
+            "fdrSignificant": false,
+            "sampleGrade": "MID"
+          },
+          "bottom": {
+            "n": 8,
+            "nClusters": 8,
+            "clusterGapDays": 20,
+            "mean": 1.16,
+            "clusterMean": 1.16,
+            "median": -0.98,
+            "win": 50.0,
+            "worst": -5.8,
+            "blockBootstrapCI": {
+              "ci95Low": "...",
+              "ci95High": "...",
+              "bootN": "...",
+              "blockLen": "...",
+              "nClusters": "..."
+            },
+            "bootstrapCI": {
+              "ci95Low": "...",
+              "ci95High": "...",
+              "bootN": "...",
+              "blockLen": "...",
+              "nClusters": "..."
+            },
+            "clusterBootstrapCI": {
+              "ci95Low": "...",
+              "ci95High": "...",
+              "bootN": "...",
+              "nClusters": "..."
+            },
+            "blockBaselineMean": 0.03,
+            "blockBaselineCI95": [
+              "...",
+              "..."
+            ],
+            "empiricalP": 0.5745,
+            "legacyRandomDailyP": 0.6355,
+            "randomBaselineMean": 0.02,
+            "randomBaselineCI95": [
+              "...",
+              "..."
+            ],
+            "qValueBH": 0.912,
+            "fdrSignificant": false,
+            "sampleGrade": "LOW"
+          }
+        },
+        "NH-NL(250D)": {
+          "top": {
+            "n": 20,
+            "nClusters": 20,
+            "clusterGapDays": 20,
+            "mean": -0.6,
+            "clusterMean": -0.6,
+            "median": -0.27,
+            "win": 50.0,
+            "worst": -7.8,
+            "blockBootstrapCI": {
+              "ci95Low": "...",
+              "ci95High": "...",
+              "bootN": "...",
+              "blockLen": "...",
+              "nClusters": "..."
+            },
+            "bootstrapCI": {
+              "ci95Low": "...",
+              "ci95High": "...",
+              "bootN": "...",
+              "blockLen": "...",
+              "nClusters": "..."
+            },
+            "clusterBootstrapCI": {
+              "ci95Low": "...",
+              "ci95High": "...",
+              "bootN": "...",
+              "nClusters": "..."
+            },
+            "blockBaselineMean": 0.03,
+            "blockBaselineCI95": [
+              "...",
+              "..."
+            ],
+            "empiricalP": 0.632,
+            "legacyRandomDailyP": 0.6935,
+            "randomBaselineMean": 0.02,
+            "randomBaselineCI95": [
+              "...",
+              "..."
+            ],
+            "qValueBH": 0.912,
+            "fdrSignificant": false,
+            "sampleGrade": "MID"
+          },
+          "bottom": {
+            "n": 12,
+            "nClusters": 12,
+            "clusterGapDays": 20,
+            "mean": 2.02,
+            "clusterMean": 2.02,
+            "median": 0.67,
+            "win": 58.33,
+            "worst": -14.45,
+            "blockBootstrapCI": {
+              "ci95Low": "...",
+              "ci95High": "...",
+              "bootN": "...",
+              "blockLen": "...",
+              "nClusters": "..."
+            },
+            "bootstrapCI": {
+              "ci95Low": "...",
+              "ci95High": "...",
+              "bootN": "...",
+              "blockLen": "...",
+              "nClusters": "..."
+            },
+            "clusterBootstrapCI": {
+              "ci95Low": "...",
+              "ci95High": "...",
+              "bootN": "...",
+              "nClusters": "..."
+            },
+            "blockBaselineMean": 0.03,
+            "blockBaselineCI95": [
+              "...",
+              "..."
+            ],
+            "empiricalP": 0.2325,
+            "legacyRandomDailyP": 0.343,
+            "randomBaselineMean": 0.02,
+            "randomBaselineCI95": [
+              "...",
+              "..."
+            ],
+            "qValueBH": 0.912,
+            "fdrSignificant": false,
+            "sampleGrade": "MID"
+          }
+        },
+        "McClellan": {
+          "top": {
+            "n": 37,
+            "nClusters": 30,
+            "clusterGapDays": 20,
+            "mean": -0.0,
+            "clusterMean": -0.17,
+            "median": 0.06,
+            "win": 59.46,
+            "worst": -8.07,
+            "blockBootstrapCI": {
+              "ci95Low": "...",
+              "ci95High": "...",
+              "bootN": "...",
+              "blockLen": "...",
+              "nClusters": "..."
+            },
+            "bootstrapCI": {
+              "ci95Low": "...",
+              "ci95High": "...",
+              "bootN": "...",
+              "blockLen": "...",
+              "nClusters": "..."
+            },
+            "clusterBootstrapCI": {
+              "ci95Low": "...",
+              "ci95High": "...",
+              "bootN": "...",
+              "nClusters": "..."
+            },
+            "blockBaselineMean": 0.03,
+            "blockBaselineCI95": [
+              "...",
+              "..."
+            ],
+            "empiricalP": 0.857,
+            "legacyRandomDailyP": 0.987,
+            "randomBaselineMean": 0.02,
+            "randomBaselineCI95": [
+              "...",
+              "..."
+            ],
+            "qValueBH": 0.912,
+            "fdrSignificant": false,
+            "sampleGrade": "HIGH"
+          },
+          "bottom": {
+            "n": 26,
+            "nClusters": 24,
+            "clusterGapDays": 20,
+            "mean": 0.21,
+            "clusterMean": -0.11,
+            "median": -0.01,
+            "win": 50.0,
+            "worst": -14.45,
+            "blockBootstrapCI": {
+              "ci95Low": "...",
+              "ci95High": "...",
+              "bootN": "...",
+              "blockLen": "...",
+              "nClusters": "..."
+            },
+            "bootstrapCI": {
+              "ci95Low": "...",
+              "ci95High": "...",
+              "bootN": "...",
+              "blockLen": "...",
+              "nClusters": "..."
+            },
+            "clusterBootstrapCI": {
+              "ci95Low": "...",
+              "ci95High": "...",
+              "bootN": "...",
+              "nClusters": "..."
+            },
+            "blockBaselineMean": 0.03,
+            "blockBaselineCI95": [
+              "...",
+              "..."
+            ],
+            "empiricalP": 0.9005,
+            "legacyRandomDailyP": 0.8915,
+            "randomBaselineMean": 0.02,
+            "randomBaselineCI95": [
+              "...",
+              "..."
+            ],
+            "qValueBH": 0.912,
+            "fdrSignificant": false,
+            "sampleGrade": "MID"
+          }
+        },
+        "Normalized AD Line": {
+          "top": {
+            "n": 24,
+            "nClusters": 18,
+            "clusterGapDays": 20,
+            "mean": -0.46,
+            "clusterMean": -0.79,
+            "median": 0.01,
+            "win": 54.17,
+            "worst": -7.41,
+            "blockBootstrapCI": {
+              "ci95Low": "...",
+              "ci95High": "...",
+              "bootN": "...",
+              "blockLen": "...",
+              "nClusters": "..."
+            },
+            "bootstrapCI": {
+              "ci95Low": "...",
+              "ci95High": "...",
+              "bootN": "...",
+              "blockLen": "...",
+              "nClusters": "..."
+            },
+            "clusterBootstrapCI": {
+              "ci95Low": "...",
+              "ci95High": "...",
+              "bootN": "...",
+              "nClusters": "..."
+            },
+            "blockBaselineMean": 0.03,
+            "blockBaselineCI95": [
+              "...",
+              "..."
+            ],
+            "empiricalP": 0.563,
+            "legacyRandomDailyP": 0.733,
+            "randomBaselineMean": 0.02,
+            "randomBaselineCI95": [
+              "...",
+              "..."
+            ],
+            "qValueBH": 0.912,
+            "fdrSignificant": false,
+            "sampleGrade": "MID"
+          },
+          "bottom": {
+            "n": 8,
+            "nClusters": 8,
+            "clusterGapDays": 20,
+            "mean": 1.16,
+            "clusterMean": 1.16,
+            "median": -0.98,
+            "win": 50.0,
+            "worst": -5.8,
+            "blockBootstrapCI": {
+              "ci95Low": "...",
+              "ci95High": "...",
+              "bootN": "...",
+              "blockLen": "...",
+              "nClusters": "..."
+            },
+            "bootstrapCI": {
+              "ci95Low": "...",
+              "ci95High": "...",
+              "bootN": "...",
+              "blockLen": "...",
+              "nClusters": "..."
+            },
+            "clusterBootstrapCI": {
+              "ci95Low": "...",
+              "ci95High": "...",
+              "bootN": "...",
+              "nClusters": "..."
+            },
+            "blockBaselineMean": 0.03,
+            "blockBaselineCI95": [
+              "...",
+              "..."
+            ],
+            "empiricalP": 0.5645,
+            "legacyRandomDailyP": 0.64,
+            "randomBaselineMean": 0.02,
+            "randomBaselineCI95": [
+              "...",
+              "..."
+            ],
+            "qValueBH": 0.912,
+            "fdrSignificant": false,
+            "sampleGrade": "LOW"
+          }
+        },
+        "Normalized MO": {
+          "top": {
+            "n": 37,
+            "nClusters": 30,
+            "clusterGapDays": 20,
+            "mean": -0.0,
+            "clusterMean": -0.17,
+            "median": 0.06,
+            "win": 59.46,
+            "worst": -8.07,
+            "blockBootstrapCI": {
+              "ci95Low": "...",
+              "ci95High": "...",
+              "bootN": "...",
+              "blockLen": "...",
+              "nClusters": "..."
+            },
+            "bootstrapCI": {
+              "ci95Low": "...",
+              "ci95High": "...",
+              "bootN": "...",
+              "blockLen": "...",
+              "nClusters": "..."
+            },
+            "clusterBootstrapCI": {
+              "ci95Low": "...",
+              "ci95High": "...",
+              "bootN": "...",
+              "nClusters": "..."
+            },
+            "blockBaselineMean": 0.03,
+            "blockBaselineCI95": [
+              "...",
+              "..."
+            ],
+            "empiricalP": 0.859,
+            "legacyRandomDailyP": 0.9795,
+            "randomBaselineMean": 0.02,
+            "randomBaselineCI95": [
+              "...",
+              "..."
+            ],
+            "qValueBH": 0.912,
+            "fdrSignificant": false,
+            "sampleGrade": "HIGH"
+          },
+          "bottom": {
+            "n": 27,
+            "nClusters": 24,
+            "clusterGapDays": 20,
+            "mean": 0.28,
+            "clusterMean": -0.1,
+            "median": 0.33,
+            "win": 51.85,
+            "worst": -14.45,
+            "blockBootstrapCI": {
+              "ci95Low": "...",
+              "ci95High": "...",
+              "bootN": "...",
+              "blockLen": "...",
+              "nClusters": "..."
+            },
+            "bootstrapCI": {
+              "ci95Low": "...",
+              "ci95High": "...",
+              "bootN": "...",
+              "blockLen": "...",
+              "nClusters": "..."
+            },
+            "clusterBootstrapCI": {
+              "ci95Low": "...",
+              "ci95High": "...",
+              "bootN": "...",
+              "nClusters": "..."
+            },
+            "blockBaselineMean": 0.03,
+            "blockBaselineCI95": [
+              "...",
+              "..."
+            ],
+            "empiricalP": 0.912,
+            "legacyRandomDailyP": 0.856,
+            "randomBaselineMean": 0.02,
+            "randomBaselineCI95": [
+              "...",
+              "..."
+            ],
+            "qValueBH": 0.912,
+            "fdrSignificant": false,
+            "sampleGrade": "MID"
+          }
+        }
+      },
+      "byRegime": {
+        "Bull Expansion": {
+          "n": 22,
+          "nClusters": 7,
+          "clusterGapDays": 20,
+          "mean": -1.18,
+          "clusterMean": -1.92,
+          "median": 0.55,
+          "win": 59.09,
+          "worst": -7.25,
+          "blockBootstrapCI": {
+            "ci95Low": -1.18,
+            "ci95High": -0.6,
+            "bootN": 2000,
+            "blockLen": 20,
+            "nClusters": 2
+          },
+          "bootstrapCI": {
+            "ci95Low": -1.18,
+            "ci95High": -0.6,
+            "bootN": 2000,
+            "blockLen": 20,
+            "nClusters": 2
+          },
+          "clusterBootstrapCI": {
+            "ci95Low": -4.73,
+            "ci95High": 0.51,
+            "bootN": 2000,
+            "nClusters": 7
+          },
+          "blockBaselineMean": 0.03,
+          "blockBaselineCI95": [
+            -4.5,
+            4.47
+          ],
+          "empiricalP": 0.3595,
+          "legacyRandomDailyP": 0.443,
+          "randomBaselineMean": 0.02,
+          "randomBaselineCI95": [
+            -3.13,
+            3.12
+          ],
+          "qValueBH": 0.912,
+          "fdrSignificant": false,
+          "sampleGrade": "LOW"
+        },
+        "Narrow Leadership": {
+          "n": 18,
+          "nClusters": 7,
+          "clusterGapDays": 20,
+          "mean": -3.54,
+          "clusterMean": -2.52,
+          "median": -3.9,
+          "win": 27.78,
+          "worst": -8.01,
+          "blockBootstrapCI": {
+            "ci95Low": -3.54,
+            "ci95High": -3.54,
+            "bootN": 2000,
+            "blockLen": 20,
+            "nClusters": 1
+          },
+          "bootstrapCI": {
+            "ci95Low": -3.54,
+            "ci95High": -3.54,
+            "bootN": 2000,
+            "blockLen": 20,
+            "nClusters": 1
+          },
+          "clusterBootstrapCI": {
+            "ci95Low": -5.66,
+            "ci95High": 0.51,
+            "bootN": 2000,
+            "nClusters": 7
+          },
+          "blockBaselineMean": 0.03,
+          "blockBaselineCI95": [
+            -4.06,
+            4.71
+          ],
+          "empiricalP": 0.246,
+          "legacyRandomDailyP": 0.0395,
+          "randomBaselineMean": 0.02,
+          "randomBaselineCI95": [
+            -3.36,
+            3.4
+          ],
+          "qValueBH": 0.912,
+          "fdrSignificant": false,
+          "sampleGrade": "LOW"
+        },
+        "Bear / Deterioration": {
+          "n": 17,
+          "nClusters": 7,
+          "clusterGapDays": 20,
+          "mean": -0.67,
+          "clusterMean": -0.47,
+          "median": -3.56,
+          "win": 29.41,
+          "worst": -7.62,
+          "blockBootstrapCI": {
+            "ci95Low": -0.67,
+            "ci95High": -0.67,
+            "bootN": 2000,
+            "blockLen": 20,
+            "nClusters": 1
+          },
+          "bootstrapCI": {
+            "ci95Low": -0.67,
+            "ci95High": -0.67,
+            "bootN": 2000,
+            "blockLen": 20,
+            "nClusters": 1
+          },
+          "clusterBootstrapCI": {
+            "ci95Low": -4.9,
+            "ci95High": 5.55,
+            "bootN": 2000,
+            "nClusters": 7
+          },
+          "blockBaselineMean": 0.03,
+          "blockBaselineCI95": [
+            -4.45,
+            4.78
+          ],
+          "empiricalP": 0.8155,
+          "legacyRandomDailyP": 0.6945,
+          "randomBaselineMean": 0.02,
+          "randomBaselineCI95": [
+            -3.72,
+            3.59
+          ],
+          "qValueBH": 0.912,
+          "fdrSignificant": false,
+          "sampleGrade": "LOW"
+        },
+        "Early Recovery": {
+          "n": 46,
+          "nClusters": 15,
+          "clusterGapDays": 20,
+          "mean": 2.17,
+          "clusterMean": 1.62,
+          "median": 1.0,
+          "win": 54.35,
+          "worst": -10.61,
+          "blockBootstrapCI": {
+            "ci95Low": 0.47,
+            "ci95High": 6.21,
+            "bootN": 2000,
+            "blockLen": 20,
+            "nClusters": 3
+          },
+          "bootstrapCI": {
+            "ci95Low": 0.47,
+            "ci95High": 6.21,
+            "bootN": 2000,
+            "blockLen": 20,
+            "nClusters": 3
+          },
+          "clusterBootstrapCI": {
+            "ci95Low": -2.48,
+            "ci95High": 6.46,
+            "bootN": 2000,
+            "nClusters": 15
+          },
+          "blockBaselineMean": 0.03,
+          "blockBaselineCI95": [
+            -2.94,
+            3.1
+          ],
+          "empiricalP": 0.292,
+          "legacyRandomDailyP": 0.0505,
+          "randomBaselineMean": 0.02,
+          "randomBaselineCI95": [
+            -2.12,
+            2.2
+          ],
+          "qValueBH": 0.912,
+          "fdrSignificant": false,
+          "sampleGrade": "MID"
+        },
+        "Neutral": {
+          "n": 121,
+          "nClusters": 31,
+          "clusterGapDays": 20,
+          "mean": 0.16,
+          "clusterMean": -0.57,
+          "median": 0.02,
+          "win": 61.16,
+          "worst": -14.45,
+          "blockBootstrapCI": {
+            "ci95Low": -0.91,
+            "ci95High": 1.6,
+            "bootN": 2000,
+            "blockLen": 20,
+            "nClusters": 7
+          },
+          "bootstrapCI": {
+            "ci95Low": -0.91,
+            "ci95High": 1.6,
+            "bootN": 2000,
+            "blockLen": 20,
+            "nClusters": 7
+          },
+          "clusterBootstrapCI": {
+            "ci95Low": -2.23,
+            "ci95High": 1.01,
+            "bootN": 2000,
+            "nClusters": 31
+          },
+          "blockBaselineMean": 0.03,
+          "blockBaselineCI95": [
+            -2.06,
+            2.18
+          ],
+          "empiricalP": 0.556,
+          "legacyRandomDailyP": 0.8435,
+          "randomBaselineMean": 0.02,
+          "randomBaselineCI95": [
+            -1.24,
+            1.31
+          ],
+          "qValueBH": 0.912,
+          "fdrSignificant": false,
+          "sampleGrade": "HIGH"
+        }
+      },
+      "note": "背离信号更适合风险识别与市场结构观察，还不适合直接成为自动买入条件；本次 17 组检验中 FDR 后仅 0 组 q≤0.05，事件存在跨指标同期聚集与样本内选择偏差。"
+    }
+  }
+}
