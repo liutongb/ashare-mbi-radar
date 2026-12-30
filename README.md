@@ -129,3 +129,10 @@
 - **P2 收口**：`m2_3_orchestrator.py` 为 stage lock owner 增加 `uuid4` token 与原子写，释放时须在 OS 锁仍由本进程持有期间核对 token+pid 才清理 owner（T04）；死 PID + OS 锁空闲判定为崩溃残留并恢复，活 PID `.tmp` 与活跃持锁期间一律保留（T05）；`industry_leadership` 缓存复用补齐 `il.load_readonly()` 完整只读校验，篡改 `schema_version` 会拒绝复用并触发真实重建（T03）。
 - `test_m2_3.py` **8 PASS / 0 FAIL**；18 个妙法生产文件 SHA 与生产四缓存状态前后不变，`redirect_paths()` 全部路径与隔离 `LOG/LATEST` 均不含生产 data 目录（T07）。
 - 保留项：真实 TQ 会话、全市场约 5200 只 × 260 根耗时与真实锁争用、前端四模块数据日提示与页面验收仍未验证；Radar A2 的 **D1（`prec` 全轴无有效值却列必需字段）仍为未解 P0 阻断项**；A2.0 的 **98%/95%/0.90 仅为候选阈值，非生产批准标准**。
+
+## 妙法 M2.3.1 锁恢复与孤儿清理最小修正（2026-12-30，待评审，未部署）
+
+- 仅修复 M2.3 独立验收的两个 P2 缺陷，新增 `a2_0_calibration/miaofa_readonly/m2_3_isolated/m2_3_1_orchestrator.py` / `test_m2_3_1.py` / `M2_3_1_test_report.json` / `M2_3_1_fix_report.md`；M2.3 原始提交与报告原样保留，未覆盖。
+- **缺陷 A（崩溃 owner 恢复竞争）**：`_recover_stale_owner()` 全程在 OS 锁保护下完成读 owner → 复核 PID+token → `os_replace` 原子移出旧 owner → 删除隔离副本，不再「先释放探测锁再无条件删除」。T09 修复前复现 B 新 token 被误删，修复后 B 接管被 OS 锁挡住且旧 token 条件删除被拒绝。
+- **缺陷 B（正常编排跳过孤儿清理）**：`run_industry_stages_v3_1()` 持锁期间改用 `_cleanup_under_held_lock()`，显式区分自身 owner 与外来 owner；T10 从真实入口验证死 PID `.tmp` 被清理、活 PID `.tmp` 保留；T11 真实子进程持锁时 owner 与全部临时文件均不被清理、编排器返回 `stage_lock_busy`。
+- `test_m2_3_1.py` **4 PASS / 0 FAIL**（T09/T10/T11/T12），18 个妙法生产文件 SHA 与生产四缓存状态不变；同进程内多线程并发、PID 复用、`.recovering.<token>` 残留等边界已在报告中如实登记。仍不代表生产接入授权。
