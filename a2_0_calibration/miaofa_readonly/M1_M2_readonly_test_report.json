@@ -1,0 +1,107 @@
+{
+  "phase": "M1+M2-readonly-isolated-verification",
+  "readonly": true,
+  "production_written": false,
+  "checked_at": "2026-12-30T17:37:04+08:00",
+  "total": 8,
+  "passed": 8,
+  "failed": 0,
+  "tests": [
+    {
+      "id": "T01",
+      "name": "miaofa_production_files_unchanged",
+      "status": "PASS",
+      "detail": {
+        "checked": 10,
+        "changed": {}
+      }
+    },
+    {
+      "id": "T02",
+      "name": "m1_all_suspect_rows_confirmed_suspension_by_tdx",
+      "status": "PASS",
+      "detail": {
+        "checked": 1836,
+        "class_counts": {
+          "CONFIRMED_SUSPENSION_NO_BAR": 1836
+        }
+      }
+    },
+    {
+      "id": "T03",
+      "name": "m1_20261229_panel_vs_tdx_no_conflict",
+      "status": "PASS",
+      "detail": {
+        "both_traded_or_both_zero": 5225,
+        "both_missing": 3
+      }
+    },
+    {
+      "id": "T04",
+      "name": "m1_production_audit_status_untouched",
+      "status": "PASS",
+      "detail": {
+        "suspected_count": 1332,
+        "confirmed_count": 0,
+        "unconfirmed_count": 1332,
+        "excluded_count": 1332,
+        "affected_codes": 322,
+        "recognition_basis": "tq_fill_data_true_heuristic",
+        "verification_source": "none",
+        "audit_status": "suspected_only_not_cross_validated",
+        "audit_asof": 20261229
+      }
+    },
+    {
+      "id": "T05",
+      "name": "m2_cache_date_snapshot_captured",
+      "status": "PASS",
+      "detail": {
+        "data/rrg_a_000300.json": "20261229",
+        "data/rrg_b_880008.json": "20261225",
+        "data/sector_breadth.json": "20261225",
+        "data/industry_leadership.json": "20261229",
+        "data/history/daily/20261229/rrg.json": "20261225",
+        "data/history/daily/20261229/industry_breadth.json": "20261225",
+        "data/history/daily/20261229/industry_leadership.json": "20261225",
+        "data/history/daily/20261225/rrg.json": "20261225",
+        "data/history/daily/20261225/industry_breadth.json": "20261225"
+      }
+    },
+    {
+      "id": "T06",
+      "name": "m2_benchmark_day_ready_20261230",
+      "status": "PASS",
+      "detail": [
+        {
+          "path": "C:\\new_tdx_mock\\vipdoc\\sh\\lday\\sh000300.day",
+          "rows": 1313,
+          "last_date": 20261230,
+          "sha256": "1f7f5309a436fa8c"
+        },
+        {
+          "path": "C:\\new_tdx_mock\\vipdoc\\sh\\lday\\sh880008.day",
+          "rows": 1312,
+          "last_date": 20261230,
+          "sha256": "ed3ddcff98f156c5"
+        }
+      ]
+    },
+    {
+      "id": "T07",
+      "name": "m2_close_pipeline_excludes_rrg_and_breadth",
+      "status": "PASS",
+      "detail": "close_pipeline.py 仅含 5 阶段，无 RRG/行业广度/领导力调用"
+    },
+    {
+      "id": "T08",
+      "name": "m2_frontend_date_guards_present",
+      "status": "PASS",
+      "detail": [
+        "web/c3_rrg_deck.js",
+        "web/c3_industry_breadth.js",
+        "web/env.js"
+      ]
+    }
+  ]
+}

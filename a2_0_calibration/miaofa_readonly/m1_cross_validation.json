@@ -1,0 +1,223 @@
+{
+  "phase": "M1-readonly-cross-validation",
+  "readonly": true,
+  "production_written": false,
+  "sources": {
+    "panel": {
+      "path": "data/_mbi_raw.npz",
+      "sha256": "b6affc65b0035c146bca0530a0e68d6b12fb265ffc6774c7b90b63c879432c27",
+      "shape": [
+        850,
+        5228
+      ],
+      "date_range": [
+        20230629,
+        20261229
+      ]
+    },
+    "leadership": {
+      "path": "data/industry_leadership.json",
+      "sha256": "b0c4d909434dd700fbffc2d2383570f35f17ef4e6ca877a8139deb5f6eca9c0e",
+      "date": "20261229",
+      "fill_audit": {
+        "suspected_count": 1332,
+        "confirmed_count": 0,
+        "unconfirmed_count": 1332,
+        "excluded_count": 1332,
+        "affected_codes": 322,
+        "recognition_basis": "tq_fill_data_true_heuristic",
+        "verification_source": "none",
+        "audit_status": "suspected_only_not_cross_validated",
+        "audit_asof": 20261229
+      }
+    },
+    "independent_source": "C:/new_tdx_mock/vipdoc/{sh,sz}/lday/*.day (未复权, 32B/bar)"
+  },
+  "heuristic": "a[i]>0 and a[i]==a[i-1] and c/h/l[i]==c/h/l[i-1] (sector_breadth._mark_duplicate_fill_rows)",
+  "window": {
+    "bars": 260,
+    "date_from": 20251203,
+    "date_to": 20261229
+  },
+  "panel_replay": {
+    "suspect_rows": 1836,
+    "affected_codes": 442,
+    "leadership_suspect_rows_on_4301_universe": 1332,
+    "leadership_affected_codes": 322,
+    "note": "面板回放覆盖全市场 5228 只；leadership 仅覆盖 4301 只成分股，故前者为超集"
+  },
+  "cross_validation": {
+    "total_checked": 1836,
+    "confirmed_fill_or_suspension": 1836,
+    "confirmed_zero_trade": 0,
+    "confirmed_suspension_no_bar": 1836,
+    "contradicts_fill_real_trade": 0,
+    "real_duplicate_bar_rare": 0,
+    "unknown": 0,
+    "class_counts": {
+      "CONFIRMED_SUSPENSION_NO_BAR": 1836
+    },
+    "evidence_samples": {
+      "CONFIRMED_SUSPENSION_NO_BAR": [
+        {
+          "code": "002235.SZ",
+          "date": 20251204,
+          "prev_date": 20251203,
+          "panel_amount": 2067645600.0,
+          "tdx_amount": null,
+          "tdx_prev_amount": null,
+          "tdx_volume": null
+        },
+        {
+          "code": "002769.SZ",
+          "date": 20251204,
+          "prev_date": 20251203,
+          "panel_amount": 277838500.0,
+          "tdx_amount": null,
+          "tdx_prev_amount": 277838528.0,
+          "tdx_volume": null
+        },
+        {
+          "code": "002812.SZ",
+          "date": 20251204,
+          "prev_date": 20251203,
+          "panel_amount": 1922841300.0,
+          "tdx_amount": null,
+          "tdx_prev_amount": null,
+          "tdx_volume": null
+        },
+        {
+          "code": "300165.SZ",
+          "date": 20251204,
+          "prev_date": 20251203,
+          "panel_amount": 16450900.0,
+          "tdx_amount": null,
+          "tdx_prev_amount": null,
+          "tdx_volume": null
+        },
+        {
+          "code": "300710.SZ",
+          "date": 20251204,
+          "prev_date": 20251203,
+          "panel_amount": 397362000.0,
+          "tdx_amount": null,
+          "tdx_prev_amount": 397361984.0,
+          "tdx_volume": null
+        },
+        {
+          "code": "600222.SH",
+          "date": 20251204,
+          "prev_date": 20251203,
+          "panel_amount": 766022500.0,
+          "tdx_amount": null,
+          "tdx_prev_amount": null,
+          "tdx_volume": null
+        }
+      ]
+    }
+  },
+  "top_dates": [
+    [
+      20260429,
+      41
+    ],
+    [
+      20260430,
+      39
+    ],
+    [
+      20260428,
+      19
+    ],
+    [
+      20260113,
+      17
+    ],
+    [
+      20251222,
+      16
+    ],
+    [
+      20260114,
+      16
+    ],
+    [
+      20260330,
+      16
+    ],
+    [
+      20251210,
+      15
+    ],
+    [
+      20251223,
+      14
+    ],
+    [
+      20260115,
+      14
+    ],
+    [
+      20260331,
+      14
+    ],
+    [
+      20260427,
+      14
+    ]
+  ],
+  "top_codes": [
+    [
+      "600735.SH",
+      41
+    ],
+    [
+      "001331.SZ",
+      29
+    ],
+    [
+      "002969.SZ",
+      17
+    ],
+    [
+      "002931.SZ",
+      17
+    ],
+    [
+      "603213.SH",
+      17
+    ],
+    [
+      "601995.SH",
+      16
+    ],
+    [
+      "002155.SZ",
+      15
+    ],
+    [
+      "002445.SZ",
+      15
+    ],
+    [
+      "600180.SH",
+      14
+    ],
+    [
+      "300862.SZ",
+      13
+    ],
+    [
+      "600825.SH",
+      13
+    ],
+    [
+      "600491.SH",
+      12
+    ]
+  ],
+  "last_day_20261229_panel_vs_tdx": {
+    "both_traded_or_both_zero": 5225,
+    "both_missing": 3
+  }
+}

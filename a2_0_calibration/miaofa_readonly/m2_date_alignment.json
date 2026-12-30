@@ -1,0 +1,170 @@
+{
+  "phase": "M2-readonly-date-alignment",
+  "readonly": true,
+  "production_written": false,
+  "cache_snapshots": [
+    {
+      "path": "data/rrg_a_000300.json",
+      "sha256": "d18856f680fb770661cf32bb5b0506fd6b13172f7da9c0f2a222c9420aec8e29",
+      "mtime": "2026-12-29T22:06:31",
+      "meta": {
+        "date": "20261229",
+        "generated_at": "2026-12-29 22:06:31",
+        "cached": false,
+        "cache_version": "1.16.1-input-sha256",
+        "mode": "a",
+        "bench": "000300",
+        "n": 26
+      }
+    },
+    {
+      "path": "data/rrg_b_880008.json",
+      "sha256": "7820bc5b2d6feb6e27ea76bb6f46b8e92f6f558482fe898f8e627c8f929583a0",
+      "mtime": "2026-12-27T13:00:52",
+      "meta": {
+        "date": "20261225",
+        "generated_at": "2026-12-27 13:00:52",
+        "cached": false,
+        "cache_version": "1.16.1-input-sha256",
+        "mode": "b",
+        "bench": "880008",
+        "n": 20
+      }
+    },
+    {
+      "path": "data/sector_breadth.json",
+      "sha256": "6ed127c3fd1cc7595ef8dc9ebb18ef58addf3d475fbee49e6b104921f71aa497",
+      "mtime": "2026-12-27T13:02:14",
+      "meta": {
+        "date": "20261225",
+        "generated_at": "2026-12-27 13:02:14",
+        "stocks_total": 5578
+      }
+    },
+    {
+      "path": "data/industry_leadership.json",
+      "sha256": "b0c4d909434dd700fbffc2d2383570f35f17ef4e6ca877a8139deb5f6eca9c0e",
+      "mtime": "2026-12-29T22:07:03",
+      "meta": {
+        "date": "20261229",
+        "generated_at": "2026-12-29 22:07:03",
+        "target_date": "20261229",
+        "qbars_date": "20261229",
+        "rrg_date": "20261229",
+        "breadth_date": "20261229",
+        "date_aligned": true,
+        "bench": "000300",
+        "n": 26,
+        "stocks_total": 4301,
+        "stocks_valid": 4276,
+        "stocks_suspended": 5,
+        "stocks_missing": 20
+      }
+    },
+    {
+      "path": "data/history/daily/20261229/rrg.json",
+      "sha256": "c929799692930e712b5af45c455d3f1adc8f4a2a9fb2f7de9cc0ac106241403f",
+      "mtime": "2026-12-29T21:40:55",
+      "meta": {
+        "date": "20261225",
+        "generated_at": "2026-12-27 17:11:33",
+        "cached": false,
+        "cache_version": "1.16.1-input-sha256",
+        "mode": "a",
+        "bench": "000300",
+        "n": 26
+      }
+    },
+    {
+      "path": "data/history/daily/20261229/industry_breadth.json",
+      "sha256": "d9228442c2d495760686c92ab7664fb5254cd6e603b2c63f4458889863d48abf",
+      "mtime": "2026-12-29T21:40:55",
+      "meta": {
+        "date": "20261225",
+        "generated_at": "2026-12-27 13:02:14",
+        "stocks_total": 5578
+      }
+    },
+    {
+      "path": "data/history/daily/20261229/industry_leadership.json",
+      "sha256": "e8b610148a9afa2bc58a7fdb0b0311b573fb58a7530b7a7bdab79931c6675df5",
+      "mtime": "2026-12-29T21:40:55",
+      "meta": {
+        "date": "20261225",
+        "generated_at": "2026-12-27 23:36:19",
+        "target_date": "20261225",
+        "qbars_date": "20261225",
+        "rrg_date": "20261225",
+        "breadth_date": "20261225",
+        "date_aligned": true,
+        "bench": "000300",
+        "n": 26,
+        "stocks_total": 4299,
+        "stocks_valid": 4276,
+        "stocks_suspended": 3,
+        "stocks_missing": 20
+      }
+    },
+    {
+      "path": "data/history/daily/20261225/rrg.json",
+      "sha256": "c59f5f140b0e5a81fed940bee6ed22256e33012f36c3b6d67e5fe13f96ccb472",
+      "mtime": "2026-12-27T13:57:45",
+      "meta": {
+        "date": "20261225",
+        "generated_at": "2026-12-27 13:54:05",
+        "cached": false,
+        "cache_version": "1.16.1-input-sha256",
+        "mode": "a",
+        "bench": "000300",
+        "n": 26
+      }
+    },
+    {
+      "path": "data/history/daily/20261225/industry_breadth.json",
+      "sha256": "d9228442c2d495760686c92ab7664fb5254cd6e603b2c63f4458889863d48abf",
+      "mtime": "2026-12-27T13:57:45",
+      "meta": {
+        "date": "20261225",
+        "generated_at": "2026-12-27 13:02:14",
+        "stocks_total": 5578
+      }
+    }
+  ],
+  "benchmark_day_files": [
+    {
+      "path": "C:\\new_tdx_mock\\vipdoc\\sh\\lday\\sh000300.day",
+      "rows": 1313,
+      "last_date": 20261230,
+      "sha256": "1f7f5309a436fa8c"
+    },
+    {
+      "path": "C:\\new_tdx_mock\\vipdoc\\sh\\lday\\sh880008.day",
+      "rows": 1312,
+      "last_date": 20261230,
+      "sha256": "ed3ddcff98f156c5"
+    }
+  ],
+  "source_evidence": {
+    "close_pipeline_stages": [
+      "wait_calendar",
+      "market_breadth.py --auto",
+      "scan_market.py",
+      "regime_check",
+      "market_breadth_intel.py --auto"
+    ],
+    "close_pipeline_covers_rrg_or_sector_breadth": false,
+    "rrg_load": "python/rrg.py:861 load(mode, bench, refresh=False) -> _cache_valid (cache_version + bench last_date + input_fingerprints)",
+    "rrg_api": "python/serve.py:827 _api_rrg -> rrg.load(mode, bench, refresh=refresh), refresh default 0",
+    "sector_breadth_load": "python/sector_breadth.py:1710 load(refresh=False, max_age_s=600) -> age<=600 and sig==_sig()",
+    "sector_breadth_api": "python/serve.py:940 _api_sector_breadth -> sector_breadth.load(...), refresh default 0",
+    "industry_leadership_load": "python/industry_leadership.py:761 load(refresh=False, max_age_s=600)",
+    "industry_leadership_api": "python/serve.py:844 _api_industry_leadership -> load_readonly(600) or load(600)",
+    "frontend_guards": [
+      "web/rrg.js:168 显示数据日 d.date",
+      "web/industry.js:265,284-285 显示数据日与 RRG/广度日期警告",
+      "web/c3_rrg_deck.js:120-165 日期不一致时不标 VERIFIED",
+      "web/c3_industry_breadth.js:161-216 广度日期与扫描日期不一致时标未验证",
+      "web/env.js:84-98 列出各模块 asof 日期"
+    ]
+  }
+}
