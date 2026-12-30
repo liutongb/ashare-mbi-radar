@@ -107,3 +107,10 @@
 - 交付位于 `a2_0_calibration/miaofa_readonly/`（8 个文件 + 汇总报告），自检 `M1_M2_readonly_test_report.json` **8 PASS / 0 FAIL**，妙法生产文件 SHA 全程未变；未调用 TQ 会话、未改缓存、未重启 8899、未部署页面、未启动 PIT / RRG 重写 / Radar 行业映射 / A2.1。
 - **M1（1332 条疑似 TQ 前值填充）**：已证实 1332 条是 260 日窗口累计行（322 只），非 12/29 当日 1332 只；当日按停牌语义排除 5 只。全市场 5228 只回放同判据得 1836 条 / 442 只（超集），逐条对照通达信本地 `.day` 独立源 **1836/1836 全部为停牌无 bar、0 条与真实成交矛盾、0 UNKNOWN**，启发式置 `amount=0` 方向正确。尚未证实：1332 条原始明细未落盘无法逐条 ID 对齐；生产 `confirmed_count=0` 未变；未做同批 TQ `fill_data=True/False` 对照。建议最小修复：落盘 `fill_audit` 明细 + 独立源批量确认后调用 `_confirm_fill_rows()` + 统一窗口口径表述。
 - **M2（RRG 与行业广度日期对齐）**：已证实根因是**调度缺口**而非缓存键失效或模型错误。`close_pipeline.py` 5 阶段闭环未覆盖 RRG A/B、`sector_breadth.py`、`industry_leadership.py`，四模块均按需懒重建；12/29 22:06~22:07 仅重建 A 与 leadership（20261229），B 与 sector_breadth 停留 20261225；基准 `sh000300.day`/`sh880008.day` 已到 20261230 仍未触发。展示层二级页可混看不同日期，C3 结论层有日期硬闸门标「未验证」。建议最小修复：收盘闭环末尾补齐四个重建阶段（失败仅告警）+ 统一四模块 asof 与前端提示 + 快照冻结前日期校验。
+
+## 妙法 M2.1 隔离修复 + M1.1 审计证据补全（2026-12-30，待评审，未部署）
+
+- 交付位于 `a2_0_calibration/miaofa_readonly/m2_1_isolated/`（5 个文件）与 `m1_1_isolated/`（6 个文件）；**均为隔离实现与测试，未改妙法生产代码/缓存/8899/前端，未启动 PIT、Radar 行业映射、A2.1 或生产接入**；与 Radar 严格分离。
+- **M2.1**：`close_pipeline_industry.py` 在隔离目录中实现 `rrg_a → rrg_b → sector_breadth → industry_leadership` 四阶段串行重建、逐阶段六要素审计（计划日/实际数据日/起止时间/结果/文件 SHA/失败原因）、append-only journal、原子写与幂等复用、单模块失败仅 WARN 不阻断核心扫描、统一日期闸门与页面展示一致性闸门。`test_m2_1.py` **21 PASS / 0 FAIL**（覆盖全成功、单模块失败、两模块日期不一致、旧缓存、重复执行、中途退出恢复、下一交易日恢复、页面/后台日期不一致及 C3 源码硬闸门）。
+- **M1.1**：原 1332 条 `fill_audit` 明细从未落盘，无法逐条 ID 精确对应；`m1_1_audit.py` 直接复用生产 `_mark_duplicate_fill_rows()` 在 `_mbi_raw.npz` 260 日窗口确定性重生成 **1836 条 / 442 只**逐条清单（`M1_1_audit_records.jsonl`，含代码/日期/字段/依据/源文件 SHA/独立 `.day` 文件 SHA），逐条精确匹配独立 `.day`：**1836/1836 目标日无 bar、0 条真实成交、0 UNKNOWN**。按「不得仅凭无 `.day` 记录认定停牌」严格分类为 `无行情记录但原因未确认 = 1836`、**`确认停牌 = 0`**，生产 `confirmed_count=0` / `audit_status=suspected_only_not_cross_validated` 未改（对 M1 报告中「停牌无 bar」表述的证据边界收口）。`verify_m1_1.py` **8 PASS / 0 FAIL**。
+- 保留项：Radar A2 的 **D1（`prec` 全轴无有效值却列必需字段）仍为未解 P0 阻断项**；A2.0 的 **98%/95%/0.90 仅为候选阈值，非生产批准标准**。

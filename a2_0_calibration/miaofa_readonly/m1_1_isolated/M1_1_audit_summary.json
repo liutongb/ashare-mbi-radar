@@ -1,0 +1,42 @@
+{
+  "stage": "M1.1 isolated",
+  "boundary": "只读重建与交叉核对；原 1332 条明细从未落盘，本清单为确定性重新生成，不修改生产确认状态",
+  "window": {
+    "start": "20251203",
+    "end": "20261229",
+    "bars": 260
+  },
+  "panel": {
+    "file": "data/_mbi_raw.npz",
+    "codes": 5228,
+    "dates": 850,
+    "sha256": "b6affc65b0035c146bca0530a0e68d6b12fb265ffc6774c7b90b63c879432c27"
+  },
+  "production_summary": {
+    "file": "data/industry_leadership.json",
+    "sha256": "b0c4d909434dd700fbffc2d2383570f35f17ef4e6ca877a8139deb5f6eca9c0e",
+    "suspected_count": 1332,
+    "confirmed_count": 0,
+    "unconfirmed_count": 1332,
+    "affected_codes": 322,
+    "audit_status": "suspected_only_not_cross_validated",
+    "audit_asof": 20261229
+  },
+  "heuristic_source_sha256": "23de166d8b8f1116463e7493ca99d4ec5cd507a9fdbf6144e0e967273310e987",
+  "static_tdxhy_pool_codes": 5676,
+  "static_pool_a_tdxhy_codes": 2421,
+  "regenerated_records": 1836,
+  "regenerated_affected_codes": 442,
+  "regenerated_in_static_tdxhy_pool": 1836,
+  "regenerated_in_pool_a_tdxhy": 774,
+  "regenerated_in_pool_a_tdxhy_codes": 185,
+  "classification_counts": {
+    "无行情记录但原因未确认": 1836
+  },
+  "confirmed_suspension_count": 0,
+  "reconciliation_to_1332": {
+    "original_detail_persisted": false,
+    "exact_id_match_possible": false,
+    "note": "原 1332 条 fill_audit 明细仅存在于 20261229 进程内存、未落盘；本清单为同判据在 _mbi_raw.npz 上的确定性重生成超集（1836 条 / 442 只），其中静态 POOL_A 行业成分子集 774 条 / 185 只；4301 只成分池中 253 只 .BJ 与 1 只 .SH 不在沪深面板，7 个概念板块成分清单需 TQ 会话才能重建（本轮只读边界未调用），因此不能宣称逐条 ID 精确对应 1332 条，confirmed_count 维持 0。"
+  }
+}

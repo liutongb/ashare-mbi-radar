@@ -1,0 +1,150 @@
+{
+  "stage": "M2.1 isolated",
+  "pass": 21,
+  "fail": 0,
+  "cases": [
+    {
+      "name": "T01 四模块全部成功且日期对齐",
+      "pass": true,
+      "detail": "[('rrg_a', 'built', '20261230', '1e9d7c35'), ('rrg_b', 'built', '20261230', '0c7aa02d'), ('sector_breadth', 'built', '20261230', '79e8484b'), ('industry_leadership', 'built', '20261230', 'c26fc0dd')]"
+    },
+    {
+      "name": "T01 阶段记录六要素齐全",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "T01 不阻断核心扫描闭环",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "T02 单模块失败仅 WARN 且记录原因",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "T02 其余三模块成功且核心闭环不受阻",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "T02 日期不一致时禁止综合结论",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "T03 两模块日期不一致被显式识别",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "T03 提示逐一列出各模块日期",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "T04 旧交易日缓存全部触发重建",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "T05 重复执行全部复用、缓存 SHA 不变",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "T05 强制重建数据内容 SHA 不变（仅易变时间戳变化）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "T06 中途退出前已完成阶段有 journal 记录",
+      "pass": true,
+      "detail": "['rrg_a', 'rrg_b']"
+    },
+    {
+      "name": "T06 恢复执行清理孤儿 tmp、复用已完成、补齐剩余",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "T07 下一交易日四模块全部重建并对齐",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "T08 页面展示日与后台不一致时禁止综合结论",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "T08 四模块与页面/扫描全对齐才允许综合结论",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "T08 C3 结论层非 VERIFIED 时阻断",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "T08 C3 源码含日期硬闸门（未修改生产）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "T09 依赖顺序 rrg_a 早于 industry_leadership",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "T09 最小修复不改变既有 5 阶段与失败隔离",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "T10 全部妙法生产源码与缓存 SHA 不变",
+      "pass": true,
+      "detail": "13 files unchanged"
+    }
+  ],
+  "production_sha256": {
+    "data\\rrg_a_000300.json": "d18856f680fb770661cf32bb5b0506fd6b13172f7da9c0f2a222c9420aec8e29",
+    "data\\rrg_b_880008.json": "7820bc5b2d6feb6e27ea76bb6f46b8e92f6f558482fe898f8e627c8f929583a0",
+    "data\\sector_breadth.json": "6ed127c3fd1cc7595ef8dc9ebb18ef58addf3d475fbee49e6b104921f71aa497",
+    "data\\industry_leadership.json": "b0c4d909434dd700fbffc2d2383570f35f17ef4e6ca877a8139deb5f6eca9c0e",
+    "python\\close_pipeline.py": "d6caf43ec71dd57b1292834297576e8d82dc577912a8d74393f485cd4a920f7e",
+    "python\\rrg.py": "773f836baf52d28f04809433e3ae979eb89fda21608aaf01e5bccf2a2c5c2b03",
+    "python\\sector_breadth.py": "23de166d8b8f1116463e7493ca99d4ec5cd507a9fdbf6144e0e967273310e987",
+    "python\\industry_leadership.py": "bf1a710a39147bb9bc67df6b7521f6091be9c2f33b61024666ecf5c57a5f4f03",
+    "python\\serve.py": "e1ad65799ad708eba720a0958a1095c7276587bfa2128bf5296dc65ec5d828c0",
+    "web\\rrg.js": "09d5bc28e87d3483caab385d5dbab1c5e530f557c1a561b85e67f911b855444b",
+    "web\\industry.js": "6f20bc83d09dd501d7510ca87d18c791268cdfae89574d0da38cc4e1241fd891",
+    "web\\c3_rrg_deck.js": "e0802c960a238900f77218949837440d690c537d988dcb508cac9df2cf076225",
+    "web\\c3_industry_breadth.js": "3444c0bd42230e4e5c109e59ab6d900d4a7366ce437ec13392a2fbbbe8e02ae8",
+    "web\\env.js": "641318ebf682bd96073c93dbdd5b583fc68c22ef8aefc1b544fcbf36c0536f9c"
+  },
+  "proposed_order": {
+    "existing_5_stages": [
+      "wait_calendar",
+      "breadth",
+      "scan",
+      "regime_check",
+      "mbi"
+    ],
+    "new_stages_after_mbi": [
+      "rrg_a",
+      "rrg_b",
+      "sector_breadth",
+      "industry_leadership",
+      "industry_date_alignment"
+    ],
+    "execution": "串行；rrg_a 必须早于 industry_leadership；四模块失败仅 WARN",
+    "core_pipeline_unchanged": true,
+    "failure_policy": "单模块失败仅 WARN（异常捕获并写告警），return code 与 sok/rok 不受影响",
+    "cache_write": "temp + fsync + os.replace 原子写；复用同日有效缓存避免副作用",
+    "alignment_gate": "四模块实际数据日全部等于计划交易日才允许 composite_conclusion_allowed=True",
+    "frontend_min_change": "页面展示各自 asof；跨方案/跨模块日期不一致时显式提示并禁止综合结论"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "stage": "M1.1 isolated",
+  "pass": 8,
+  "fail": 0,
+  "cases": [
+    {
+      "name": "V01 逐条清单与汇总一致",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "V02 每条记录字段齐全（代码/日期/字段/依据/源文件 SHA）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "V03 全部记录均完成独立 .day 精确匹配",
+      "pass": true,
+      "detail": "{'无行情记录但原因未确认': 1836}"
+    },
+    {
+      "name": "V04 未凭无 .day 记录认定停牌，确认停牌=0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "V05 生产 confirmed_count / audit_status 未改",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "V06 判据直接复用生产函数且无 TQ 会话调用",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "V07 重建确定性（同输入同输出）",
+      "pass": true,
+      "detail": "{'file_sha256': 'aa92ac3339c79c89003cba66a17bc2bbfaed477074fb6403ce7270f029532276', 'regen_sha256': 'ee8baa39a4b6b5418fff294e0beaea842d71dffdd671db8a95fe5943ff443be0'}"
+    },
+    {
+      "name": "V08 生产输入 SHA 前后不变",
+      "pass": true,
+      "detail": "{'industry_leadership.json': 'b0c4d909434dd700', '_mbi_raw.npz': 'b6affc65b0035c14'}"
+    }
+  ],
+  "audit_records_sha256": "aa92ac3339c79c89003cba66a17bc2bbfaed477074fb6403ce7270f029532276",
+  "production_summary": {
+    "file": "data/industry_leadership.json",
+    "sha256": "b0c4d909434dd700fbffc2d2383570f35f17ef4e6ca877a8139deb5f6eca9c0e",
+    "suspected_count": 1332,
+    "confirmed_count": 0,
+    "unconfirmed_count": 1332,
+    "affected_codes": 322,
+    "audit_status": "suspected_only_not_cross_validated",
+    "audit_asof": 20261229
+  }
+}
