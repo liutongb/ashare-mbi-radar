@@ -33,6 +33,13 @@ def main() -> None:
     raw = io.open(SRC, "rb").read()
     src_sha = hashlib.sha256(raw).hexdigest()
     d = json.loads(raw.decode("utf-8"))
+    # 已有 order_sim_data.json 时沿用其 built_at，保证只更新 HTML 文案/内核时数据快照字节不变
+    built_at = None
+    if os.path.isfile(OUT_JSON):
+        try:
+            built_at = (json.loads(io.open(OUT_JSON, encoding="utf-8").read()).get("meta") or {}).get("built_at")
+        except Exception:
+            built_at = None
 
     # 合并四类逐笔样本并去重（同一订单可能出现在多个抽样类别）
     merged = {}
@@ -84,7 +91,7 @@ def main() -> None:
     payload = {
         "meta": {
             "panel_version": "B-stage/1.0",
-            "built_at": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
+            "built_at": built_at or datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
             "source_path": SRC,
             "source_sha256": src_sha,
             "source_bytes": len(raw),
@@ -107,9 +114,14 @@ def main() -> None:
         "data_gaps": data_gaps
     }
 
-    with io.open(OUT_JSON, "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, indent=2)
-    print("BUILT_JSON", OUT_JSON, os.path.getsize(OUT_JSON), "bytes", "samples", len(samples))
+    out_text = json.dumps(payload, ensure_ascii=False, indent=2)
+    out_bytes = out_text.replace("\r\n", "\n").replace("\n", "\r\n").encode("utf-8")
+    if not (os.path.isfile(OUT_JSON) and io.open(OUT_JSON, "rb").read() == out_bytes):
+        with io.open(OUT_JSON, "w", encoding="utf-8", newline="\r\n") as f:
+            f.write(out_text)
+        print("BUILT_JSON", OUT_JSON, os.path.getsize(OUT_JSON), "bytes", "samples", len(samples))
+    else:
+        print("JSON_UNCHANGED", OUT_JSON, os.path.getsize(OUT_JSON), "bytes", "samples", len(samples))
 
     core_js = io.open(CORE_JS, encoding="utf-8").read()
     payload_json = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
@@ -211,7 +223,7 @@ footer{color:var(--dim);font-size:11.5px;margin-top:18px;border-top:1px solid va
 
 <div class="grid2">
   <div class="card">
-    <h2>全量订单状态分布（40,212 笔 · 互斥分类）</h2>
+    <h2>全量订单状态分布（40,212 笔 · 五类计数合计）</h2>
     <div id="statusBars"></div>
   </div>
   <div class="card">
@@ -243,7 +255,7 @@ footer{color:var(--dim);font-size:11.5px;margin-top:18px;border-top:1px solid va
     <div id="reconBox"></div>
   </div>
   <div class="card">
-    <h2>内核自检（9 项）</h2>
+    <h2>内核自检（9 项 · 证据来源分级）</h2>
     <div id="checkBox"></div>
   </div>
 </div>
@@ -290,7 +302,7 @@ var kpis = [
   ['未解决卖出 unresolved_exit', OS.int(sc.unresolved_exit), OS.pct(100*sc.unresolved_exit/total)],
   ['数据末日仍持仓', OS.int(sc.data_end_open), 'pending_exit ' + OS.int(PAYLOAD.scope.pending_exit_count)],
   ['资金受限批次', OS.int(PAYLOAD.scope.capital_blocked_batches), '真实为 0 · 不编造'],
-  ['订单对账', PAYLOAD.order_reconciliation.allPass?'PASS':'FAIL', OS.int(PAYLOAD.order_reconciliation.orders_checked)+' 笔全检']
+  ['订单对账', PAYLOAD.order_reconciliation.allPass?'PASS':'FAIL', '上游已落盘 '+OS.int(PAYLOAD.order_reconciliation.orders_checked)+' 笔全检']
 ];
 $('kpis').innerHTML = kpis.map(function(k){
   return '<div class="kpi"><div class="lbl">'+esc(k[0])+'</div><div class="val mono">'+esc(k[1])+'</div><div class="hint">'+esc(k[2])+'</div></div>';
@@ -302,7 +314,8 @@ $('checkLine').textContent = '内核自检 ' + R.checks_pass + '/' + R.checks_to
 
 $('scopeNotice').innerHTML = '<div class="notice">源文件 <b>只落盘全量状态计数与逐笔抽样</b>：' +
   OS.int(total) + ' 笔为全量统计；逐笔明细表为 <b>' + R.sample_count + ' 条真实抽样（' +
-  PAYLOAD.sample_stats.raw_rows + ' 行去重）</b>，<b>不可作为全量订单查询</b>。所有汇总数值均可追溯至源文件，未作插值或重算。</div>';
+  PAYLOAD.sample_stats.raw_rows + ' 行按「样本去重键」(hold, code, entryDate, status, exitStartDate) 去重）</b>，' +
+  '<b>不可作为全量订单查询</b>；该键为样本去重键，非源数据全局唯一订单 ID。所有汇总数值均可追溯至源文件，未作插值或重算。</div>';
 var navR = (PAYLOAD.order_reconciliation && PAYLOAD.order_reconciliation.navReconciliation) || {};
 $('navNotice').innerHTML = '<b>逐日 NAV / 现金 / 持仓变化：源数据未落盘（NOT_AVAILABLE_IN_SOURCE）</b>，因此本页不绘制逐日曲线。' +
   '真实勾稽汇总：' + Object.keys(navR).map(function(h){
@@ -378,12 +391,16 @@ renderRows();
 
 var recon=PAYLOAD.order_reconciliation||{};
 var vio=recon.violations||{};
-$('reconBox').innerHTML='<div class="sub" style="margin-bottom:10px">核对 '+OS.int(recon.orders_checked)+' 笔 · 容差 ±'+recon.tolerance_abs+' 元 · allPass = <b>'+(recon.allPass?'true':'false')+'</b></div>'+
+$('reconBox').innerHTML='<div class="sub" style="margin-bottom:10px">上游已落盘验证结果（非本面板逐笔复算）：核对 '+OS.int(recon.orders_checked)+' 笔 · 容差 ±'+recon.tolerance_abs+' 元 · allPass = <b>'+(recon.allPass?'true':'false')+'</b></div>'+
   Object.keys(vio).map(function(k){
     return '<div class="check"><span class="mono">'+esc(k)+'</span><span class="'+(vio[k]===0?'ok':'bad')+'">'+vio[k]+'</span></div>';
   }).join('')+'<div class="sub" style="margin-top:10px">规则：'+esc((recon.rules||[]).join(' ｜ '))+'</div>';
 
-$('checkBox').innerHTML=R.checks.map(function(c){
+$('checkBox').innerHTML='<div class="sub" style="margin-bottom:10px"><b>证据来源区分：</b>' +
+  'C01–C06、C09 为<b>本面板独立验证</b>（基于落盘快照的计数、整手、金额勾稽、样本原因与续挂记录）；' +
+  'C07、C08 为<b>上游已落盘验证结果</b>（核对 radar_v95_exec.py 落盘的全量对账摘要与逐日 NAV 勾稽汇总）。' +
+  '本面板不持有全量逐笔订单与逐日 NAV 数组，故不构成全量逐笔独立复算或净值曲线还原；1% 参与率亦沿用上游规则，未逐笔独立复算。</div>' +
+  R.checks.map(function(c){
   return '<div class="check"><span>'+esc(c.id+' · '+c.label)+'</span><span class="'+(c.pass?'ok':'bad')+'">'+(c.pass?'PASS':'FAIL')+'</span></div>'+
     '<div class="sub" style="margin:-4px 0 6px">'+esc(c.detail)+'</div>';
 }).join('');

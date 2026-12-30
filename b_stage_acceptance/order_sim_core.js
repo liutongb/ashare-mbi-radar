@@ -89,19 +89,31 @@
     function add(id, label, pass, detail) {
       checks.push({ id: id, label: label, pass: !!pass, detail: detail || "" });
     }
-    add("C01", "全量状态互斥且合计等于 total_orders", keys.length === 5 && sum === total,
-      "status 合计 " + int(sum) + " / total_orders " + int(total));
+    add("C01", "全量状态计数合计等于 total_orders", keys.length === 5 && sum === total,
+      "status 合计 " + int(sum) + " / total_orders " + int(total) + "（仅校验加总，不证明原始订单层面互斥）");
 
     var byHoldOK = true, byHoldDetail = [];
-    Object.keys(scope.counts_by_hold || {}).forEach(function (h) {
+    var holdKeys = Object.keys(scope.counts_by_hold || {});
+    var holdSum = 0, holdStatusSum = {};
+    holdKeys.forEach(function (h) {
       var ch = scope.counts_by_hold[h], s = 0;
-      Object.keys(ch).forEach(function (k) { s += Number(ch[k] || 0); });
-      var expected = keys.reduce(function (a, k) { a += Number((c[k] || 0) * 0); return a; }, 0);
+      keys.forEach(function (k) {
+        var v = Number(ch[k] || 0);
+        s += v;
+        holdSum += v;
+        holdStatusSum[k] = (holdStatusSum[k] || 0) + v;
+      });
+      Object.keys(ch).forEach(function (k) {
+        if (keys.indexOf(k) < 0 && Number(ch[k] || 0) !== 0) byHoldOK = false;
+      });
       byHoldDetail.push("hold=" + h + " 合计 " + int(s));
-      if (s <= 0 || s > total) byHoldOK = false;
-      void expected;
     });
-    add("C02", "分持有期统计非空且不超过全量", byHoldOK, byHoldDetail.join("；"));
+    keys.forEach(function (k) {
+      if (Number(holdStatusSum[k] || 0) !== Number(c[k] || 0)) byHoldOK = false;
+    });
+    if (holdKeys.length === 0 || holdSum !== total) byHoldOK = false;
+    add("C02", "分持有期逐状态计数与全量一致且两档合计等于 total_orders", byHoldOK,
+      byHoldDetail.join("；") + "；两档合计 " + int(holdSum) + " / " + int(total));
 
     var lotBad = samples.filter(function (o) {
       return [o.target_shares, o.filled_buy_shares, o.filled_sell_shares].some(function (x) {
@@ -123,8 +135,8 @@
     add("C06", "部分成交样本保留卖出续挂记录", partialNoSell === 0,
       "缺续挂记录 " + partialNoSell + " 条；多日卖出样本 " + multiSell + " 条");
 
-    add("C07", "全量订单对账无违规", recon.allPass === true && violationSum === 0 && recon.orders_checked === total,
-      "核对 " + int(recon.orders_checked || 0) + " 笔，违规合计 " + violationSum);
+    add("C07", "上游全量订单对账摘要完整且无违规", recon.allPass === true && violationSum === 0 && recon.orders_checked === total,
+      "上游已落盘摘要核对 " + int(recon.orders_checked || 0) + " 笔，违规合计 " + violationSum + "（非本面板逐笔复算）");
 
     var navOK = Object.keys(navR).length === 2 && Object.keys(navR).every(function (h) {
       var x = navR[h];
