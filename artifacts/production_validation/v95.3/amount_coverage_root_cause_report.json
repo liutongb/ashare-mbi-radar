@@ -1,0 +1,71 @@
+{
+  "report_version": "v95.3-amount-coverage-investigation/1",
+  "created_at": "2026-12-30T16:26:02+08:00",
+  "read_only": true,
+  "no_imputation": true,
+  "verification_day_coverage": {
+    "2026-12-28": {
+      "coverage": 3987,
+      "total": 5220,
+      "pct": 76.379,
+      "amount_nan": 1233,
+      "raw_close_nan": 1140,
+      "close_nan": 18
+    },
+    "2026-12-29": {
+      "coverage": 3839,
+      "total": 5220,
+      "pct": 73.544,
+      "amount_nan": 1381,
+      "raw_close_nan": 1290,
+      "close_nan": 17
+    },
+    "2026-12-30": {
+      "coverage": 5154,
+      "total": 5220,
+      "pct": 98.736,
+      "amount_nan": 66,
+      "raw_close_nan": 16,
+      "close_nan": 16
+    }
+  },
+  "current_cache_coverage": {
+    "2026-12-28": {
+      "coverage": 5184,
+      "pct": 99.31,
+      "backfilled_stocks": 1197,
+      "backfilled_pp": 22.931
+    },
+    "2026-12-29": {
+      "coverage": 5183,
+      "pct": 99.291,
+      "backfilled_stocks": 1344,
+      "backfilled_pp": 25.747
+    },
+    "2026-12-30": {
+      "coverage": 5154,
+      "pct": 98.736,
+      "backfilled_stocks": 0,
+      "backfilled_pp": 0.0
+    }
+  },
+  "pool_delta_all_days": 0,
+  "apparent_jump_29_to_30_pp": 25.192,
+  "apparent_jump_stocks": 1315,
+  "root_cause": "16:00 上游腾讯 qfqday/day 对约 1200~1400 只股票当日未返回 bar（amount/volume/turn 与 raw_close 同步 NaN），导致验证当日 coverage 偏低；次日增量采集 n=12~17 日窗口顺带回填前两日，need_days >50% 阈值未触发定向补抓。",
+  "evidence": [
+    "day_1..3_data_quality.json",
+    "day_1..3_manifest.json",
+    "radar/ext_fetch_log.txt",
+    "radar/radar_update_v2.py"
+  ],
+  "day30_remaining_missing": {
+    "total": 66,
+    "raw_close_and_amount_nan": 16,
+    "raw_close_ok_amount_volume_turn_nan": 50,
+    "consecutive_sh6_block": "sh600160..sh600186 (idx 117..182, 12 runs)",
+    "persistent_all3": 32
+  },
+  "exact_transient_missing_codes_reconstructable": false,
+  "note": "12/28、12/29 当日 ext.npy 快照未逐日保存，无法回溯当时逐只缺失名单；仅聚合计数、SHA 与当前缓存可证。"
+}

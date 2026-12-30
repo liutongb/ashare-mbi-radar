@@ -1,0 +1,302 @@
+{
+  "expected_date": "2026-12-30",
+  "data_quality": {
+    "expected_date": "2026-12-30",
+    "actual_date": "2026-12-30",
+    "previous_date": "2026-12-29",
+    "stock_count": 5220,
+    "unique_code_count": 5220,
+    "duplicate_records": 0,
+    "shapes": {
+      "arr.npy": [
+        5220,
+        387,
+        4
+      ],
+      "ext.npy": [
+        5220,
+        387,
+        6
+      ],
+      "raw_close.npy": [
+        5220,
+        387
+      ]
+    },
+    "missing_files": [],
+    "close": {
+      "nan": 16,
+      "inf": 0,
+      "zero": 0,
+      "negative": 0,
+      "valid_positive": 5204,
+      "suspended_or_invalid_pct": 0.307
+    },
+    "raw_close": {
+      "nan": 16,
+      "inf": 0,
+      "zero": 0,
+      "negative": 0,
+      "valid_positive": 5204
+    },
+    "amount": {
+      "nan": 66,
+      "inf": 0,
+      "zero": 0,
+      "negative": 0,
+      "coverage": 5154,
+      "coverage_pct": 98.736
+    },
+    "suspended_count": 16,
+    "missing_count": 16,
+    "pool_change_vs_prev": 0,
+    "amount_coverage_change_pp": 25.192,
+    "checks": {
+      "p0": [],
+      "p1": []
+    },
+    "input_version_id": "sha256:7fd8590f4609c4f197adf9e85fd04c4520d7cac42fd17c2ac9cd173a6bd8ac18",
+    "input_files": {
+      "arr.npy": {
+        "path": "C:/Users/Jerry/WorkBuddy/2026-09-18-23-34-53/radar\\arr.npy",
+        "sha256": "122b99d304540eb77b9644bf39ad5b6cc3dae7cb38a982c98fd74fc61fe45c35",
+        "size": 32322368,
+        "mtime": "2026-12-30T16:02:31+08:00"
+      },
+      "ext.npy": {
+        "path": "C:/Users/Jerry/WorkBuddy/2026-09-18-23-34-53/radar\\ext.npy",
+        "sha256": "b96f9c1cc630fda21e9a2ab8b0838d3777263582c500f3cd27bb08ba2c71e508",
+        "size": 48483488,
+        "mtime": "2026-12-30T16:07:11+08:00"
+      },
+      "raw_close.npy": {
+        "path": "C:/Users/Jerry/WorkBuddy/2026-09-18-23-34-53/radar\\raw_close.npy",
+        "sha256": "895ffe0466834049b80b0fe891a1e286ad0a41d42c62e3412812ff17e7b64040",
+        "size": 8080688,
+        "mtime": "2026-12-30T16:09:39+08:00"
+      },
+      "meta.json": {
+        "path": "C:/Users/Jerry/WorkBuddy/2026-09-18-23-34-53/radar\\meta.json",
+        "sha256": "244a82bfb2b7c799f41d6f67796c00522d05d580c942820c525263ffdb2f65bd",
+        "size": 68079,
+        "mtime": "2026-12-30T16:02:31+08:00"
+      },
+      "names.json": {
+        "path": "C:/Users/Jerry/WorkBuddy/2026-09-18-23-34-53/radar\\names.json",
+        "sha256": "bd8bbf5185669289c2567b3036414cb6f342b18a22b0d6cfc03c3d77ee77353c",
+        "size": 145784,
+        "mtime": "2026-09-18T23:56:21+08:00"
+      },
+      "summary.json": {
+        "path": "C:/Users/Jerry/WorkBuddy/2026-09-18-23-34-53/radar\\summary.json",
+        "sha256": "9acf607f412cfafdf63512f550811f7615fd7c782e9ae5572d52f114b1f51e09",
+        "size": 1146,
+        "mtime": "2026-12-30T16:10:25+08:00"
+      },
+      "update_log.txt": {
+        "path": "C:/Users/Jerry/WorkBuddy/2026-09-18-23-34-53/radar\\update_log.txt",
+        "sha256": "1b688a9a6eec924552ca01e1f6aed3db6d7ee1773af5bdae3b70b24fdef9a86e",
+        "size": 873,
+        "mtime": "2026-12-30T16:02:32+08:00"
+      },
+      "ext_fetch_log.txt": {
+        "path": "C:/Users/Jerry/WorkBuddy/2026-09-18-23-34-53/radar\\ext_fetch_log.txt",
+        "sha256": "dd5c9c573cb916cc85ae5842d4d6b54d962751700fc72bdb97a63a34995b54fd",
+        "size": 745,
+        "mtime": "2026-12-30T16:09:39+08:00"
+      },
+      "radar_data.js": {
+        "path": "C:\\Users\\Jerry\\WorkBuddy\\2026-09-18-23-34-53\\radar_data.js",
+        "sha256": "8004a4c7c5e6a1d769e8ee22fa0a3b2fae24ade7a5decc11953f1edf42735454",
+        "size": 2110260,
+        "mtime": "2026-12-30T16:10:33+08:00"
+      },
+      "radar_data.new.js": {
+        "path": "C:/Users/Jerry/WorkBuddy/2026-09-18-23-34-53/radar\\radar_data.new.js",
+        "sha256": "8004a4c7c5e6a1d769e8ee22fa0a3b2fae24ade7a5decc11953f1edf42735454",
+        "size": 2110260,
+        "mtime": "2026-12-30T16:10:33+08:00"
+      }
+    },
+    "checked_at": "2026-12-30T16:19:17+08:00"
+  },
+  "breadth": {
+    "date": "2026-12-30",
+    "values": {
+      "ma5": 23.27,
+      "ma20": 21.31,
+      "ma50": 21.66,
+      "ma120": 15.97,
+      "ma250": 11.01,
+      "bti": 39.81,
+      "nh": 44,
+      "nl": 665,
+      "strong": 3.84,
+      "stage2": 2.02,
+      "adv": 1304,
+      "dec": 3822,
+      "total": 5204
+    },
+    "universe_eff": {
+      "ma5": 5193,
+      "ma20": 5182,
+      "ma50": 5153,
+      "ma120": 5050,
+      "ma250": 4720
+    },
+    "p0p1_flags": {
+      "ma20": true,
+      "ad": true,
+      "bm": true,
+      "mc": true,
+      "amt": true,
+      "hl20": true,
+      "zt": true,
+      "src_days": 387
+    },
+    "checks": {
+      "p0": [],
+      "p1": []
+    },
+    "checked_at": "2026-12-30T16:19:17+08:00"
+  },
+  "regime_swing": {
+    "regime": {
+      "trend": 0.5,
+      "breadth": 0.25,
+      "momentum": 1.0,
+      "riskSafety": 2.33,
+      "risk": 1.67,
+      "state": "Bear / Deterioration",
+      "asOf": "2026-12-30",
+      "stale": false
+    },
+    "swing": {
+      "phase": "Oversold",
+      "startDate": "2026-12-24",
+      "daysInPhase": 5,
+      "asOf": "2026-12-30",
+      "incomplete": false
+    },
+    "breadth_recovery_date": "2026-12-30",
+    "checks": {
+      "p0": [],
+      "p1": []
+    },
+    "checked_at": "2026-12-30T16:19:17+08:00"
+  },
+  "industry": {
+    "status": "NA_DOCUMENTED",
+    "industry_date": null,
+    "industry_count": null,
+    "checks": {
+      "p0": [],
+      "p1": [
+        {
+          "code": "INDUSTRY_MODULE_ABSENT",
+          "detail": "当前生产 radar_data.js 无独立 industry/industryBreadth 模块；本轮不新增开发，记录为已知覆盖范围限制"
+        }
+      ]
+    },
+    "checked_at": "2026-12-30T16:19:17+08:00"
+  },
+  "output_service": {
+    "status": "OK",
+    "page_status": 200,
+    "version": {
+      "programVersion": "v95.2.1",
+      "reportVersion": "v90(9)",
+      "metricSpecVersion": "v95.3",
+      "dataAsOf": "2026-12-30",
+      "dataGeneratedAt": "2026/12/30 16:02:31",
+      "generatedAt": "2026-12-30T16:10:28+08:00",
+      "timezone": "Asia/Shanghai",
+      "data_as_of": "2026-12-30",
+      "market_last_update_at": "2026-12-30T16:02:31+08:00",
+      "report_generated_at": "2026-12-30T16:10:28+08:00",
+      "summary_exported_at": "2026-12-30T16:10:28+08:00",
+      "timeSemantics": {
+        "data_as_of": "行情数据所属交易日（收盘数据日期）",
+        "market_last_update_at": "本地行情数据文件最后生成时间（非浏览器打开时间）",
+        "report_generated_at": "本报告/统计汇总生成时间（Asia/Shanghai ISO 8601）",
+        "summary_exported_at": "summary JSON 导出时间，与 report_generated_at 同源",
+        "timezone": "全部时间戳统一 Asia/Shanghai (+08:00) ISO 8601"
+      },
+      "historyDays": 2825,
+      "localStockDays": 384,
+      "featureTagsNote": "页面内 v91 / v92 / v93 / v94 / v95 标签为功能引入版本溯源，不代表当前程序版本；当前程序版本统一为 v95.2.1，对应报告 v90(9)、指标口径 v95.3。",
+      "changelog": [
+        "v93 P0-1：RS四象限数量N(只)与比例P(%)分列 + 四项程序断言",
+        "v93 P0-2：强势股组合有效样本审计（Rolling/Non-overlap/Event Cluster Bootstrap/年度/Regime/成本/NAV/MDD）",
+        "v93 P0-3：Risk Safety 仓位边界测试与覆盖率/状态/回退比例披露",
+        "v93 P0-4：Swing Timing × 低点共振三模块解耦 + 连续确认天数与滞回",
+        "v93 P1-1：背离可靠性 BH FDR + 时间区块 Bootstrap + 事件聚类",
+        "v93 P1-2：广度修复质量连续天数/首次满足/最近失效/5与20日变化",
+        "v93 P1-3：程序/报告/指标口径版本与数据生成时间统一",
+        "v94 P0-1：Point-in-Time Universe 逐日审计与 SURVIVORSHIP_BIAS_NOT_RESOLVED 标记",
+        "v94 P0-2：复权价格/公司行为审计（20+样本）与数据源标签修正",
+        "v94 P1-1：独立样本 Bootstrap 与滚动区块 Bootstrap 分离 + N≤10 探索性标记",
+        "v94 P1-2：A股实际成交约束情景模拟（涨跌停/停牌/T+1/流动性/冲击成本/印花税）",
+        "v94 P1-3：时间语义 ISO8601 + pp/% 单位统一",
+        "v95 P0-1：组合成交价切换未复权（buy=raw open / sell=raw close）；跌停停牌不强制平仓，UNRESOLVED_EXIT 继续盯市",
+        "v95 P0-2：PIT 250日口径改为滚动窗口，与 MA250 对账；20个抽查日 + 退市/ST数据源研究（缺失仍标记）",
+        "v95 P1-1：独立组合逐笔样本（起止日期/收益/极值/标准差）+ 时间顺序 Walk-forward",
+        "v95 P1-2：MA250 vs PIT 逐股对账（4717 vs 3514，1203 只 live 非 traded；旧 PIT 308 只累计口径差异）",
+        "v95 P1-3：复权样本按板块×幅度分层（36只），全样本 ret20/ret126 差异分布",
+        "v95.1 P0-1：逐笔订单状态机——卖出端 1% 成交额参与上限、部分卖出后剩余股数续挂、逐日重算卖出冲击成本、现金时点无前视",
+        "v95.1 P0-2：成交率拆分为 buy_order/buy_amount/sell_order/sell_amount/full_exit/unresolved_exit 六项，旧 fillRatePct 仅作对照",
+        "v95.1 P0-3：10 个确定性订单状态机单测（股数/现金/持仓市值/状态/NAV）",
+        "v95.1 P1-1：有效价格统一定义 isfinite&>0，非法价格/成交额缺失/零成交分类统计",
+        "v95.1 P1-2：MA250/PIT 差异 1203 只逐股分类（成交额缺失832 + 未复权收盘缺失371）并输出 CSV 清单",
+        "v95.1 P1-4：独立样本改为日期驱动（建仓日>前笔退出日）+ overlap_check；P1-5 时间顺序切分改称时间顺序样本外观察",
+        "v95.1 P1-6：复权审计新增分层随机样本（seed=20261227）与目的性样本分开披露",
+        "v95.2 P0-1：资金受限信号不得静默丢弃——capital_blocked 逐批记录 + raw/executable/capital_blocked 信号数与 signal_execution_coverage；六项成交率均附 numerator/denominator/denominator_definition/excluded_count",
+        "v95.2 P0-2：涨跌停参考价改为最近有效未复权收盘（跨停牌前向填充）+ 除权除息日 qfq_prev×复权因子；无可靠参考价标记 LIMIT_REFERENCE_UNAVAILABLE 并保守不成交",
+        "v95.2 P0-3：订单状态拆分 OPEN_POSITION/PENDING_EXIT/UNRESOLVED_EXIT/DATA_END_OPEN（+FILLED/PARTIAL/UNFILLED_BUY），数据末端持仓不再混入未解决退出；unresolvedDaysList 改逐笔记录",
+        "v95.2 P1：逐笔勾稽（股数/金额/未解决与末端市值）+ 逐日 NAV=现金+持仓自检 + 26 项确定性边界单测（test_v95_2_orders.py）",
+        "v95.2.1 P0：DATA_END_OPEN 天数按子状态分别计时（OPEN_POSITION=末日-买入日，PENDING_EXIT=末日-计划退出日），单独输出 openPositionAvgDays/pendingExitAvgDays 与合并均值说明，杜绝负持仓天数",
+        "v95.2.1 P1：新增金额加权 allocation_completion_rate（actual_allocation_total/intended_allocation_total）与占比，与 signal_execution_coverage 并列披露；逐笔勾稽新增天数非负检查 + 31 项确定性单测"
+      ]
+    },
+    "required_keys_missing": [],
+    "checks": {
+      "p0": [],
+      "p1": []
+    },
+    "checked_at": "2026-12-30T16:19:20+08:00"
+  },
+  "diff": {
+    "has_previous": true,
+    "prev_date": "2026-12-29",
+    "current_date": "2026-12-30",
+    "pool_delta": 0,
+    "missing_delta": -1,
+    "amount_coverage_delta_pp": 25.192,
+    "breadth_delta": {
+      "ma5": -4.12,
+      "ma20": -1.77,
+      "ma50": -1.92,
+      "ma120": -1.58,
+      "ma250": -0.73,
+      "bti": -3.19
+    },
+    "regime_state_change": {
+      "from": "Bear / Deterioration",
+      "to": "Bear / Deterioration",
+      "changed": false
+    },
+    "industry_status": "NA_DOCUMENTED",
+    "checked_at": "2026-12-30T16:19:20+08:00"
+  },
+  "p0": [],
+  "p1": [
+    {
+      "code": "INDUSTRY_MODULE_ABSENT",
+      "detail": "当前生产 radar_data.js 无独立 industry/industryBreadth 模块；本轮不新增开发，记录为已知覆盖范围限制",
+      "step": 4
+    }
+  ],
+  "blocking_p1": [],
+  "passed": true,
+  "checked_at": "2026-12-30T16:19:20+08:00"
+}

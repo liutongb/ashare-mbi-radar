@@ -1,0 +1,39 @@
+{
+  "config_version": "v95.3-automations/1",
+  "timezone": "Asia/Shanghai",
+  "shared_orchestrator": "C:/Users/Jerry/.workbuddy/binaries/python/envs/default/Scripts/python.exe C:/Users/Jerry/WorkBuddy/2026-12-24-19-15-46/radar_v2/v95_3_verify/v95_3_verify.py --run-once",
+  "shared_state": "artifacts/production_validation/v95.3/state.json + events.jsonl + verify.lock + heartbeat",
+  "frozen_git_sha": "a9961fa78c183afdfd3a8bfca9bf9b487a68772d",
+  "frozen_version": "v95.2.1",
+  "target_trading_days": ["2026-12-28", "2026-12-29", "2026-12-30"],
+  "final_data_ready_deadline_hhmm": "17:23",
+  "automations": [
+    {
+      "id": "f45fb6b0-6e54-4bf0-a1fc-5eba6e9a58e3",
+      "name": "MBI v95.3 三交易日验证·16:17 主触发",
+      "status": "ACTIVE",
+      "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=16;BYMINUTE=17",
+      "next_run_at": "2026-12-28T16:17:00+08:00",
+      "command": "python v95_3_verify.py --run-once",
+      "role": "交易日收盘后主触发；data_ready 未满足时有界等待，不提前计算或判通过"
+    },
+    {
+      "id": "024f0ba9-f76a-4fe0-a5db-3b24daa4db0f",
+      "name": "MBI v95.3 三交易日验证·17:23 漏触发补偿",
+      "status": "ACTIVE",
+      "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=17;BYMINUTE=23",
+      "next_run_at": "2026-12-28T17:23:00+08:00",
+      "command": "python v95_3_verify.py --run-once --compensation",
+      "role": "漏触发补偿；共用同一状态机、锁和 data_ready 闸门；超过最终截止仍不就绪则 DAY_FAILED+PAUSED"
+    }
+  ],
+  "legacy_automation": {
+    "id": "1e01d4b0-450e-4901-b8cc-95f64cc500eb",
+    "name": "MBI_PIT_3Day_Verify_Temp",
+    "status": "PAUSED",
+    "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=15;BYMINUTE=10",
+    "cwd": "C:/Users/Jerry/WorkBuddy/2026-10-28-18-17-47",
+    "isolation": "独立 cwd/state/lock/脚本，无共享文件与线上发布入口；保持 PAUSED，不删除"
+  },
+  "note": "本文件记录可复现的自动化配置与恢复入口，不含任何凭证或 Token"
+}

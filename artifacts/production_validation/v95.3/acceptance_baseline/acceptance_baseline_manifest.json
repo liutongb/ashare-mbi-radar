@@ -1,0 +1,237 @@
+{
+  "baseline_version": "v95.3-acceptance-baseline/1",
+  "created_at": "2026-12-30T16:24:45+08:00",
+  "immutable": true,
+  "write_policy": "只写一次；禁止覆盖 evidence/ 下任何文件",
+  "conclusion": "COMPLETED",
+  "passing_days": 3,
+  "failed_days": 0,
+  "p0_count": 0,
+  "blocking_p1_count": 0,
+  "target_trading_days": [
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30"
+  ],
+  "frozen_version": "v95.2.1",
+  "frozen_report_version": "v90(9)",
+  "metric_spec_version": "v95.3",
+  "frozen_git_sha": "a9961fa78c183afdfd3a8bfca9bf9b487a68772d",
+  "config_sha256": "sha256:4bf3e858d54881500d8a8be10c4928c839a9e435e0987276122f7da41dda91d9",
+  "three_day_combined_sha256": "sha256:12010ebf0a8f4cdc49236b0e77bf11bc2d3bbdd7eed9910baee3bfaa983a545d",
+  "evidence_sha256": {
+    "day_1_data_quality.json": {
+      "size": 3627,
+      "sha256": "dc8646f0ff7b8177aae87d650b31d26eb8a0cc160dca0b21b030a0b3c670ea6b"
+    },
+    "day_1_validation.json": {
+      "size": 11616,
+      "sha256": "be1d36ec5a99f6a29b473f5782187f3dfc95c21e6887450e5a44534ae3328b22"
+    },
+    "day_1_diff.json": {
+      "size": 71,
+      "sha256": "657f3784850485c3112938a21843a00428dc039279cde0585ff1624b0f022d5a"
+    },
+    "day_1_manifest.json": {
+      "size": 3850,
+      "sha256": "805b43ea99d1ae6208e524e69dbda1f0bc74b42c8f793f538f03e61c71fdfad4"
+    },
+    "day_1_runtime.log": {
+      "size": 356,
+      "sha256": "edec2e0f779a6f217d30088bb40ebf255eb9bee510d6ae14d4e2583155b6cd32"
+    },
+    "day_2_data_quality.json": {
+      "size": 3694,
+      "sha256": "8a7a566f59bab83cb6406135b2c6a6bddfedb66a187a30d3724dce96f45c4b82"
+    },
+    "day_2_validation.json": {
+      "size": 12158,
+      "sha256": "d1693153cb03d3aee3a6dd0146370fdb0e67a6aa24a6a6906317288699256677"
+    },
+    "day_2_diff.json": {
+      "size": 506,
+      "sha256": "bdab449be9d1c315636f866ce3ed4ff6fbe376a9e42bfeab41a7652a7ed2d2a1"
+    },
+    "day_2_manifest.json": {
+      "size": 3850,
+      "sha256": "f8ca4d24de2f794b67736c2f11a509a4198c7244a4d025177d20477445c16bb7"
+    },
+    "day_2_runtime.log": {
+      "size": 356,
+      "sha256": "5c6dd616ab5dde9e7e0fd084ea73c8d9facbd98a615f2f1240ae265b526ed699"
+    },
+    "day_3_data_quality.json": {
+      "size": 3690,
+      "sha256": "529a10047cb12bea6b7de9a7dd8365ad4883c9dbbd47760beb337a54f999c339"
+    },
+    "day_3_validation.json": {
+      "size": 12163,
+      "sha256": "69b57e318a8fb6dc2aa1718283e12c227d62074fafa80ac833dfb9ef03ab5ccb"
+    },
+    "day_3_diff.json": {
+      "size": 512,
+      "sha256": "9535fb1a78d4e7ce1a7c81ed58f50fbaeb0bac01327393765c541ae32b48b5d1"
+    },
+    "day_3_manifest.json": {
+      "size": 3850,
+      "sha256": "c819909b24664880faddfc74892f1557609fb50ac90977e784365f5a520f35ff"
+    },
+    "day_3_runtime.log": {
+      "size": 356,
+      "sha256": "862ab0d9a623102ada179e2d0477d7435841dbadf12d1df4d39fe4a68cb34ce0"
+    },
+    "three_day_summary.json": {
+      "size": 2668,
+      "sha256": "8ea15ed55b74591ba8817da44a0c2ce1bc5376dda277f8831c75cca30c2cef3a"
+    },
+    "three_day_validation_report.md": {
+      "size": 2498,
+      "sha256": "52b13c83d06be1750ecdaa08ba1edc220b40d4cbe1416cec29df6fdf2b8a14a4"
+    },
+    "three_day_anomalies.json": {
+      "size": 905,
+      "sha256": "26dac80a948cbee254cd995abd1250173fb22b3ae096914944106634231a31a0"
+    },
+    "three_day_manifest.json": {
+      "size": 447,
+      "sha256": "6fa87e63da5863251994db58adf8aded646535a936c064f344236081f6a487b4"
+    },
+    "state.json": {
+      "size": 2080,
+      "sha256": "3545e36e2d8d387e2a5094cb00acc32a609124f7336123231eb063ea4d6bcb7c"
+    },
+    "events.jsonl": {
+      "size": 3587,
+      "sha256": "a99542f4b2ede036627a5be9f4da5cfd7674f8011990dc04326d0a8713404069"
+    },
+    "runtime_manifest.json": {
+      "size": 1780,
+      "sha256": "60560bce80fcadc95242573bed4bbb80a18d13791e3fbddbb5ff9af59404b26d"
+    },
+    "preflight_report.json": {
+      "size": 19420,
+      "sha256": "79a6caca4b084f4407cb94b84d599e7de318267c2d87031f7657d09bb1eefaf8"
+    },
+    "pre_activation_safety_report.json": {
+      "size": 7277,
+      "sha256": "30b0c0d4372e2fa8c5e86e1a876db03a6f5fe11f8feab7ae838370c8c3a1ea88"
+    },
+    "phase2_activation_report.json": {
+      "size": 3106,
+      "sha256": "47f3c45227b51224ea33086c9a6ee927e5d7263713bda462a21a058ca33e8535"
+    },
+    "online_sync_manifest.json": {
+      "size": 3225,
+      "sha256": "d2c6d817eb9dcfa6ed1a8f45fafd3603bd61b9d3894857f8f1196f5ba1a40237"
+    },
+    "automations_config.json": {
+      "size": 2038,
+      "sha256": "7856461bd918cfe7b2646ebdc9c35e18d5062d33319f03dffec7b4df51f4d2d5"
+    }
+  },
+  "evidence_file_count": 27,
+  "evidence_combined_sha256": "sha256:0dbd9614f5fe5199fa2aa3877889462fa7b31b4ed46d41041ac465f4e30bd9bc",
+  "day_chain": {
+    "20261228": {
+      "day_index": 1,
+      "state_status": "DAY_PASSED",
+      "passed_at": "2026-12-28T16:20:09+08:00",
+      "attempts": 1,
+      "retries": 0,
+      "manifest_sha256": "c62c40957dbf8f3d80f5ab16b6700ea25717161392d5b9cf140c3d94ed85d3b4",
+      "state_manifest_sha256": "c62c40957dbf8f3d80f5ab16b6700ea25717161392d5b9cf140c3d94ed85d3b4",
+      "input_version_id": "sha256:029c78b23212493911e84403e162e5dd7a71f78dcfd8c4081cb02b32dffd60f6",
+      "runtime_manifest_sha256": "3b2ee0c1bd2e4551c2b77baffe6b2457ed57ae48885db782c5404f455eede44c",
+      "artifacts": {
+        "data_quality": "dc8646f0ff7b8177aae87d650b31d26eb8a0cc160dca0b21b030a0b3c670ea6b",
+        "validation": "be1d36ec5a99f6a29b473f5782187f3dfc95c21e6887450e5a44534ae3328b22",
+        "diff": "657f3784850485c3112938a21843a00428dc039279cde0585ff1624b0f022d5a",
+        "runtime_log": "3a97d48c597c39a549448512bd5a6cac28f577efdb715b407e82fccc05095bc1",
+        "manifest": "c62c40957dbf8f3d80f5ab16b6700ea25717161392d5b9cf140c3d94ed85d3b4"
+      },
+      "amount_coverage_pct": 76.379,
+      "p0": [],
+      "p1": [
+        {
+          "code": "INDUSTRY_MODULE_ABSENT",
+          "detail": "当前生产 radar_data.js 无独立 industry/industryBreadth 模块；本轮不新增开发，记录为已知覆盖范围限制",
+          "step": 4
+        }
+      ]
+    },
+    "20261229": {
+      "day_index": 2,
+      "state_status": "DAY_PASSED",
+      "passed_at": "2026-12-29T16:18:25+08:00",
+      "attempts": 1,
+      "retries": 0,
+      "manifest_sha256": "d0f52c4f8170f294272cc09ea1de14356527b1c2c7a53667392de101cc6cc487",
+      "state_manifest_sha256": "d0f52c4f8170f294272cc09ea1de14356527b1c2c7a53667392de101cc6cc487",
+      "input_version_id": "sha256:5f2f650925e5ca2585c2d89f2058b8152120cbcc48575896fdc45636fe0b225c",
+      "runtime_manifest_sha256": "b5922d2fcab6a7729f54567116953cc6bdb5100855cca07886d7468fd2d5cce5",
+      "artifacts": {
+        "data_quality": "8a7a566f59bab83cb6406135b2c6a6bddfedb66a187a30d3724dce96f45c4b82",
+        "validation": "d1693153cb03d3aee3a6dd0146370fdb0e67a6aa24a6a6906317288699256677",
+        "diff": "bdab449be9d1c315636f866ce3ed4ff6fbe376a9e42bfeab41a7652a7ed2d2a1",
+        "runtime_log": "6f1ba5f7d3c2ea3cda1ef3a709369331316f577eb065695517e9c05373acbe79",
+        "manifest": "d0f52c4f8170f294272cc09ea1de14356527b1c2c7a53667392de101cc6cc487"
+      },
+      "amount_coverage_pct": 73.544,
+      "p0": [],
+      "p1": [
+        {
+          "code": "INDUSTRY_MODULE_ABSENT",
+          "detail": "当前生产 radar_data.js 无独立 industry/industryBreadth 模块；本轮不新增开发，记录为已知覆盖范围限制",
+          "step": 4
+        }
+      ]
+    },
+    "202612210": {
+      "day_index": 3,
+      "state_status": "DAY_PASSED",
+      "passed_at": "2026-12-30T16:19:11+08:00",
+      "attempts": 1,
+      "retries": 0,
+      "manifest_sha256": "deb62e8f2e41f0f82b5af8c70117698bbf3ebd87d13d53fce5d7dce47eaa282e",
+      "state_manifest_sha256": "deb62e8f2e41f0f82b5af8c70117698bbf3ebd87d13d53fce5d7dce47eaa282e",
+      "input_version_id": "sha256:7fd8590f4609c4f197adf9e85fd04c4520d7cac42fd17c2ac9cd173a6bd8ac18",
+      "runtime_manifest_sha256": "60560bce80fcadc95242573bed4bbb80a18d13791e3fbddbb5ff9af59404b26d",
+      "artifacts": {
+        "data_quality": "529a10047cb12bea6b7de9a7dd8365ad4883c9dbbd47760beb337a54f999c339",
+        "validation": "69b57e318a8fb6dc2aa1718283e12c227d62074fafa80ac833dfb9ef03ab5ccb",
+        "diff": "9535fb1a78d4e7ce1a7c81ed58f50fbaeb0bac01327393765c541ae32b48b5d1",
+        "runtime_log": "f2571a49f1e5ab6d133128744894a9dac8d7785c502c500cb8b4875acb6f9965",
+        "manifest": "deb62e8f2e41f0f82b5af8c70117698bbf3ebd87d13d53fce5d7dce47eaa282e"
+      },
+      "amount_coverage_pct": 98.736,
+      "p0": [],
+      "p1": [
+        {
+          "code": "INDUSTRY_MODULE_ABSENT",
+          "detail": "当前生产 radar_data.js 无独立 industry/industryBreadth 模块；本轮不新增开发，记录为已知覆盖范围限制",
+          "step": 4
+        }
+      ]
+    }
+  },
+  "automation_lifecycle": {
+    "main": {
+      "id": "f45fb6b0-6e54-4bf0-a1fc-5eba6e9a58e3",
+      "final_status": "PAUSED",
+      "schedule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=16;BYMINUTE=17",
+      "definition_and_history_retained": true
+    },
+    "compensation": {
+      "id": "024f0ba9-f76a-4fe0-a5db-3b24daa4db0f",
+      "final_status": "PAUSED",
+      "schedule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=17;BYMINUTE=23",
+      "definition_and_history_retained": true
+    },
+    "repeat_execution_check": "v95_3_verify.py --run-once 在 COMPLETED 状态直接返回 {status:completed,state:COMPLETED}，不写 state.json/events.jsonl/产物；实际复跑验证 updated_at 仍为 2026-12-30T16:19:11+08:00",
+    "decision": "三日本轮任务已完成，两个自动化改为 PAUSED 停止本轮调度，任务定义与历史记录完整保留，未删除"
+  },
+  "audit_notes": [
+    "runtime_manifest.json 为单文件路径、每日通过日覆盖写入；day_1/day_2 的完整 manifest 正文未逐日另存，但其 SHA256 已绑定在 day_1_manifest.json / day_2_manifest.json 的 runtime_manifest_sha256 字段；归档保留 day_3 完整正文。此项列为归档保真度观察，不改动已通过结果。",
+    "本基线仅固化工程验收证据，不代表策略预测能力或实盘收益已验证。"
+  ]
+}

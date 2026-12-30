@@ -1,0 +1,347 @@
+{
+  "report_version": "v95.3-preflight-3",
+  "task_book": "妙法 MBI v95.3：三交易日自动化生产验证任务书",
+  "target_frozen_version": "v95.2.1",
+  "check_time": "2026-12-28T00:07:23+08:00",
+  "timezone": "Asia/Shanghai",
+  "allow_start_validation": true,
+  "decision": "ACTIVE_VALIDATION_AWAITING_TRADING_DAYS",
+  "decision_reason": "线上版本阻断已解除（v95.2.1 / v90(9) / v95.3，Git SHA a9961fa78c183afdfd3a8bfca9bf9b487a68772d 绑定，线上与本地字节一致）；16:17 主触发与 17:23 补偿触发已注册并共用 v95_3_verify.py --run-once、state.json、verify.lock、心跳与 events.jsonl。目标交易日 2026-12-28/29/30 已写入状态机，等待收盘后自动执行。",
+  "environment": {
+    "os": "win32 / Windows_NT",
+    "python_default": "3.13.14",
+    "prod_python_path": "C:/Users/Jerry/.workbuddy/binaries/python/envs/default/Scripts/python.exe",
+    "prod_python_version": "3.13.14 (numpy 2.5.3)",
+    "deps": {
+      "numpy": "2.5.5",
+      "requests": "2.34.2",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "aiohttp": "3.14.5",
+      "matplotlib": "3.11.2",
+      "urllib3": "2.8.1",
+      "chinese_calendar": "MISSING"
+    },
+    "workspaces": {
+      "production_code": "C:/Users/Jerry/WorkBuddy/2026-09-18-23-34-53/radar",
+      "published_data": "C:/Users/Jerry/WorkBuddy/2026-09-18-23-34-53/radar_data.js",
+      "review_bundle": "C:/Users/Jerry/WorkBuddy/2026-12-24-19-15-46/radar_v2/upload_bundle",
+      "validation_artifacts": "C:/Users/Jerry/WorkBuddy/2026-12-24-19-15-46/artifacts/production_validation/v95.3"
+    }
+  },
+  "version_and_sha": {
+    "github_repo": "liutongb/ashare-mbi-radar",
+    "main_head_sha": "a9961fa78c183afdfd3a8bfca9bf9b487a68772d",
+    "main_head_time_utc": "2026-12-27T15:44:48Z",
+    "main_head_message": "Update to v90(9)/v95.2.1: fix DATA_END_OPEN holding days by sub-state (OPEN_POSITION=end-entry, PENDING_EXIT=end-exit_start, all non-negative), add amount-weighted allocation_completion_rate alongside signal_execution_coverage, 31 deterministic order tests & 20/20 consistency",
+    "frozen_sha": "a9961fa78c183afdfd3a8bfca9bf9b487a68772d",
+    "frozen_version": "v95.2.1 / v90(9) / v95.3 metricSpec",
+    "local_is_git_repo": false,
+    "local_source_vs_frozen_blob": {
+      "all_match": true,
+      "files": {
+        "_v95_audit.py": {
+          "github_blob_sha": "12b3485cda1434af8bb8441cae2c1a8a10bf8a58",
+          "local_sha256": "e1c1268313afc7ea28912b390f1f6623338867617a616cb0b088131c9294dcc3",
+          "match": true
+        },
+        "radar_ind_v2.py": {
+          "github_blob_sha": "28ef2000fe368595e41bf95b46e86737f7a2ad6d",
+          "local_sha256": "52c8a92f81409092944d235c11259bec1c3490e8987101dec11e7b6a54c6f287",
+          "match": true
+        },
+        "radar_update.py": {
+          "github_blob_sha": "a054199c7ab1438de9bc00f1ee4ff74b8475dced",
+          "local_sha256": "00e210e2f61bd64837333d2af54f7afd12c09b8b8b2d13a4b0f36f5080a8f311",
+          "match": true
+        },
+        "radar_update_v2.py": {
+          "github_blob_sha": "73b77c617cfdd95d7b6ad55bccd7f1a91950807e",
+          "local_sha256": "dccab83e7cdff5ac50f03b7099c99cb2f64f2ae8ea7465c539d7cc28a0509651",
+          "match": true
+        },
+        "radar_v90_stats.py": {
+          "github_blob_sha": "c2c8ed15fb31e7722c5be4d0a0ffd28186dfda4b",
+          "local_sha256": "2ff0e1313d16af26f35384b6b289ad98dabe90c648a891aea230f1f9960cae7e",
+          "match": true
+        },
+        "radar_v95_exec.py": {
+          "github_blob_sha": "4aedc13fcc90afe6062842841aa87c4985e0ade3",
+          "local_sha256": "020c48e03a4ce145bb21630bfcfeec408f03ac1360a3c18ba6446a92d63aab04",
+          "match": true
+        },
+        "test_v95.py": {
+          "github_blob_sha": "429192fc2c47803644061734d9dda9361ded3437",
+          "local_sha256": "1f8632d855d25d9254dca5531b3352f3c4238e926a8423579c591420cc6e322a",
+          "match": true
+        },
+        "test_v95_1_orders.py": {
+          "github_blob_sha": "a22abe912dd1fb4afaba492a764868462b00701e",
+          "local_sha256": "17f221517bcd530b5a4fd9588b84317a539ccb80acf089a075c877dc9d6206c5",
+          "match": true
+        },
+        "test_v95_2_orders.py": {
+          "github_blob_sha": "0bd061da9e06e4c35b6c0a9e07715f16f38d208d",
+          "local_sha256": "6086192b6d4e3baa3bd99f692e93e7a8c6e7d4c8fc7f6a98a79689589554308d",
+          "match": true
+        }
+      }
+    },
+    "local_radar_data_version": {
+      "programVersion": "v95.2.1",
+      "reportVersion": "v90(9)",
+      "metricSpecVersion": "v95.3",
+      "dataAsOf": "2026-12-25",
+      "dataGeneratedAt": "2026/12/25 16:03:35",
+      "generatedAt": "2026-12-27T23:39:41+08:00",
+      "timezone": "Asia/Shanghai",
+      "data_as_of": "2026-12-25",
+      "market_last_update_at": "2026-12-25T16:03:35+08:00",
+      "report_generated_at": "2026-12-27T23:39:41+08:00",
+      "summary_exported_at": "2026-12-27T23:39:41+08:00",
+      "timeSemantics": {
+        "data_as_of": "行情数据所属交易日（收盘数据日期）",
+        "market_last_update_at": "本地行情数据文件最后生成时间（非浏览器打开时间）",
+        "report_generated_at": "本报告/统计汇总生成时间（Asia/Shanghai ISO 8601）",
+        "summary_exported_at": "summary JSON 导出时间，与 report_generated_at 同源",
+        "timezone": "全部时间戳统一 Asia/Shanghai (+08:00) ISO 8601"
+      },
+      "historyDays": 2822,
+      "localStockDays": 384,
+      "featureTagsNote": "页面内 v91 / v92 / v93 / v94 / v95 标签为功能引入版本溯源，不代表当前程序版本；当前程序版本统一为 v95.2.1，对应报告 v90(9)、指标口径 v95.3。",
+      "changelog": [
+        "v93 P0-1：RS四象限数量N(只)与比例P(%)分列 + 四项程序断言",
+        "v93 P0-2：强势股组合有效样本审计（Rolling/Non-overlap/Event Cluster Bootstrap/年度/Regime/成本/NAV/MDD）",
+        "v93 P0-3：Risk Safety 仓位边界测试与覆盖率/状态/回退比例披露",
+        "v93 P0-4：Swing Timing × 低点共振三模块解耦 + 连续确认天数与滞回",
+        "v93 P1-1：背离可靠性 BH FDR + 时间区块 Bootstrap + 事件聚类",
+        "v93 P1-2：广度修复质量连续天数/首次满足/最近失效/5与20日变化",
+        "v93 P1-3：程序/报告/指标口径版本与数据生成时间统一",
+        "v94 P0-1：Point-in-Time Universe 逐日审计与 SURVIVORSHIP_BIAS_NOT_RESOLVED 标记",
+        "v94 P0-2：复权价格/公司行为审计（20+样本）与数据源标签修正",
+        "v94 P1-1：独立样本 Bootstrap 与滚动区块 Bootstrap 分离 + N≤10 探索性标记",
+        "v94 P1-2：A股实际成交约束情景模拟（涨跌停/停牌/T+1/流动性/冲击成本/印花税）",
+        "v94 P1-3：时间语义 ISO8601 + pp/% 单位统一",
+        "v95 P0-1：组合成交价切换未复权（buy=raw open / sell=raw close）；跌停停牌不强制平仓，UNRESOLVED_EXIT 继续盯市",
+        "v95 P0-2：PIT 250日口径改为滚动窗口，与 MA250 对账；20个抽查日 + 退市/ST数据源研究（缺失仍标记）",
+        "v95 P1-1：独立组合逐笔样本（起止日期/收益/极值/标准差）+ 时间顺序 Walk-forward",
+        "v95 P1-2：MA250 vs PIT 逐股对账（4717 vs 3514，1203 只 live 非 traded；旧 PIT 308 只累计口径差异）",
+        "v95 P1-3：复权样本按板块×幅度分层（36只），全样本 ret20/ret126 差异分布",
+        "v95.1 P0-1：逐笔订单状态机——卖出端 1% 成交额参与上限、部分卖出后剩余股数续挂、逐日重算卖出冲击成本、现金时点无前视",
+        "v95.1 P0-2：成交率拆分为 buy_order/buy_amount/sell_order/sell_amount/full_exit/unresolved_exit 六项，旧 fillRatePct 仅作对照",
+        "v95.1 P0-3：10 个确定性订单状态机单测（股数/现金/持仓市值/状态/NAV）",
+        "v95.1 P1-1：有效价格统一定义 isfinite&>0，非法价格/成交额缺失/零成交分类统计",
+        "v95.1 P1-2：MA250/PIT 差异 1203 只逐股分类（成交额缺失832 + 未复权收盘缺失371）并输出 CSV 清单",
+        "v95.1 P1-4：独立样本改为日期驱动（建仓日>前笔退出日）+ overlap_check；P1-5 时间顺序切分改称时间顺序样本外观察",
+        "v95.1 P1-6：复权审计新增分层随机样本（seed=20261227）与目的性样本分开披露",
+        "v95.2 P0-1：资金受限信号不得静默丢弃——capital_blocked 逐批记录 + raw/executable/capital_blocked 信号数与 signal_execution_coverage；六项成交率均附 numerator/denominator/denominator_definition/excluded_count",
+        "v95.2 P0-2：涨跌停参考价改为最近有效未复权收盘（跨停牌前向填充）+ 除权除息日 qfq_prev×复权因子；无可靠参考价标记 LIMIT_REFERENCE_UNAVAILABLE 并保守不成交",
+        "v95.2 P0-3：订单状态拆分 OPEN_POSITION/PENDING_EXIT/UNRESOLVED_EXIT/DATA_END_OPEN（+FILLED/PARTIAL/UNFILLED_BUY），数据末端持仓不再混入未解决退出；unresolvedDaysList 改逐笔记录",
+        "v95.2 P1：逐笔勾稽（股数/金额/未解决与末端市值）+ 逐日 NAV=现金+持仓自检 + 26 项确定性边界单测（test_v95_2_orders.py）",
+        "v95.2.1 P0：DATA_END_OPEN 天数按子状态分别计时（OPEN_POSITION=末日-买入日，PENDING_EXIT=末日-计划退出日），单独输出 openPositionAvgDays/pendingExitAvgDays 与合并均值说明，杜绝负持仓天数",
+        "v95.2.1 P1：新增金额加权 allocation_completion_rate（actual_allocation_total/intended_allocation_total）与占比，与 signal_execution_coverage 并列披露；逐笔勾稽新增天数非负检查 + 31 项确定性单测"
+      ]
+    },
+    "online_page": {
+      "url": "https://workbuddy.link/p/vS5MfRso7c5HvIYSNBbfwx",
+      "http_status": 200,
+      "http_check_time": "2026-12-28T00:06:29+08:00",
+      "last_push_time": "2026-12-28T00:06:29+08:00",
+      "last_push_log": "page contentVersion=149; commit=KS_PAGE_EDIT_FINALIZED; publish=KS_PAGE_PUBLISH",
+      "local_radar_data_bytes": 2108392,
+      "version_assessment": "v95.2.1 / v90(9) / v95.3 metricSpec",
+      "matches_frozen_version": true,
+      "git_sha_bound": true,
+      "work_file_bytes": 2108450,
+      "published_radar_data_sha256": "800f4e2a043dc328f07840d50e44a815b4af62bbb3624d8ccaf27a835edd4e99",
+      "local_radar_data_sha256": "800f4e2a043dc328f07840d50e44a815b4af62bbb3624d8ccaf27a835edd4e99",
+      "bytes_match_frozen_baseline": true,
+      "frozen_git_sha": "a9961fa78c183afdfd3a8bfca9bf9b487a68772d",
+      "data_as_of": "2026-12-25",
+      "required_keys_present": 10,
+      "backup": "artifacts/production_validation/v95.3/backup_online_v95/ (v95 旧版四文件 + backup_manifest.json)",
+      "verification": "artifacts/production_validation/v95.3/online_sync/online_verification.json",
+      "semantic_diff": "artifacts/production_validation/v95.3/online_sync/semantic_diff.json"
+    }
+  },
+  "config_sha256": {
+    "definition": "v95.3 冻结配置集合 = 生产目录核心源码 + names.json + meta.json；任何一项变化须重新冻结并记录",
+    "config_files": {
+      "names.json": "bd8bbf5185669289c2567b3036414cb6f342b18a22b0d6cfc03c3d77ee77353c",
+      "meta.json": "52f83077c0525eddbb4e62d4d39b66fec107c69f05aeb41b530cc2701c6d9d18",
+      "summary.json": "a564c0943b25cc784408e7cdc4b02dcc2c376a8b1ccbed10594ae1f1987da267"
+    },
+    "source_files_sha256": {
+      "_v95_audit.py": "e1c1268313afc7ea28912b390f1f6623338867617a616cb0b088131c9294dcc3",
+      "radar_ind_v2.py": "52c8a92f81409092944d235c11259bec1c3490e8987101dec11e7b6a54c6f287",
+      "radar_update.py": "00e210e2f61bd64837333d2af54f7afd12c09b8b8b2d13a4b0f36f5080a8f311",
+      "radar_update_v2.py": "dccab83e7cdff5ac50f03b7099c99cb2f64f2ae8ea7465c539d7cc28a0509651",
+      "radar_v90_stats.py": "2ff0e1313d16af26f35384b6b289ad98dabe90c648a891aea230f1f9960cae7e",
+      "radar_v95_exec.py": "020c48e03a4ce145bb21630bfcfeec408f03ac1360a3c18ba6446a92d63aab04",
+      "test_v95.py": "1f8632d855d25d9254dca5531b3352f3c4238e926a8423579c591420cc6e322a",
+      "test_v95_1_orders.py": "17f221517bcd530b5a4fd9588b84317a539ccb80acf089a075c877dc9d6206c5",
+      "test_v95_2_orders.py": "6086192b6d4e3baa3bd99f692e93e7a8c6e7d4c8fc7f6a98a79689589554308d"
+    },
+    "combined_config_sha256": "4bf3e858d54881500d8a8be10c4928c839a9e435e0987276122f7da41dda91d9"
+  },
+  "services": {
+    "radar_local_api_or_dashboard": "无独立本地 API/Dashboard 服务；线上页面为 WorkBuddy Library 静态数据页",
+    "listening_ports_of_interest": {
+      "8001": "DeepTutor uvicorn (非本系统)",
+      "3782": "DeepTutor web server (非本系统)",
+      "14571/17709": "TdxW.exe 通达信客户端 (行情日历/数据源)"
+    },
+    "workbuddy_automations": {
+      "total": 13,
+      "active": 7,
+      "paused": 6,
+      "production_collection": {
+        "id": "99d84ce2-bc01-4ff9-9558-e54ed53afd14",
+        "name": "A股择时雷达·收盘更新与推送",
+        "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=16;BYMINUTE=0",
+        "status": "ACTIVE",
+        "cwd": "C:/Users/Jerry/WorkBuddy/2026-09-18-23-34-53"
+      },
+      "precedent_three_day_verification": {
+        "id": "1e01d4b0-450e-4901-b8cc-95f64cc500eb",
+        "name": "MBI_PIT_3Day_Verify_Temp",
+        "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=15;BYMINUTE=10",
+        "status": "PAUSED",
+        "note": "历史同类持久化状态机参考实现"
+      },
+      "v95_3_validation": {
+        "main": {
+          "id": "f45fb6b0-6e54-4bf0-a1fc-5eba6e9a58e3",
+          "name": "MBI v95.3 三交易日验证·16:17 主触发",
+          "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=16;BYMINUTE=17",
+          "next_run_at": "2026-12-28T16:17:00+08:00",
+          "status": "ACTIVE"
+        },
+        "compensation": {
+          "id": "024f0ba9-f76a-4fe0-a5db-3b24daa4db0f",
+          "name": "MBI v95.3 三交易日验证·17:23 漏触发补偿",
+          "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=17;BYMINUTE=23",
+          "next_run_at": "2026-12-28T17:23:00+08:00",
+          "status": "ACTIVE"
+        },
+        "shared_entry": "v95_3_verify.py --run-once",
+        "shared_state": "state.json + events.jsonl + verify.lock + heartbeat",
+        "idempotent": true
+      }
+    },
+    "windows_scheduled_tasks_matching_mbi": [],
+    "task_lock_files": []
+  },
+  "data": {
+    "cache_dir": "C:/Users/Jerry/WorkBuddy/2026-09-18-23-34-53/radar",
+    "files": {
+      "arr.npy": {
+        "size": 32071808,
+        "mtime": "2026-12-25T16:03:35+08:00",
+        "sha256": "e10fbd631e3f77b10f82370d2b54467b2d83c1fcd9fccb6e994f5c44b98bbffb"
+      },
+      "ext.npy": {
+        "size": 48107648,
+        "mtime": "2026-12-25T16:07:05+08:00",
+        "sha256": "2627b605e8ceaf4b2d4b0681f7edc8e98830d3c324da354ddd944c8438deff13"
+      },
+      "raw_close.npy": {
+        "size": 8018048,
+        "mtime": "2026-12-25T16:08:43+08:00",
+        "sha256": "87d425af83caf342e9a88d57c94443fc9de4fd9773da331c851f1dddb1884878"
+      },
+      "meta.json": {
+        "size": 68037,
+        "mtime": "2026-12-25T16:03:35+08:00",
+        "sha256": "52f83077c0525eddbb4e62d4d39b66fec107c69f05aeb41b530cc2701c6d9d18"
+      },
+      "summary.json": {
+        "size": 1141,
+        "mtime": "2026-12-27T23:11:24+08:00",
+        "sha256": "a564c0943b25cc784408e7cdc4b02dcc2c376a8b1ccbed10594ae1f1987da267"
+      },
+      "names.json": {
+        "size": 145784,
+        "mtime": "2026-09-18T23:56:21+08:00",
+        "sha256": "bd8bbf5185669289c2567b3036414cb6f342b18a22b0d6cfc03c3d77ee77353c"
+      }
+    },
+    "shapes": {
+      "arr.npy": "(5220, 384, 4) float32",
+      "ext.npy": "(5220, 384, 6) float32",
+      "raw_close.npy": "(5220, 384) float32"
+    },
+    "data_as_of": "2026-12-25",
+    "stock_count": 5220,
+    "effective_stock_count": 5204,
+    "last_update_log": "update_log.txt: to compute ['2026-12-25'], written radar_data.new.js as_of=2026-12-25",
+    "ext_fetch_log_last_amount_coverage": "2026-12-25 cov=3888/5220 sumAmt=0.9万亿（前四日约 5201~5204/5220）"
+  },
+  "current_outputs": {
+    "summary_json": {
+      "date": "2026-12-25",
+      "signal": "长线低位",
+      "ma5": 13.91,
+      "ma20": 23.02,
+      "ma50": 22.08,
+      "ma120": 16.68,
+      "ma250": 11.43,
+      "bti": 38.15,
+      "total": 5204
+    },
+    "radar_data_js_v90": {
+      "programVersion": "v95.2.1",
+      "reportVersion": "v90(9)",
+      "dataAsOf": "2026-12-25",
+      "generatedAt": "2026-12-27T23:39:41+08:00",
+      "regime_current": "Bear / Deterioration"
+    },
+    "fields_present": [
+      "versionInfo",
+      "dataIntegrity",
+      "executionConstraints",
+      "tunable",
+      "regime",
+      "stats",
+      "thrust",
+      "leader",
+      "resonanceEvents",
+      "riskSafetyCap",
+      "divergence",
+      "breadthRecovery",
+      "divergenceReliability"
+    ]
+  },
+  "trading_calendar": {
+    "historical_source": "C:/new_tdx_mock/vipdoc/sh/lday/sh000300.day",
+    "source_sha256": "1e73c42fa856b000361676f7a6bedbf92bcec319651a79dc842f4ca2ae5743fa",
+    "last_bar_date": "20261225",
+    "calendar_length": 1310,
+    "holiday_table": "上交所 2027 年休市安排（上证函〔2026〕4229号，2026-12-23 发布）；2026-12-28~30 无休市",
+    "next_three_trading_days": [
+      "2026-12-28",
+      "2026-12-29",
+      "2026-12-30"
+    ],
+    "collection_gate": "收盘后且数据源就绪（以 meta.json/arr.npy 最新日期与成交额覆盖率判定，不假设 15:00 立即完整）",
+    "expected_duration_note": "三个实际交易日，周末/法定节假日/临时休市不计入"
+  },
+  "automation_capability": {
+    "persistent_scheduler_available": true,
+    "mechanism": "WorkBuddy recurring automations（非整点触发）+ 独立持久化状态机 + OS/文件执行锁 + 心跳与漏触发补偿检查 + 有限重试",
+    "not_relying_solely_on_github_actions_cron": true,
+    "agent_continuous_monitoring": "由持久化调度器按交易日历驱动，每次运行读取持久化状态并幂等推进；会话重启不重复计算",
+    "manual_recovery_entry": "python v95_3_verify.py --status / --run-once / --recover"
+  },
+  "unresolved_issues": [
+    "2026-12-25 成交额覆盖率仅 3888/5220（前四日约 5201~5204），与 v95.1/v95.2 审计中 1203 只 MA250/PIT 差异相关，属已知数据质量问题",
+    "本地生产目录不是 Git 仓库；版本一致性通过 GitHub blob SHA 逐文件比对保证",
+    "当前未发现独立雷达 API/Dashboard 进程，只有线上静态 Library 页面；API 检查需适配为页面可达性 + JSON 产物可解析"
+  ],
+  "blockers": [],
+  "next_steps": [
+    "16:17 主触发自动执行 2026-12-28 验证；17:23 补偿检查漏触发",
+    "2026-12-29、2026-12-30 依交易日历自动推进",
+    "三日后输出 three_day_summary.json / three_day_validation_report.md / three_day_anomalies.json / three_day_manifest.json"
+  ]
+}

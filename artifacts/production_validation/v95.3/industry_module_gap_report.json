@@ -1,0 +1,38 @@
+{
+  "report_version": "v95.3-industry-module-gap/1",
+  "created_at": "2026-12-30T16:26:02+08:00",
+  "read_only": true,
+  "verdict": "NOT_IMPLEMENTED_DATA_NOT_CONNECTED_COMPUTE_NOT_IMPLEMENTED_UI_NOT_DISPLAYED",
+  "anomaly_code": "INDUSTRY_MODULE_ABSENT",
+  "status": "NA_DOCUMENTED",
+  "blocking": false,
+  "occurrences": 3,
+  "evidence": {
+    "meta_keys": [
+      "axis",
+      "codes"
+    ],
+    "names_entries": 5220,
+    "radar_data_top_keys": 12,
+    "industry_or_industryBreadth_in_radar_data": false,
+    "industry_in_radar_stocks": false,
+    "industry_map_files_found": 0,
+    "sectorNote": "radar_v90_stats.py:839-840 明确本地无行业映射，板块集中度非证监会行业",
+    "page_industry_hits": 4,
+    "page_all_are_limitation_notes": true
+  },
+  "mvp_plan": [
+    "industry_map.json with PIT effective dates",
+    "independent read-only aggregation module -> radar_data.industry",
+    "minimal industry breadth table (red=up green=down; neutral colors for non-direction)",
+    "check_industry NA_DOCUMENTED -> CHECKED with coverage reconciliation"
+  ],
+  "risks": [
+    "classification data source & license",
+    "PIT historical consistency",
+    "inherits amount coverage volatility",
+    "changes radar_data.js SHA -> new acceptance baseline",
+    "RRG out of scope"
+  ],
+  "rrg_extension_authorized": false
+}

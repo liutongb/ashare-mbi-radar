@@ -1,0 +1,4 @@
+[2026-12-30T16:19:11+08:00] [COLLECTING] attempt=1 ready=True is_compensation=False reasons=[]
+[2026-12-30T16:19:11+08:00] [DATA_READY] runtime_manifest=a9961fa78c183afdfd3a8bfca9bf9b487a68772d source_matches_frozen=True
+[2026-12-30T16:19:11+08:00] [COMPUTING] attempt=1 transient=False p0=[]
+[2026-12-30T16:19:11+08:00] [VALIDATING] passed=True p0=0 p1=1

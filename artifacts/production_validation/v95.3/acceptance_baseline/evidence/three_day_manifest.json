@@ -1,0 +1,10 @@
+{
+  "day_manifests": {
+    "day_1": "805b43ea99d1ae6208e524e69dbda1f0bc74b42c8f793f538f03e61c71fdfad4",
+    "day_2": "f8ca4d24de2f794b67736c2f11a509a4198c7244a4d025177d20477445c16bb7",
+    "day_3": "c819909b24664880faddfc74892f1557609fb50ac90977e784365f5a520f35ff"
+  },
+  "combined_sha256": "sha256:12010ebf0a8f4cdc49236b0e77bf11bc2d3bbdd7eed9910baee3bfaa983a545d",
+  "verification_completed": true,
+  "generated_at": "2026-12-30T16:19:11+08:00"
+}

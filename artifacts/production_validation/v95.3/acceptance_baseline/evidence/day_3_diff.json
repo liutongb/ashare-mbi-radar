@@ -1,0 +1,23 @@
+{
+  "has_previous": true,
+  "prev_date": "2026-12-29",
+  "current_date": "2026-12-30",
+  "pool_delta": 0,
+  "missing_delta": -1,
+  "amount_coverage_delta_pp": 25.192,
+  "breadth_delta": {
+    "ma5": -4.12,
+    "ma20": -1.77,
+    "ma50": -1.92,
+    "ma120": -1.58,
+    "ma250": -0.73,
+    "bti": -3.19
+  },
+  "regime_state_change": {
+    "from": "Bear / Deterioration",
+    "to": "Bear / Deterioration",
+    "changed": false
+  },
+  "industry_status": "NA_DOCUMENTED",
+  "checked_at": "2026-12-30T16:19:20+08:00"
+}

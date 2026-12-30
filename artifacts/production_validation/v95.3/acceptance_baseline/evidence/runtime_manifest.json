@@ -1,0 +1,28 @@
+{
+  "trading_date": "2026-12-30",
+  "generator_git_sha": "a9961fa78c183afdfd3a8bfca9bf9b487a68772d",
+  "generator_version": "v95.2.1",
+  "metric_version": "v95.3",
+  "config_sha256": "sha256:4bf3e858d54881500d8a8be10c4928c839a9e435e0987276122f7da41dda91d9",
+  "source_files_sha256": {
+    "_v95_audit.py": "e1c1268313afc7ea28912b390f1f6623338867617a616cb0b088131c9294dcc3",
+    "radar_ind_v2.py": "52c8a92f81409092944d235c11259bec1c3490e8987101dec11e7b6a54c6f287",
+    "radar_update.py": "00e210e2f61bd64837333d2af54f7afd12c09b8b8b2d13a4b0f36f5080a8f311",
+    "radar_update_v2.py": "dccab83e7cdff5ac50f03b7099c99cb2f64f2ae8ea7465c539d7cc28a0509651",
+    "radar_v90_stats.py": "2ff0e1313d16af26f35384b6b289ad98dabe90c648a891aea230f1f9960cae7e",
+    "radar_v95_exec.py": "020c48e03a4ce145bb21630bfcfeec408f03ac1360a3c18ba6446a92d63aab04",
+    "test_v95.py": "1f8632d855d25d9254dca5531b3352f3c4238e926a8423579c591420cc6e322a",
+    "test_v95_1_orders.py": "17f221517bcd530b5a4fd9588b84317a539ccb80acf089a075c877dc9d6206c5",
+    "test_v95_2_orders.py": "6086192b6d4e3baa3bd99f692e93e7a8c6e7d4c8fc7f6a98a79689589554308d"
+  },
+  "source_matches_frozen": true,
+  "source_drift_files": [],
+  "input_data_sha256": "sha256:7fd8590f4609c4f197adf9e85fd04c4520d7cac42fd17c2ac9cd173a6bd8ac18",
+  "output_data_sha256": "8004a4c7c5e6a1d769e8ee22fa0a3b2fae24ade7a5decc11953f1edf42735454",
+  "online_published_sha256": "8004a4c7c5e6a1d769e8ee22fa0a3b2fae24ade7a5decc11953f1edf42735454",
+  "online_matches_local_output": true,
+  "online_frozen_git_sha_field": null,
+  "data_ready": true,
+  "execution_timestamp": "2026-12-30T16:19:11+08:00",
+  "note": "SHA 绑定以冻结源码与 config_sha256 为准；线上 JSON frozenGitSha 元数据可能被 16:00 生产刷新覆盖，不作为唯一判据"
+}

@@ -68,3 +68,11 @@
 - 每日独立 `runtime_manifest.json`：记录 `trading_date`、`generator_git_sha`、`generator_version`、`metric_version`、`config_sha256`、9 个核心源码 SHA256、`input_data_sha256`、`output_data_sha256`、`online_published_sha256`、`execution_timestamp`，其 SHA256 绑定进当日 `day_N_manifest.json`；不依赖线上 JSON 的 `frozenGitSha` 单字段判版本。
 - `pre_activation_safety_report.json`：TIMEZONE_CHECK / DATA_READY_CHECK / RUNTIME_VERSION_CHECK / LEGACY_AUTOMATION_CONFLICT_CHECK 四项通过、0 个 P0；旧任务 `MBI_PIT_3Day_Verify_Temp` 为 `PAUSED` 且目录/状态/锁/发布入口完全隔离（状态漂移列 P1 观察）。
 - `test_v95_3_verify.py` 扩展至 **36 PASS / 0 FAIL**（新增 F.1~F.5：线上日期闸门、主触发等待、补偿截止、runtime_manifest、生成器源码漂移）。未修改 v95.2.1 核心交易策略、Regime/Swing 阈值与 16:00 生产采集配置；未重出 PDF。
+
+## v95.3：三交易日验收归档与两项只读调查（2026-12-30，3/3 COMPLETED）
+
+- 三个实际交易日 **2026-12-28 / 12-29 / 12-30 全部 `DAY_PASSED`、一次通过 0 重试、P0=0、阻断性 P1=0**；状态机 `COMPLETED`；冻结 Git SHA `a9961fa78c183afdfd3a8bfca9bf9b487a68772d`；三日 combined SHA256 `sha256:12010ebf0a8f4cdc49236b0e77bf11bc2d3bbdd7eed9910baee3bfaa983a545d`。工程链路通过，**不代表策略预测能力或实盘收益已验证**。
+- `acceptance_baseline/`：不可覆盖验收基线，含 `acceptance_baseline_manifest.json` 与 27 份只读证据副本（逐日 manifest / runtime_manifest SHA / data_quality / validation / diff / runtime.log / 三日汇总 / 异常清单 / combined SHA / 自动化配置）。
+- 两个本轮自动化（16:17 主触发、17:23 补偿）在 `COMPLETED` 下改为 `PAUSED` 停止本轮调度，任务定义与历史完整保留、未删除；实测重复 `--run-once` 直接返回 `completed` 且不写任何文件。
+- `amount_coverage_root_cause_report.md`：调查 A。验证当日覆盖率 76.379% / 73.544% / 98.736% 源自 12/28、12/29 上游行情源对约 1200~1400 只股票未返回当日 bar（amount/volume/turn 与 raw_close 同步 NaN），次日增量采集 12~17 日窗口顺带回填（当前缓存分别升至 99.310% / 99.291%）；12/29→12/30 表观 +25.192pp 主要来自 12/29 历史回填 +1344 只，不接受插值填充，12/30 不应视为永久标准。
+- `industry_module_gap_report.md`：调查 B。判定为完全未实现（无行业分类映射、无计算、无页面 UI），当前 `INDUSTRY_MODULE_ABSENT` 为 `NA_DOCUMENTED` 非阻断 P1；给出 MVP 方案、PIT 与数据依赖风险，**未开展 RRG 扩展**。

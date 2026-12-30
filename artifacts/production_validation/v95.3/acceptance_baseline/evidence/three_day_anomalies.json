@@ -1,0 +1,27 @@
+{
+  "count": 3,
+  "items": [
+    {
+      "code": "INDUSTRY_MODULE_ABSENT",
+      "detail": "当前生产 radar_data.js 无独立 industry/industryBreadth 模块；本轮不新增开发，记录为已知覆盖范围限制",
+      "step": 4,
+      "trading_date": "2026-12-28",
+      "day_index": 1
+    },
+    {
+      "code": "INDUSTRY_MODULE_ABSENT",
+      "detail": "当前生产 radar_data.js 无独立 industry/industryBreadth 模块；本轮不新增开发，记录为已知覆盖范围限制",
+      "step": 4,
+      "trading_date": "2026-12-29",
+      "day_index": 2
+    },
+    {
+      "code": "INDUSTRY_MODULE_ABSENT",
+      "detail": "当前生产 radar_data.js 无独立 industry/industryBreadth 模块；本轮不新增开发，记录为已知覆盖范围限制",
+      "step": 4,
+      "trading_date": "2026-12-30",
+      "day_index": 3
+    }
+  ],
+  "generated_at": "2026-12-30T16:19:11+08:00"
+}

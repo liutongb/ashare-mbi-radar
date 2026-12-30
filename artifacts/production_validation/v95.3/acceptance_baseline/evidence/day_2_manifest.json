@@ -1,0 +1,90 @@
+{
+  "day_index": 2,
+  "expected_date": "2026-12-29",
+  "frozen_version": "v95.2.1",
+  "frozen_git_sha": "a9961fa78c183afdfd3a8bfca9bf9b487a68772d",
+  "config_sha256": "sha256:4bf3e858d54881500d8a8be10c4928c839a9e435e0987276122f7da41dda91d9",
+  "input_version_id": "sha256:5f2f650925e5ca2585c2d89f2058b8152120cbcc48575896fdc45636fe0b225c",
+  "input_files": {
+    "arr.npy": {
+      "path": "C:/Users/Jerry/WorkBuddy/2026-09-18-23-34-53/radar\\arr.npy",
+      "sha256": "7ef3b1639658b5b1a8446b036e40cb38e90417efcc42b55e36430e97237e5655",
+      "size": 32238848,
+      "mtime": "2026-12-29T16:01:41+08:00"
+    },
+    "ext.npy": {
+      "path": "C:/Users/Jerry/WorkBuddy/2026-09-18-23-34-53/radar\\ext.npy",
+      "sha256": "ce23f8592c312b766d23469445a00d9198ebac47f5c82786196ae75ea1b16747",
+      "size": 48358208,
+      "mtime": "2026-12-29T16:05:10+08:00"
+    },
+    "raw_close.npy": {
+      "path": "C:/Users/Jerry/WorkBuddy/2026-09-18-23-34-53/radar\\raw_close.npy",
+      "sha256": "c71c345947bf48be9d246d8e0b47df069623f9f9c78592a3576a6813e2816e65",
+      "size": 8059808,
+      "mtime": "2026-12-29T16:06:55+08:00"
+    },
+    "meta.json": {
+      "path": "C:/Users/Jerry/WorkBuddy/2026-09-18-23-34-53/radar\\meta.json",
+      "sha256": "0318a05d1ff171dac00cb23e5b27ef966caeca7ddf33017cf183b9da4b0e017c",
+      "size": 68065,
+      "mtime": "2026-12-29T16:01:41+08:00"
+    },
+    "names.json": {
+      "path": "C:/Users/Jerry/WorkBuddy/2026-09-18-23-34-53/radar\\names.json",
+      "sha256": "bd8bbf5185669289c2567b3036414cb6f342b18a22b0d6cfc03c3d77ee77353c",
+      "size": 145784,
+      "mtime": "2026-09-18T23:56:21+08:00"
+    },
+    "summary.json": {
+      "path": "C:/Users/Jerry/WorkBuddy/2026-09-18-23-34-53/radar\\summary.json",
+      "sha256": "9e1863aedff1a2c4e24d1eaa081404803f596e535e8eee9d06b8c7e84736aa0b",
+      "size": 1141,
+      "mtime": "2026-12-29T16:07:29+08:00"
+    },
+    "update_log.txt": {
+      "path": "C:/Users/Jerry/WorkBuddy/2026-09-18-23-34-53/radar\\update_log.txt",
+      "sha256": "7b86e0b109528a40088a91ac4e89d33b947c3038ee79b3c048ee270d47c2593d",
+      "size": 868,
+      "mtime": "2026-12-29T16:01:41+08:00"
+    },
+    "ext_fetch_log.txt": {
+      "path": "C:/Users/Jerry/WorkBuddy/2026-09-18-23-34-53/radar\\ext_fetch_log.txt",
+      "sha256": "e4b4e7c7e2f4a719ce0d62d79f56749481ab20de6247c9fb04a874fba7c297de",
+      "size": 741,
+      "mtime": "2026-12-29T16:06:55+08:00"
+    },
+    "radar_data.js": {
+      "path": "C:\\Users\\Jerry\\WorkBuddy\\2026-09-18-23-34-53\\radar_data.js",
+      "sha256": "8e511bc2d468dee761e017cc99387a594112fd2871f3decd22c3ce1f083bfb1d",
+      "size": 2109824,
+      "mtime": "2026-12-29T16:07:37+08:00"
+    },
+    "radar_data.new.js": {
+      "path": "C:/Users/Jerry/WorkBuddy/2026-09-18-23-34-53/radar\\radar_data.new.js",
+      "sha256": "8e511bc2d468dee761e017cc99387a594112fd2871f3decd22c3ce1f083bfb1d",
+      "size": 2109824,
+      "mtime": "2026-12-29T16:07:37+08:00"
+    }
+  },
+  "artifacts": {
+    "data_quality": "8a7a566f59bab83cb6406135b2c6a6bddfedb66a187a30d3724dce96f45c4b82",
+    "validation": "d1693153cb03d3aee3a6dd0146370fdb0e67a6aa24a6a6906317288699256677",
+    "diff": "bdab449be9d1c315636f866ce3ed4ff6fbe376a9e42bfeab41a7652a7ed2d2a1",
+    "runtime_log": "6f1ba5f7d3c2ea3cda1ef3a709369331316f577eb065695517e9c05373acbe79",
+    "manifest": "d0f52c4f8170f294272cc09ea1de14356527b1c2c7a53667392de101cc6cc487"
+  },
+  "artifact_names": {
+    "data_quality": "day_2_data_quality.json",
+    "validation": "day_2_validation.json",
+    "runtime_log": "day_2_runtime.log",
+    "diff": "day_2_diff.json",
+    "manifest": "day_2_manifest.json"
+  },
+  "runtime_manifest_sha256": "b5922d2fcab6a7729f54567116953cc6bdb5100855cca07886d7468fd2d5cce5",
+  "p0_count": 0,
+  "p1_count": 1,
+  "blocking_p1_count": 0,
+  "passed": true,
+  "generated_at": "2026-12-29T16:18:30+08:00"
+}

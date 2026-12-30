@@ -1,0 +1,20 @@
+{"ts": "2026-12-28T00:06:45+08:00", "state": "PRECHECK", "event": "target_days_set", "day": null, "detail": ["20261228", "20261229", "20261230"]}
+{"ts": "2026-12-28T00:07:44+08:00", "state": "WAITING_FOR_TRADING_DAY", "event": "phase2_activation_verified", "day": null, "detail": {"preflight_blockers": [], "simulated_gate_dryrun": "2026-12-28T10:00:00+08:00 -> waiting_for_trading_day (gate_passed=false)", "synthetic_event_removed": true, "automations": ["f45fb6b0-6e54-4bf0-a1fc-5eba6e9a58e3", "024f0ba9-f76a-4fe0-a5db-3b24daa4db0f"]}}
+{"ts": "2026-12-28T08:11:40+08:00", "state": "WAITING_FOR_TRADING_DAY", "event": "waiting_for_gate", "day": "20261225", "detail": {"is_trading_day": true, "gate_passed": false, "now": "2026-12-28T08:11:40+08:00"}}
+{"ts": "2026-12-28T08:12:37+08:00", "state": "WAITING_FOR_TRADING_DAY", "event": "waiting_for_gate", "day": "20261225", "detail": {"is_trading_day": true, "gate_passed": false, "now": "2026-12-28T08:12:37+08:00"}}
+{"ts": "2026-12-28T16:20:09+08:00", "state": "COLLECTING", "event": "collecting_start", "day": "20261228", "detail": {"attempt": 1, "expected_date": "2026-12-28", "is_compensation": false}}
+{"ts": "2026-12-28T16:20:09+08:00", "state": "COMPUTING", "event": "computing_start", "day": "20261228", "detail": {"attempt": 1}}
+{"ts": "2026-12-28T16:20:09+08:00", "state": "VALIDATING", "event": "validating_start", "day": "20261228", "detail": null}
+{"ts": "2026-12-28T16:20:09+08:00", "state": "VALIDATING", "event": "day_passed", "day": "20261228", "detail": {"manifest_sha256": "c62c40957dbf8f3d80f5ab16b6700ea25717161392d5b9cf140c3d94ed85d3b4"}}
+{"ts": "2026-12-28T16:20:09+08:00", "state": "DAY_PASSED", "event": "day_passed", "day": "20261228", "detail": "c62c40957dbf8f3d80f5ab16b6700ea25717161392d5b9cf140c3d94ed85d3b4"}
+{"ts": "2026-12-29T16:18:25+08:00", "state": "COLLECTING", "event": "collecting_start", "day": "20261229", "detail": {"attempt": 1, "expected_date": "2026-12-29", "is_compensation": false}}
+{"ts": "2026-12-29T16:18:25+08:00", "state": "COMPUTING", "event": "computing_start", "day": "20261229", "detail": {"attempt": 1}}
+{"ts": "2026-12-29T16:18:25+08:00", "state": "VALIDATING", "event": "validating_start", "day": "20261229", "detail": null}
+{"ts": "2026-12-29T16:18:25+08:00", "state": "VALIDATING", "event": "day_passed", "day": "20261229", "detail": {"manifest_sha256": "d0f52c4f8170f294272cc09ea1de14356527b1c2c7a53667392de101cc6cc487"}}
+{"ts": "2026-12-29T16:18:25+08:00", "state": "DAY_PASSED", "event": "day_passed", "day": "20261229", "detail": "d0f52c4f8170f294272cc09ea1de14356527b1c2c7a53667392de101cc6cc487"}
+{"ts": "2026-12-30T16:19:11+08:00", "state": "COLLECTING", "event": "collecting_start", "day": "20261230", "detail": {"attempt": 1, "expected_date": "2026-12-30", "is_compensation": false}}
+{"ts": "2026-12-30T16:19:11+08:00", "state": "COMPUTING", "event": "computing_start", "day": "20261230", "detail": {"attempt": 1}}
+{"ts": "2026-12-30T16:19:11+08:00", "state": "VALIDATING", "event": "validating_start", "day": "20261230", "detail": null}
+{"ts": "2026-12-30T16:19:11+08:00", "state": "VALIDATING", "event": "day_passed", "day": "20261230", "detail": {"manifest_sha256": "deb62e8f2e41f0f82b5af8c70117698bbf3ebd87d13d53fce5d7dce47eaa282e"}}
+{"ts": "2026-12-30T16:19:11+08:00", "state": "DAY_PASSED", "event": "day_passed", "day": "20261230", "detail": "deb62e8f2e41f0f82b5af8c70117698bbf3ebd87d13d53fce5d7dce47eaa282e"}
+{"ts": "2026-12-30T16:19:11+08:00", "state": "COMPLETED", "event": "three_day_completed", "day": null, "detail": ["20261228", "20261229", "20261230"]}

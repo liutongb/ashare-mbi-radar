@@ -1,0 +1,66 @@
+{
+  "schema": "v95.3-validation-state/1",
+  "state": "COMPLETED",
+  "frozen_sha": "a9961fa78c183afdfd3a8bfca9bf9b487a68772d",
+  "frozen_version": "v95.2.1",
+  "config_sha256": "sha256:4bf3e858d54881500d8a8be10c4928c839a9e435e0987276122f7da41dda91d9",
+  "target_trading_days": [
+    "20261228",
+    "20261229",
+    "20261230"
+  ],
+  "days": {
+    "20261228": {
+      "index": 1,
+      "attempts": 1,
+      "retries": 0,
+      "status": "DAY_PASSED",
+      "passed_at": "2026-12-28T16:20:09+08:00",
+      "manifest_sha256": "c62c40957dbf8f3d80f5ab16b6700ea25717161392d5b9cf140c3d94ed85d3b4",
+      "artifacts": {
+        "data_quality": "day_1_data_quality.json",
+        "validation": "day_1_validation.json",
+        "runtime_log": "day_1_runtime.log",
+        "diff": "day_1_diff.json",
+        "manifest": "day_1_manifest.json"
+      }
+    },
+    "20261229": {
+      "index": 2,
+      "attempts": 1,
+      "retries": 0,
+      "status": "DAY_PASSED",
+      "passed_at": "2026-12-29T16:18:25+08:00",
+      "manifest_sha256": "d0f52c4f8170f294272cc09ea1de14356527b1c2c7a53667392de101cc6cc487",
+      "artifacts": {
+        "data_quality": "day_2_data_quality.json",
+        "validation": "day_2_validation.json",
+        "runtime_log": "day_2_runtime.log",
+        "diff": "day_2_diff.json",
+        "manifest": "day_2_manifest.json"
+      }
+    },
+    "20261230": {
+      "index": 3,
+      "attempts": 1,
+      "retries": 0,
+      "status": "DAY_PASSED",
+      "passed_at": "2026-12-30T16:19:11+08:00",
+      "manifest_sha256": "deb62e8f2e41f0f82b5af8c70117698bbf3ebd87d13d53fce5d7dce47eaa282e",
+      "artifacts": {
+        "data_quality": "day_3_data_quality.json",
+        "validation": "day_3_validation.json",
+        "runtime_log": "day_3_runtime.log",
+        "diff": "day_3_diff.json",
+        "manifest": "day_3_manifest.json"
+      }
+    }
+  },
+  "passing_days": 3,
+  "failed_days": 0,
+  "created_at": "2026-12-28T00:06:45+08:00",
+  "updated_at": "2026-12-30T16:19:11+08:00",
+  "heartbeat_at": "2026-12-30T16:19:11+08:00",
+  "paused_reason": null,
+  "completion": null
+}

@@ -1,0 +1,79 @@
+{
+  "version": "v95.3",
+  "target_version": "v95.2.1",
+  "frozen_git_sha": "a9961fa78c183afdfd3a8bfca9bf9b487a68772d",
+  "verification_completed": true,
+  "conclusion": "COMPLETED",
+  "state": "COMPLETED",
+  "passing_days": 3,
+  "failed_days": 0,
+  "target_trading_days": [
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30"
+  ],
+  "days": [
+    {
+      "day_index": 1,
+      "trading_date": "2026-12-28",
+      "status": "DAY_PASSED",
+      "attempts": 1,
+      "retries": 0,
+      "input_version_id": "sha256:029c78b23212493911e84403e162e5dd7a71f78dcfd8c4081cb02b32dffd60f6",
+      "p0": [],
+      "p1": [
+        {
+          "code": "INDUSTRY_MODULE_ABSENT",
+          "detail": "当前生产 radar_data.js 无独立 industry/industryBreadth 模块；本轮不新增开发，记录为已知覆盖范围限制",
+          "step": 4
+        }
+      ],
+      "regime": "Bear / Deterioration",
+      "swing": "Oversold",
+      "amount_coverage_pct": 76.379,
+      "manifest_sha256": "c62c40957dbf8f3d80f5ab16b6700ea25717161392d5b9cf140c3d94ed85d3b4"
+    },
+    {
+      "day_index": 2,
+      "trading_date": "2026-12-29",
+      "status": "DAY_PASSED",
+      "attempts": 1,
+      "retries": 0,
+      "input_version_id": "sha256:5f2f650925e5ca2585c2d89f2058b8152120cbcc48575896fdc45636fe0b225c",
+      "p0": [],
+      "p1": [
+        {
+          "code": "INDUSTRY_MODULE_ABSENT",
+          "detail": "当前生产 radar_data.js 无独立 industry/industryBreadth 模块；本轮不新增开发，记录为已知覆盖范围限制",
+          "step": 4
+        }
+      ],
+      "regime": "Bear / Deterioration",
+      "swing": "Oversold",
+      "amount_coverage_pct": 73.544,
+      "manifest_sha256": "d0f52c4f8170f294272cc09ea1de14356527b1c2c7a53667392de101cc6cc487"
+    },
+    {
+      "day_index": 3,
+      "trading_date": "2026-12-30",
+      "status": "DAY_PASSED",
+      "attempts": 1,
+      "retries": 0,
+      "input_version_id": "sha256:7fd8590f4609c4f197adf9e85fd04c4520d7cac42fd17c2ac9cd173a6bd8ac18",
+      "p0": [],
+      "p1": [
+        {
+          "code": "INDUSTRY_MODULE_ABSENT",
+          "detail": "当前生产 radar_data.js 无独立 industry/industryBreadth 模块；本轮不新增开发，记录为已知覆盖范围限制",
+          "step": 4
+        }
+      ],
+      "regime": "Bear / Deterioration",
+      "swing": "Oversold",
+      "amount_coverage_pct": 98.736,
+      "manifest_sha256": "deb62e8f2e41f0f82b5af8c70117698bbf3ebd87d13d53fce5d7dce47eaa282e"
+    }
+  ],
+  "generated_at": "2026-12-30T16:19:11+08:00",
+  "scope_note": "生产运行稳定性验证，非策略收益有效性验证；三个交易日正常不代表实盘收益验证"
+}
