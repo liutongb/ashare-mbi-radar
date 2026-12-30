@@ -1,0 +1,158 @@
+{
+  "report_version": "v95.3-rrg-cross-project-audit/1",
+  "created_at": "2026-12-30T16:44:41+08:00",
+  "read_only": true,
+  "decision": "REUSE_EXISTING_RRG_NO_REDEVELOPMENT",
+  "projects": {
+    "miaofa": "C:/Users/Jerry/WorkBuddy/2026-10-28-18-17-47 (v1.17.2.3.8.3.1)",
+    "radar": "C:/Users/Jerry/WorkBuddy/2026-09-18-23-34-53/radar (v95.2.1 baseline)"
+  },
+  "q1_rrg_data_chain": {
+    "engine": "python/rrg.py",
+    "sources": [
+      "C:/new_tdx_mock/vipdoc/{sh,sz}/lday/*.day",
+      "C:/new_tdx_mock/T0002/hq_cache/tdxzs.cfg"
+    ],
+    "tq_independent": true,
+    "method": "JdK dual z-score: RS=close/bench EMA(5); RR=100+z(RS,50)*10; RM=100+z(ROC(RS,10),50)*10; RS-Accel",
+    "pool_a": {
+      "bench": "000300",
+      "n": 26,
+      "tdxhy": 19,
+      "concept": 7,
+      "cache": "data/rrg_a_000300.json",
+      "date": "20261229"
+    },
+    "pool_b": {
+      "bench": "880008",
+      "n": 20,
+      "cache": "data/rrg_b_880008.json",
+      "date": "20261225"
+    },
+    "breadth": "python/industry_leadership.py + sector_breadth.py (TQ front-adjusted constituent daily, count=260) -> data/industry_leadership.json date=20261229",
+    "api": [
+      "/api/rrg",
+      "/api/industry/leadership",
+      "/api/industry/backtest"
+    ],
+    "frontend": [
+      "web/rrg.js",
+      "web/rrg.html",
+      "web/industry.js",
+      "web/industry.html",
+      "web/industry_bt.js"
+    ],
+    "weight_modes": {
+      "50:50": 0.5,
+      "70:30 breadth": 0.7,
+      "30:70 rrg": 0.3
+    },
+    "independent_from_radar_a1_cache": true
+  },
+  "q2_industry_mapping": {
+    "current_mapping_exists": true,
+    "files": {
+      "tdxhy.cfg": {
+        "entries": 5597,
+        "size": 150818,
+        "historical": false
+      },
+      "tdxzs.cfg": {
+        "size": 18272,
+        "historical": false
+      }
+    },
+    "radar_pool_overlap": {
+      "radar_pool": 5220,
+      "matched": 5212,
+      "pct": 99.85,
+      "unmapped": 8
+    },
+    "pit_infra": "python/pit_membership.py + data/pit/pit_membership.sqlite (observations=2, events_ingested=0)",
+    "pit_observations": [
+      "obs_date=20261225 available_at=20261227",
+      "obs_date=20261228 available_at=20261228T07:49:56Z"
+    ],
+    "pit_history_ready": false,
+    "pit_history_coverage_pct": 0.0,
+    "research_grade": "unverified (1.17.0 L3 = D exploratory)",
+    "authoritative_history_source_exists": false
+  },
+  "q3_rrg_tests": {
+    "tested": true,
+    "executed_in_this_audit": false,
+    "reason": "部分测试会写 data/rrg_*.json 缓存，本轮只读",
+    "suites": {
+      "test_rrg.py": 38,
+      "test_rrg_p1.py": 15,
+      "test_rrg_cache.py": 8,
+      "test_industry_leadership.py": 32,
+      "test_industry_leadership_p0.py": 25,
+      "test_pit_membership.py": 95,
+      "test_industry_backtest.py": null,
+      "test_industry_backtest_p1.py": null
+    },
+    "frontend_verify": [
+      "_verify_rrg_a.js",
+      "_verify_rrg_b.js",
+      "_verify_industry_dashboard.js",
+      "_verify_v1151.js",
+      "_verify_v1152.js",
+      "_verify_v1153.js",
+      "_verify_v1154.js"
+    ]
+  },
+  "q4_radar_reuse": {
+    "current_static_mapping": "DIRECTLY_REUSABLE (same C:/new_tdx_mock, 99.85% code overlap, need 6-digit normalization + longest prefix + unmapped audit)",
+    "pit_query_contract": "REUSE_DESIGN_NOT_DATA (history PIT coverage 0)",
+    "industry_leadership_module": "REFERENCE_ONLY (TQ session + miaofa data/ coupling, D-grade historical panel)",
+    "rrg_model_and_ui": "DO_NOT_REUSE_DO_NOT_REDEVELOP"
+  },
+  "q5_gap_classification": {
+    "interface_only": [
+      "radar not connected to tdxhy.cfg/tdxzs.cfg",
+      "radar_data.js has no industry/industryBreadth",
+      "meta.json only codes/axis; names.json only names",
+      "missing 6-digit normalization + longest-prefix adapter + unmapped_count",
+      "check_industry NA_DOCUMENTED -> CHECKED after adapter"
+    ],
+    "genuinely_new_data_layer": [
+      "authoritative historical PIT industry membership source with valid_from/valid_to/announced_at/available_at/source_hash",
+      "mapping version freeze and audit",
+      "A1-aligned industry data quality grading (no imputation)"
+    ],
+    "explicitly_not_new": [
+      "RRG model",
+      "RRG four-quadrant UI",
+      "50:50 / 70:30 / 30:70 weight modes",
+      "breadth-RRG linkage",
+      "industry/stock screening direction"
+    ]
+  },
+  "a1_linkage": {
+    "source_independence": "miaofa RRG reads TDX .day + TQ front-adjusted; radar A1 reads Tencent qfqday/day caches -> no direct contamination",
+    "miaofa_data_quality_observations": {
+      "industry_leadership_20261229": {
+        "stocks_total": 4301,
+        "valid": 4276,
+        "missing": 20,
+        "suspended": 5,
+        "fill_audit_suspected": 1332,
+        "affected_codes": 322,
+        "audit_status": "suspected_only_not_cross_validated"
+      },
+      "industry_backtest_meta_20261225": {
+        "fill_audit_suspected": 3824,
+        "affected_codes": 644,
+        "audit_status": "suspected_only_not_cross_validated"
+      },
+      "stale_snapshots": {
+        "rrg_a_000300": "20261229",
+        "industry_leadership": "20261229",
+        "rrg_b_880008": "20261225",
+        "sector_breadth": "20261225"
+      }
+    }
+  },
+  "boundary": "read-only audit; no production code/data/page/automation changed; no RRG or industry development started"
+}

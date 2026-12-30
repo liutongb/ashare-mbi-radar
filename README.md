@@ -84,3 +84,12 @@
 - 测试：`A1_test_report.json` **14 PASS / 0 FAIL**，覆盖全部 10 类必测故障注入 + 4 类扩展场景。
 - 五份交付：`A1_root_cause_report.md`、`A1_data_quality_contract.md`、`A1_backfill_design.md`、`A1_test_report.json`、`A1_impact_assessment.md`。
 - 边界：**未修改生产采集流程、未覆盖生产数据、未部署页面、未改动 v95.2.1 核心策略、未启动行业模块 B 或 RRG**；等待下一次授权。
+
+## A1 跨项目只读核查：妙法现有 RRG 数据链路（2026-12-30）
+
+- 上方调查 B 的「完全未实现」仅指 **radar 项目内**；跨项目核查确认妙法主项目（`2026-10-28-18-17-47`，v1.17.2.3.8.3.1）已有完整 RRG 模型、四象限页面、B/R 50:50 / 70:30 / 30:70 权重联动与个股筛选通道，**不重新开发 RRG，不复制四象限页面**。
+- `A1_RRG_cross_project_audit.md` / `.json`：妙法 RRG 读通达信本地 `.day` + `tdxzs.cfg`（方案 A 26 板块 / 基准 000300，方案 B Top20 概念 / 基准 880008），行业广度走 TQ 前复权成分股日线，**与 radar A1 的腾讯缓存链路相互独立**。
+- 行业映射已存在且可复用：`C:\new_tdx_mock\T0002\hq_cache\tdxhy.cfg`（5597 条当期个股→行业码）+ `tdxzs.cfg`，与 radar 5220 股票池 6 位代码归一化后重合 **5212 / 5220 = 99.85%**；radar 缺的是「未接入」这一数据适配层。
+- 历史 PIT 成分两边共同缺失：妙法 `pit_membership.py` + `pit_membership.sqlite` 已建 PIT 契约但仅 2 条当期口径观察、`events_ingested=0`，`membership_audit.json` 判定 `history_pit_ready=false`、面板内历史 PIT 覆盖率 0%、D 级探索性。
+- RRG 相对强度/动量计算已经过 `test_rrg.py`(38)、`test_rrg_p1.py`(15)、`test_rrg_cache.py`(8)、`test_industry_leadership.py`(32)、`test_pit_membership.py`(95) 等测试覆盖；本轮仅只读审查，未执行会写缓存的测试。
+- 结论：仅接口缺失（当期静态映射适配、`check_industry` 切换）；真正需新增的是权威历史 PIT 成分源、映射版本冻结审计与行业口径数据质量分级；**不与 A1 混合开发**。
