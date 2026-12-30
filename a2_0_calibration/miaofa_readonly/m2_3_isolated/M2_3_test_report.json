@@ -1,0 +1,465 @@
+{
+  "stage": "M2.3 real close_pipeline integration + P2 reliability fixes",
+  "target_date": "20261229",
+  "tests": [
+    {
+      "name": "T01_real_run_pipeline_auto_industry_after_mbi",
+      "pass": true,
+      "detail": {
+        "stages": [
+          "wait_calendar",
+          "breadth",
+          "scan",
+          "regime_check",
+          "mbi",
+          "industry_stages"
+        ],
+        "elapsed_s": 3.94,
+        "module_dates": {
+          "rrg_a": "20261229",
+          "rrg_b": "20261229",
+          "sector_breadth": "20261229",
+          "industry_leadership": "20261229"
+        },
+        "native_entries": {
+          "rrg_a": "rrg.load(mode=a, bench=000300, refresh=True)",
+          "rrg_b": "rrg.load(mode=b, bench=880008, refresh=True)",
+          "sector_breadth": "sector_breadth.load(refresh=True, intraday=False)",
+          "industry_leadership": "industry_leadership.load(refresh=True, bench=000300) + load_readonly()"
+        }
+      }
+    },
+    {
+      "name": "T02_industry_failure_never_blocks_core_five_stages",
+      "pass": true,
+      "detail": {
+        "core_ok": true,
+        "same_core_stages": true,
+        "hook_a_warn": [
+          "rrg_a",
+          "industry_leadership"
+        ],
+        "hook_b_error": "RuntimeError: injected: industry hook crashed"
+      }
+    },
+    {
+      "name": "T03_leadership_reuse_calls_load_readonly",
+      "pass": true,
+      "detail": {
+        "good": [
+          {
+            "status": "VERIFIED",
+            "ok": true,
+            "build_called": false,
+            "error": null
+          }
+        ],
+        "bad": [
+          {
+            "status": "SKIPPED_BASIC",
+            "build_called": false,
+            "reason": "ok/schema_version 基础检查未通过"
+          }
+        ],
+        "rebuild_after_tamper": "built"
+      }
+    },
+    {
+      "name": "T04_stage_lock_owner_handoff_no_delete",
+      "pass": true,
+      "detail": {
+        "owner_after_old_release": {
+          "pid": 999998,
+          "token": "new_process_token",
+          "owner": "close_pipeline_industry"
+        }
+      }
+    },
+    {
+      "name": "T05_crash_owner_recovery_and_live_tmp_guard",
+      "pass": true,
+      "detail": {
+        "events": [
+          {
+            "event": "stale_owner_recovered",
+            "pid": 999999,
+            "token": "crashed_token"
+          },
+          {
+            "event": "orphan_tmp_removed",
+            "file": "sector_breadth.json.tmp.999999",
+            "pid": 999999
+          }
+        ],
+        "removed": [
+          {
+            "file": "sector_breadth.json.tmp.999999",
+            "pid": 999999
+          }
+        ],
+        "removed_while_locked": []
+      }
+    },
+    {
+      "name": "T06_core_ok_with_industry_misaligned_gate",
+      "pass": true,
+      "detail": {
+        "core_ok": true,
+        "alignment": {
+          "rrg_a": "20261229",
+          "rrg_b": "20261225",
+          "sector_breadth": "20261229",
+          "industry_leadership": "20261229"
+        },
+        "display_gate": "STALE"
+      }
+    },
+    {
+      "name": "T07_production_unchanged_and_paths_isolated",
+      "pass": true,
+      "detail": {
+        "files_checked": 18,
+        "file_diff": [],
+        "prod_cache_diff": [],
+        "all_isolated": true,
+        "cp_isolated": true,
+        "redirected_paths": {
+          "MF_TDX_ROOT": "C:\\Users\\Jerry\\WorkBuddy\\2026-12-24-19-15-46\\a2_0_calibration\\miaofa_readonly\\m2_2_isolated\\isolated_tdx",
+          "MF_TQ_LOCK_DIR": "C:\\Users\\Jerry\\WorkBuddy\\2026-12-24-19-15-46\\a2_0_calibration\\miaofa_readonly\\m2_2_isolated\\isolated_tq_lock",
+          "rrg.DATA": "C:\\Users\\Jerry\\WorkBuddy\\2026-12-24-19-15-46\\a2_0_calibration\\miaofa_readonly\\m2_3_isolated\\scenarios\\t01_e2e",
+          "rrg.LDAY": {
+            "SH": "C:\\Users\\Jerry\\WorkBuddy\\2026-12-24-19-15-46\\a2_0_calibration\\miaofa_readonly\\m2_2_isolated\\isolated_tdx\\vipdoc\\sh\\lday",
+            "SZ": "C:\\Users\\Jerry\\WorkBuddy\\2026-12-24-19-15-46\\a2_0_calibration\\miaofa_readonly\\m2_2_isolated\\isolated_tdx\\vipdoc\\sz\\lday"
+          },
+          "sector_breadth.SNAP": "C:\\Users\\Jerry\\WorkBuddy\\2026-12-24-19-15-46\\a2_0_calibration\\miaofa_readonly\\m2_3_isolated\\scenarios\\t01_e2e\\sector_breadth.json",
+          "sector_breadth.SECTOR_RS": "C:\\Users\\Jerry\\WorkBuddy\\2026-12-24-19-15-46\\a2_0_calibration\\miaofa_readonly\\m2_3_isolated\\scenarios\\t01_e2e\\sector_rs.json",
+          "sector_breadth.NAME_CACHE": "C:\\Users\\Jerry\\WorkBuddy\\2026-12-24-19-15-46\\a2_0_calibration\\miaofa_readonly\\m2_3_isolated\\scenarios\\t01_e2e\\sector_names.json",
+          "industry_leadership.SNAP": "C:\\Users\\Jerry\\WorkBuddy\\2026-12-24-19-15-46\\a2_0_calibration\\miaofa_readonly\\m2_3_isolated\\scenarios\\t01_e2e\\industry_leadership.json",
+          "industry_leadership.SNAP_HIST": "C:\\Users\\Jerry\\WorkBuddy\\2026-12-24-19-15-46\\a2_0_calibration\\miaofa_readonly\\m2_3_isolated\\scenarios\\t01_e2e\\industry_leadership_history.json",
+          "tq_mutex.LOCK_FILE": "C:\\Users\\Jerry\\WorkBuddy\\2026-12-24-19-15-46\\a2_0_calibration\\miaofa_readonly\\m2_2_isolated\\isolated_tq_lock\\.tq.lock"
+        }
+      }
+    },
+    {
+      "name": "T08_injection_audit_exact_and_readonly",
+      "pass": true,
+      "detail": {
+        "production_source": "C:/Users/Jerry/WorkBuddy/2026-10-28-18-17-47\\python\\close_pipeline.py",
+        "production_source_sha256": "d6caf43ec71dd57b1292834297576e8d82dc577912a8d74393f485cd4a920f7e",
+        "injected_source_sha256": "1b73ee979ff3aba96e848a106584a18a598e59a56015c0be8f435425a36494c0",
+        "patches": [
+          {
+            "patch": "signature",
+            "old_bytes": 95,
+            "new_bytes": 119,
+            "matches": 1
+          },
+          {
+            "patch": "industry_stage_hook_after_mbi",
+            "old_bytes": 37,
+            "new_bytes": 1119,
+            "matches": 1
+          },
+          {
+            "patch": "dry_run_order",
+            "old_bytes": 68,
+            "new_bytes": 87,
+            "matches": 1
+          }
+        ],
+        "isolated_LOG": "C:\\Users\\Jerry\\WorkBuddy\\2026-12-24-19-15-46\\a2_0_calibration\\miaofa_readonly\\m2_3_isolated\\close_pipeline.log",
+        "isolated_LATEST": "C:\\Users\\Jerry\\WorkBuddy\\2026-12-24-19-15-46\\a2_0_calibration\\miaofa_readonly\\m2_3_isolated\\latest.json",
+        "run_pipeline_has_hook": true
+      }
+    }
+  ],
+  "pass": 8,
+  "fail": 0,
+  "audit": {
+    "t01_e2e": {
+      "stages": [
+        "wait_calendar",
+        "breadth",
+        "scan",
+        "regime_check",
+        "mbi",
+        "industry_stages"
+      ],
+      "elapsed_s": 3.94,
+      "industry_stages": [
+        {
+          "module": "rrg_a",
+          "stage_index": 1,
+          "planned_trade_date": "20261229",
+          "actual_data_date": "20261229",
+          "started_at": "2026-12-30 18:29:34",
+          "ended_at": "2026-12-30 18:29:35",
+          "elapsed_s": 0.178967,
+          "result": "built",
+          "status": "SUCCESS",
+          "cache_file": "rrg_a_000300.json",
+          "cache_sha256": "7543f1b8518dc09215a8edc89b238d80c474465ebe50a8c071c524474289ce1b",
+          "data_sha256": "e7711ff3ccd9fec07fafa74320275cf8278b3aaa645df36b0809b515dde5daaa",
+          "error": null,
+          "native_entry": "rrg.load(mode=a, bench=000300, refresh=True)",
+          "native_fingerprint_ok": true,
+          "persisted_by_module": true,
+          "native_reuse_check": null
+        },
+        {
+          "module": "rrg_b",
+          "stage_index": 2,
+          "planned_trade_date": "20261229",
+          "actual_data_date": "20261229",
+          "started_at": "2026-12-30 18:29:35",
+          "ended_at": "2026-12-30 18:29:36",
+          "elapsed_s": 1.68807,
+          "result": "built",
+          "status": "SUCCESS",
+          "cache_file": "rrg_b_880008.json",
+          "cache_sha256": "e73afb8bbce9ed09707ad1aa481d3bff0262e2cfa810d770f8d0655909d01c56",
+          "data_sha256": "010698afe24f5e425d0a17d1da05ab479af471d93ddd075f7535ca64e413d68f",
+          "error": null,
+          "native_entry": "rrg.load(mode=b, bench=880008, refresh=True)",
+          "native_fingerprint_ok": true,
+          "persisted_by_module": true,
+          "native_reuse_check": null
+        },
+        {
+          "module": "sector_breadth",
+          "stage_index": 3,
+          "planned_trade_date": "20261229",
+          "actual_data_date": "20261229",
+          "started_at": "2026-12-30 18:29:36",
+          "ended_at": "2026-12-30 18:29:38",
+          "elapsed_s": 1.276198,
+          "result": "built",
+          "status": "SUCCESS",
+          "cache_file": "sector_breadth.json",
+          "cache_sha256": "0a907714babe578ee00615ed682b3f621f705138eae8de055678a18934d619e5",
+          "data_sha256": "f0d9cdb9be849d9a7ed43e264e9450805e15e18ae75dd4c4da359923251ff03b",
+          "error": null,
+          "native_entry": "sector_breadth.load(refresh=True, intraday=False)",
+          "native_fingerprint_ok": true,
+          "persisted_by_module": true,
+          "native_reuse_check": null
+        },
+        {
+          "module": "industry_leadership",
+          "stage_index": 4,
+          "planned_trade_date": "20261229",
+          "actual_data_date": "20261229",
+          "started_at": "2026-12-30 18:29:38",
+          "ended_at": "2026-12-30 18:29:38",
+          "elapsed_s": 0.727427,
+          "result": "built",
+          "status": "SUCCESS",
+          "cache_file": "industry_leadership.json",
+          "cache_sha256": "4bed5e38ea97d680b9f776c0047e0ab07071a19c47c0dea13a037ea0eec7b0d7",
+          "data_sha256": "2c594e69eccd0d602c2e8d8b37e5fe22f88d76ee33cc2aa5f8e12c2919ed2ea7",
+          "error": null,
+          "native_entry": "industry_leadership.load(refresh=True, bench=000300) + load_readonly()",
+          "native_fingerprint_ok": true,
+          "persisted_by_module": true,
+          "native_reuse_check": null
+        }
+      ],
+      "date_alignment": {
+        "planned_trade_date": "20261229",
+        "module_asof": {
+          "rrg_a": "20261229",
+          "rrg_b": "20261229",
+          "sector_breadth": "20261229",
+          "industry_leadership": "20261229"
+        },
+        "aligned": true,
+        "aligned_with_plan": true,
+        "missing": [],
+        "stale": [],
+        "distinct_dates": [
+          "20261229"
+        ],
+        "composite_conclusion_allowed": true,
+        "display_banner": "四模块数据日均为 20261229（RRG A / RRG B / 行业广度 / 行业领导力一致）",
+        "status": "ALIGNED"
+      }
+    },
+    "t02_core_stages": [
+      {
+        "stage": "wait_calendar",
+        "ok": true,
+        "status": "ready",
+        "today": "20261229",
+        "calendar_last": "20261229",
+        "waited_s": 0.0
+      },
+      {
+        "stage": "breadth",
+        "code": 0,
+        "date": "20261229",
+        "status": "built",
+        "ok": true
+      },
+      {
+        "stage": "scan",
+        "code": 0,
+        "date": "20261229",
+        "freshness": "FRESH",
+        "score_date": "20261229",
+        "ok": true
+      },
+      {
+        "stage": "regime_check",
+        "asof": "2026-12-29",
+        "expected": "2026-12-29",
+        "data_valid": true,
+        "ok": true
+      },
+      {
+        "stage": "mbi",
+        "code": 0,
+        "ok": true
+      }
+    ],
+    "t03_readonly_audit": {
+      "good": [
+        {
+          "status": "VERIFIED",
+          "ok": true,
+          "build_called": false,
+          "error": null
+        }
+      ],
+      "bad": [
+        {
+          "status": "SKIPPED_BASIC",
+          "build_called": false,
+          "reason": "ok/schema_version 基础检查未通过"
+        }
+      ]
+    },
+    "redirected_paths": {
+      "MF_TDX_ROOT": "C:\\Users\\Jerry\\WorkBuddy\\2026-12-24-19-15-46\\a2_0_calibration\\miaofa_readonly\\m2_2_isolated\\isolated_tdx",
+      "MF_TQ_LOCK_DIR": "C:\\Users\\Jerry\\WorkBuddy\\2026-12-24-19-15-46\\a2_0_calibration\\miaofa_readonly\\m2_2_isolated\\isolated_tq_lock",
+      "rrg.DATA": "C:\\Users\\Jerry\\WorkBuddy\\2026-12-24-19-15-46\\a2_0_calibration\\miaofa_readonly\\m2_3_isolated\\scenarios\\t01_e2e",
+      "rrg.LDAY": {
+        "SH": "C:\\Users\\Jerry\\WorkBuddy\\2026-12-24-19-15-46\\a2_0_calibration\\miaofa_readonly\\m2_2_isolated\\isolated_tdx\\vipdoc\\sh\\lday",
+        "SZ": "C:\\Users\\Jerry\\WorkBuddy\\2026-12-24-19-15-46\\a2_0_calibration\\miaofa_readonly\\m2_2_isolated\\isolated_tdx\\vipdoc\\sz\\lday"
+      },
+      "sector_breadth.SNAP": "C:\\Users\\Jerry\\WorkBuddy\\2026-12-24-19-15-46\\a2_0_calibration\\miaofa_readonly\\m2_3_isolated\\scenarios\\t01_e2e\\sector_breadth.json",
+      "sector_breadth.SECTOR_RS": "C:\\Users\\Jerry\\WorkBuddy\\2026-12-24-19-15-46\\a2_0_calibration\\miaofa_readonly\\m2_3_isolated\\scenarios\\t01_e2e\\sector_rs.json",
+      "sector_breadth.NAME_CACHE": "C:\\Users\\Jerry\\WorkBuddy\\2026-12-24-19-15-46\\a2_0_calibration\\miaofa_readonly\\m2_3_isolated\\scenarios\\t01_e2e\\sector_names.json",
+      "industry_leadership.SNAP": "C:\\Users\\Jerry\\WorkBuddy\\2026-12-24-19-15-46\\a2_0_calibration\\miaofa_readonly\\m2_3_isolated\\scenarios\\t01_e2e\\industry_leadership.json",
+      "industry_leadership.SNAP_HIST": "C:\\Users\\Jerry\\WorkBuddy\\2026-12-24-19-15-46\\a2_0_calibration\\miaofa_readonly\\m2_3_isolated\\scenarios\\t01_e2e\\industry_leadership_history.json",
+      "tq_mutex.LOCK_FILE": "C:\\Users\\Jerry\\WorkBuddy\\2026-12-24-19-15-46\\a2_0_calibration\\miaofa_readonly\\m2_2_isolated\\isolated_tq_lock\\.tq.lock"
+    },
+    "injection": {
+      "production_source": "C:/Users/Jerry/WorkBuddy/2026-10-28-18-17-47\\python\\close_pipeline.py",
+      "production_source_sha256": "d6caf43ec71dd57b1292834297576e8d82dc577912a8d74393f485cd4a920f7e",
+      "injected_source_sha256": "1b73ee979ff3aba96e848a106584a18a598e59a56015c0be8f435425a36494c0",
+      "patches": [
+        {
+          "patch": "signature",
+          "old_bytes": 95,
+          "new_bytes": 119,
+          "matches": 1
+        },
+        {
+          "patch": "industry_stage_hook_after_mbi",
+          "old_bytes": 37,
+          "new_bytes": 1119,
+          "matches": 1
+        },
+        {
+          "patch": "dry_run_order",
+          "old_bytes": 68,
+          "new_bytes": 87,
+          "matches": 1
+        }
+      ],
+      "isolated_LOG": "C:\\Users\\Jerry\\WorkBuddy\\2026-12-24-19-15-46\\a2_0_calibration\\miaofa_readonly\\m2_3_isolated\\close_pipeline.log",
+      "isolated_LATEST": "C:\\Users\\Jerry\\WorkBuddy\\2026-12-24-19-15-46\\a2_0_calibration\\miaofa_readonly\\m2_3_isolated\\latest.json",
+      "run_pipeline_has_hook": true
+    }
+  },
+  "production_fingerprints": {
+    "data\\rrg_a_000300.json": "d18856f680fb770661cf32bb5b0506fd6b13172f7da9c0f2a222c9420aec8e29",
+    "data\\rrg_b_880008.json": "7820bc5b2d6feb6e27ea76bb6f46b8e92f6f558482fe898f8e627c8f929583a0",
+    "data\\sector_breadth.json": "6ed127c3fd1cc7595ef8dc9ebb18ef58addf3d475fbee49e6b104921f71aa497",
+    "data\\industry_leadership.json": "b0c4d909434dd700fbffc2d2383570f35f17ef4e6ca877a8139deb5f6eca9c0e",
+    "python\\close_pipeline.py": "d6caf43ec71dd57b1292834297576e8d82dc577912a8d74393f485cd4a920f7e",
+    "python\\rrg.py": "773f836baf52d28f04809433e3ae979eb89fda21608aaf01e5bccf2a2c5c2b03",
+    "python\\sector_breadth.py": "23de166d8b8f1116463e7493ca99d4ec5cd507a9fdbf6144e0e967273310e987",
+    "python\\industry_leadership.py": "bf1a710a39147bb9bc67df6b7521f6091be9c2f33b61024666ecf5c57a5f4f03",
+    "python\\serve.py": "e1ad65799ad708eba720a0958a1095c7276587bfa2128bf5296dc65ec5d828c0",
+    "python\\tq_feed.py": "5939f7ddd4c1c94375614b6771244b3c0a1b22cdb58211068998b5b77af59e95",
+    "python\\tq_mutex.py": "bb74a4cc32b33ce99e37247e5c102647743a66ef9d349204cb64eb41855cd0bf",
+    "web\\rrg.js": "09d5bc28e87d3483caab385d5dbab1c5e530f557c1a561b85e67f911b855444b",
+    "web\\industry.js": "6f20bc83d09dd501d7510ca87d18c791268cdfae89574d0da38cc4e1241fd891",
+    "web\\c3_rrg_deck.js": "e0802c960a238900f77218949837440d690c537d988dcb508cac9df2cf076225",
+    "web\\c3_industry_breadth.js": "3444c0bd42230e4e5c109e59ab6d900d4a7366ce437ec13392a2fbbbe8e02ae8",
+    "web\\env.js": "641318ebf682bd96073c93dbdd5b583fc68c22ef8aefc1b544fcbf36c0536f9c",
+    "data\\sector_rs.json": "45bcb3cf337e44e870f089c103a3087b51193f3a751a24d5f61de9cf061b050f",
+    "data\\_mbi_raw.npz": "b6affc65b0035c146bca0530a0e68d6b12fb265ffc6774c7b90b63c879432c27"
+  },
+  "production_state": {
+    "data_dir": "C:/Users/Jerry/WorkBuddy/2026-10-28-18-17-47\\data",
+    "modules": {
+      "rrg_a": {
+        "file": "rrg_a_000300.json",
+        "exists": true,
+        "date": "20261229",
+        "ok": true,
+        "sha256": "d18856f680fb770661cf32bb5b0506fd6b13172f7da9c0f2a222c9420aec8e29",
+        "mtime": "2026-12-29 22:06:31"
+      },
+      "rrg_b": {
+        "file": "rrg_b_880008.json",
+        "exists": true,
+        "date": "20261225",
+        "ok": true,
+        "sha256": "7820bc5b2d6feb6e27ea76bb6f46b8e92f6f558482fe898f8e627c8f929583a0",
+        "mtime": "2026-12-27 13:00:52"
+      },
+      "sector_breadth": {
+        "file": "sector_breadth.json",
+        "exists": true,
+        "date": "20261225",
+        "ok": true,
+        "sha256": "6ed127c3fd1cc7595ef8dc9ebb18ef58addf3d475fbee49e6b104921f71aa497",
+        "mtime": "2026-12-27 13:02:14"
+      },
+      "industry_leadership": {
+        "file": "industry_leadership.json",
+        "exists": true,
+        "date": "20261229",
+        "ok": true,
+        "sha256": "b0c4d909434dd700fbffc2d2383570f35f17ef4e6ca877a8139deb5f6eca9c0e",
+        "mtime": "2026-12-29 22:07:03"
+      }
+    },
+    "alignment": {
+      "planned_trade_date": "20261229",
+      "module_asof": {
+        "rrg_a": "20261229",
+        "rrg_b": "20261225",
+        "sector_breadth": "20261225",
+        "industry_leadership": "20261229"
+      },
+      "aligned": false,
+      "aligned_with_plan": false,
+      "missing": [],
+      "stale": [
+        "rrg_b",
+        "sector_breadth"
+      ],
+      "distinct_dates": [
+        "20261225",
+        "20261229"
+      ],
+      "composite_conclusion_allowed": false,
+      "display_banner": "数据日不一致：计划交易日 20261229；实际 rrg_a=20261229 / rrg_b=20261225 / sector_breadth=20261225 / industry_leadership=20261229；禁止跨模块包装为同一交易日的综合结论",
+      "status": "MISALIGNED"
+    }
+  }
+}

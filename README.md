@@ -120,3 +120,12 @@
 - 交付位于 `a2_0_calibration/miaofa_readonly/m2_2_isolated/` 与 `m1_2_isolated/`，以及更新后的 `m1_1_isolated/m1_1_audit.py`。**隔离验证通过不等于生产部署授权**；妙法生产代码/缓存/8899/前端未改，未连接真实 TQ 会话、未触碰生产 `.tq.lock`，Radar 与妙法严格分离、未合并。
 - **M2.2**：在隔离 TDX（322 指数 + 500 个股 `.day`，截断至 20261229）与 TQ 前复权 fixture（来自真实 `_mbi_raw.npz`）上，通过 `real_module_adapters.py` 直接调用 `rrg.load`、`sector_breadth.load`、`industry_leadership.load` 三个真实模块的全部构建入口；保留 `CACHE_VERSION=1.16.1-input-sha256` + `input_fingerprints`、`_sig()+TTL`、`schema_version+load_readonly()` 与隔离 `tq_mutex` 锁；`m2_2_orchestrator.py` 补齐进程锁/临时文件 PID 归属判断并避免双写。`test_m2_2.py` **13 PASS / 0 FAIL**（真实全成功 26/20/100/16 且四模块对齐、原生缓存复用、重复执行幂等、单模块失败、两模块日期不一致、旧交易日缓存、TQ 锁被占用降级、真实 `close_pipeline.run_pipeline` 核心扫描+Regime 不被行业失败阻断、进程锁与孤儿 tmp、页面日期闸门、18 个生产文件 SHA 不变）。
 - **M1.2**：`static_tdxhy_pool()` 改为统一调用 `symbol_norm.normalize_stock_symbol()`，修正 `920xxx` 被 `9→.SH` 误归类；实测 362 条 `920xxx.SH → .BJ`，1836 条逐条清单与分类（无行情记录但原因未确认=1836、确认停牌=0）不变，M1.1 归档证据未改写；`test_m1_2.py` **4 PASS / 0 FAIL**。
+- **独立源码验收边界（2026-12-30）**：M1.2 有条件通过；M2.2 隔离验证通过但**收盘流水线集成未通过**——S8 系先单独调用 `close_pipeline.run_pipeline()`、再单独调用 `O.run_industry_stages_v2()`，未证明 MBI 后自动调用行业编排器；真实 TQ 会话与全市场规模亦未验证。生产接入未授权。
+
+## 妙法 M2.3 真实调用链集成 + P2 收口（2026-12-30，待评审，未部署）
+
+- 交付位于 `a2_0_calibration/miaofa_readonly/m2_3_isolated/`。**隔离实现与测试，不修改妙法生产代码/缓存/8899/前端，不连接真实 TQ，不部署页面**；与 Radar 严格分离，隔离测试通过不等于生产部署授权。
+- **P1 收口**：`close_pipeline_with_industry.py` 只读加载生产 `close_pipeline.py` 源码，做 3 处可审计精确注入（每处断言命中 1 次）并 `exec` 到隔离模块，`run_pipeline()` 在 MBI 后自动调用可注入 `industry_stage_fn(today, result)`；异常仅 WARN，`ok/sok/rok` 不变；隔离 `LOG/LATEST` 兜底。T01 证实 stage 顺序 `wait_calendar → breadth → scan → regime_check → mbi → industry_stages` 且四真实模块全部对齐 20261229；T02 证实模块失败与 hook 异常两种场景下核心五阶段与无 hook 基线完全一致。
+- **P2 收口**：`m2_3_orchestrator.py` 为 stage lock owner 增加 `uuid4` token 与原子写，释放时须在 OS 锁仍由本进程持有期间核对 token+pid 才清理 owner（T04）；死 PID + OS 锁空闲判定为崩溃残留并恢复，活 PID `.tmp` 与活跃持锁期间一律保留（T05）；`industry_leadership` 缓存复用补齐 `il.load_readonly()` 完整只读校验，篡改 `schema_version` 会拒绝复用并触发真实重建（T03）。
+- `test_m2_3.py` **8 PASS / 0 FAIL**；18 个妙法生产文件 SHA 与生产四缓存状态前后不变，`redirect_paths()` 全部路径与隔离 `LOG/LATEST` 均不含生产 data 目录（T07）。
+- 保留项：真实 TQ 会话、全市场约 5200 只 × 260 根耗时与真实锁争用、前端四模块数据日提示与页面验收仍未验证；Radar A2 的 **D1（`prec` 全轴无有效值却列必需字段）仍为未解 P0 阻断项**；A2.0 的 **98%/95%/0.90 仅为候选阈值，非生产批准标准**。
