@@ -76,3 +76,11 @@
 - 两个本轮自动化（16:17 主触发、17:23 补偿）在 `COMPLETED` 下改为 `PAUSED` 停止本轮调度，任务定义与历史完整保留、未删除；实测重复 `--run-once` 直接返回 `completed` 且不写任何文件。
 - `amount_coverage_root_cause_report.md`：调查 A。验证当日覆盖率 76.379% / 73.544% / 98.736% 源自 12/28、12/29 上游行情源对约 1200~1400 只股票未返回当日 bar（amount/volume/turn 与 raw_close 同步 NaN），次日增量采集 12~17 日窗口顺带回填（当前缓存分别升至 99.310% / 99.291%）；12/29→12/30 表观 +25.192pp 主要来自 12/29 历史回填 +1344 只，不接受插值填充，12/30 不应视为永久标准。
 - `industry_module_gap_report.md`：调查 B。判定为完全未实现（无行业分类映射、无计算、无页面 UI），当前 `INDUSTRY_MODULE_ABSENT` 为 `NA_DOCUMENTED` 非阻断 P1；给出 MVP 方案、PIT 与数据依赖风险，**未开展 RRG 扩展**。
+
+## A1：行情采集完整性与历史缺失回填（隔离设计与测试，待独立审查）
+
+- 根因：`radar_update_v2.py` 的 `need_days()` 仅以 `amount` 缺失率 >50% 触发抓取，导致 12/28（23.62%）、12/29（26.46%）缺失被漏判；上游 `day` 接口部分返回 + 次日 `n=12` 窗口无意回填 + `np.nansum` 把 NaN 当 0 + 全链路无完整性闸门，使 `data_ready` 通过而 `data_complete` 不合格。v95.3 读到的均为完整落盘文件，不存在读取竞态。
+- 隔离设计：`a1_data_integrity/` 下 `a1_quality_contract.py`（COMPLETE / PARTIAL / INCOMPLETE / UNKNOWN 四级、9 类缺失分类、6 组指标独立覆盖率与有效样本建议初值）与 `a1_backfill.py`（只补缺失、不覆盖已有有效值、不插值、补抓前后 SHA 与历史变更审计）。
+- 测试：`A1_test_report.json` **14 PASS / 0 FAIL**，覆盖全部 10 类必测故障注入 + 4 类扩展场景。
+- 五份交付：`A1_root_cause_report.md`、`A1_data_quality_contract.md`、`A1_backfill_design.md`、`A1_test_report.json`、`A1_impact_assessment.md`。
+- 边界：**未修改生产采集流程、未覆盖生产数据、未部署页面、未改动 v95.2.1 核心策略、未启动行业模块 B 或 RRG**；等待下一次授权。

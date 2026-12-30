@@ -1,0 +1,172 @@
+{
+  "report_version": "A1-test-report/1",
+  "scope": "隔离故障注入测试；未触碰生产采集流程、生产缓存与线上发布",
+  "module_versions": [
+    "A1-data-quality-contract/0.1-proposed",
+    "A1-targeted-backfill/0.1-proposed"
+  ],
+  "test_count": 14,
+  "pass_count": 14,
+  "fail_count": 0,
+  "no_imputation": true,
+  "cases": [
+    {
+      "id": "T01",
+      "name": "缺失率25%(<50%)但核心指标不可信",
+      "status": "PASS",
+      "detail": {
+        "legacy_need_days_25pct": false,
+        "overall_grade": "INCOMPLETE",
+        "amount_breadth_grade": "INCOMPLETE",
+        "amount_coverage_pct": 75.0
+      }
+    },
+    {
+      "id": "T02",
+      "name": "整根 raw bar 缺失与停牌不可混同",
+      "status": "PASS",
+      "detail": {
+        "RAW_BAR_MISSING": 10,
+        "price_ma_breadth": "COMPLETE"
+      }
+    },
+    {
+      "id": "T03",
+      "name": "raw_close 缺失但 qfq close 存在（影响涨跌停/参考价）",
+      "status": "PASS",
+      "detail": {
+        "RAW_CLOSE_MISSING": 30,
+        "limit_and_raw_price": "PARTIAL",
+        "coverage_pct": 97.0
+      }
+    },
+    {
+      "id": "T04",
+      "name": "amount/volume/turn 同时缺失",
+      "status": "PASS",
+      "detail": {
+        "AMOUNT_FIELDS_MISSING": 35,
+        "amount_breadth": "PARTIAL"
+      }
+    },
+    {
+      "id": "T05",
+      "name": "真实零成交非缺失且不进入补抓计划",
+      "status": "PASS",
+      "detail": {
+        "TRUE_ZERO_VOLUME": 5,
+        "plan_targets": 0
+      }
+    },
+    {
+      "id": "T06",
+      "name": "外部停牌标记与缺失分离",
+      "status": "PASS",
+      "detail": {
+        "SUSPENDED": 4,
+        "plan_targets": 0
+      }
+    },
+    {
+      "id": "T07",
+      "name": "数据源部分返回：只补返回部分，其余保留 NaN",
+      "status": "PASS",
+      "detail": {
+        "changed": 18,
+        "still_missing": 12,
+        "remaining_nan_amount": 4
+      }
+    },
+    {
+      "id": "T08",
+      "name": "历史回填前后 SHA 与审计记录",
+      "status": "PASS",
+      "detail": {
+        "pre_ext_sha256": "42596482085e9949",
+        "post_ext_sha256": "0810ed56f996aaba",
+        "history_change_affects_published": true,
+        "audit_records": 4
+      }
+    },
+    {
+      "id": "T09",
+      "name": "重复补抓幂等（0 变更、SHA 不变）",
+      "status": "PASS",
+      "detail": {
+        "changed": 0,
+        "sha_unchanged": true
+      }
+    },
+    {
+      "id": "T10",
+      "name": "已有有效数据不被补抓覆盖",
+      "status": "PASS",
+      "detail": {
+        "prevented_overwrites": 1,
+        "existing_amount_preserved": 100000000.0,
+        "other_missing_still_filled": 14
+      }
+    },
+    {
+      "id": "T11",
+      "name": "补抓失败保留缺失状态（不插值）",
+      "status": "PASS",
+      "detail": {
+        "changed": 0,
+        "still_missing": 15,
+        "sha_unchanged": true
+      }
+    },
+    {
+      "id": "T12",
+      "name": "输入不可读判 UNKNOWN 并 fail-closed",
+      "status": "PASS",
+      "detail": {
+        "grade": "UNKNOWN",
+        "unavailable": [
+          "ext.npy"
+        ]
+      }
+    },
+    {
+      "id": "T13",
+      "name": "拒绝负值/Inf 且不伪造成交额",
+      "status": "PASS",
+      "detail": {
+        "rejected": 10,
+        "changed_only_valid_turn": 5
+      }
+    },
+    {
+      "id": "T14",
+      "name": "分指标独立评级（成交额缺失 vs 价格缺失）",
+      "status": "PASS",
+      "detail": {
+        "amount_only": {
+          "price_ma_breadth": "COMPLETE",
+          "amount_breadth": "PARTIAL"
+        },
+        "bar_missing": {
+          "price_ma_breadth": "INCOMPLETE",
+          "amount_breadth": "COMPLETE"
+        }
+      }
+    }
+  ],
+  "required_scenarios_coverage": {
+    "缺失率低于50%但影响核心指标": "T01",
+    "整根 raw bar 缺失": "T02",
+    "raw_close 缺失但 qfq close 存在": "T03",
+    "amount/volume/turn 同时缺失": "T04",
+    "真实零成交": "T05",
+    "停牌": "T06",
+    "数据源部分返回": "T07",
+    "历史回填": "T08",
+    "重复补抓": "T09",
+    "补抓后已有有效数据被意外覆盖": "T10",
+    "补抓失败保留缺失状态": "T11",
+    "UNKNOWN 状态": "T12",
+    "非法值拒绝/不插值": "T13",
+    "分指标独立门槛": "T14"
+  }
+}
