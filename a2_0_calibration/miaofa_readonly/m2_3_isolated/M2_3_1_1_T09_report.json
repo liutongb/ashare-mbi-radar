@@ -1,0 +1,68 @@
+{
+  "stage": "M2.3.1.1 T09 test contract and report field correction",
+  "scope": "T09 only; T10/T11/T12 and M2.2/M2.3 full suites not rerun",
+  "target_date": "20261229",
+  "tests": [
+    {
+      "name": "T09_concurrent_recovery_cannot_delete_new_token_v3_1_1",
+      "pass": true,
+      "detail": {
+        "before_fix_deleted_B": true,
+        "b_probe": {
+          "attempted": true,
+          "blocked": true
+        },
+        "events": [
+          {
+            "event": "stale_owner_recovered",
+            "pid": 999999,
+            "token": "crashed_A"
+          }
+        ],
+        "stale_owner_recovered": true,
+        "legal_lock_contract": {
+          "os_lock_held_before_call": true,
+          "stale_delete_returned_false": true,
+          "new_owner_survived_inside_lock": true,
+          "new_owner_survived_after_release": true,
+          "active_with_b": true
+        },
+        "stale_delete_returned_false": true,
+        "new_owner_survived": true
+      }
+    }
+  ],
+  "pass": 1,
+  "fail": 0,
+  "audit": {
+    "t09": {
+      "before_fix_deleted_B": true,
+      "b_probe": {
+        "attempted": true,
+        "blocked": true
+      },
+      "events": [
+        {
+          "event": "stale_owner_recovered",
+          "pid": 999999,
+          "token": "crashed_A"
+        }
+      ],
+      "b_owner": {
+        "pid": 11988,
+        "token": "B_legal_token",
+        "started_at": "2026-12-30 19:00:00",
+        "owner": "close_pipeline_industry"
+      },
+      "legal_lock_contract": {
+        "os_lock_held_before_call": true,
+        "stale_delete_returned_false": true,
+        "new_owner_survived_inside_lock": true,
+        "new_owner_survived_after_release": true,
+        "active_with_b": true
+      },
+      "stale_delete_returned_false": true,
+      "new_owner_survived": true
+    }
+  }
+}

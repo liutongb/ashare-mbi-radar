@@ -136,3 +136,9 @@
 - **缺陷 A（崩溃 owner 恢复竞争）**：`_recover_stale_owner()` 全程在 OS 锁保护下完成读 owner → 复核 PID+token → `os_replace` 原子移出旧 owner → 删除隔离副本，不再「先释放探测锁再无条件删除」。T09 修复前复现 B 新 token 被误删，修复后 B 接管被 OS 锁挡住且旧 token 条件删除被拒绝。
 - **缺陷 B（正常编排跳过孤儿清理）**：`run_industry_stages_v3_1()` 持锁期间改用 `_cleanup_under_held_lock()`，显式区分自身 owner 与外来 owner；T10 从真实入口验证死 PID `.tmp` 被清理、活 PID `.tmp` 保留；T11 真实子进程持锁时 owner 与全部临时文件均不被清理、编排器返回 `stage_lock_busy`。
 - `test_m2_3_1.py` **4 PASS / 0 FAIL**（T09/T10/T11/T12），18 个妙法生产文件 SHA 与生产四缓存状态不变；同进程内多线程并发、PID 复用、`.recovering.<token>` 残留等边界已在报告中如实登记。仍不代表生产接入授权。
+
+## 妙法 M2.3.1.1 T09 测试契约与报告订正（2026-12-30，待最终关闭验收，未部署）
+
+- 仅修订 T09 调用方式与报告字段，新增 `a2_0_calibration/miaofa_readonly/m2_3_isolated/test_m2_3_1_1_t09.py` / `M2_3_1_1_T09_report.json` / `M2_3_1_1_revision_notes.md`；**不修改 `m2_3_1_orchestrator.py` 实现，不重跑 T10/T11/T12 或 M2.2/M2.3 全量测试**；原 M2.3.1 提交与报告完整保留。
+- 调用契约订正：先 `_acquire_stage_lock()` 合法持锁，再在锁保护下写入 B 的新 owner 并调用 `_remove_owner_if_matches()`，验证返回 `False` 且 B 的新 owner 在持锁期间与锁释放后均存活；保留 M2.3 修复前竞争复现证据（`before_fix_deleted_B=true`）。
+- 字段语义统一：`stale_delete_returned_false=true` 与 `new_owner_survived=true`（`tests[0].detail` 与 `audit.t09` 同名字段同语义）；`test_m2_3_1_1_t09.py` **1 PASS / 0 FAIL**。隔离工程阶段可据此关闭；生产接入、真实 TQ/全市场/前端日期展示仍需单独授权与受控验证。
