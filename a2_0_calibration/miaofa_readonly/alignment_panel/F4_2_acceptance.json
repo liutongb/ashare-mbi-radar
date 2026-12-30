@@ -1,0 +1,182 @@
+{
+  "phase": "F4.2-data-contract-and-fail-closed-gate-acceptance",
+  "contract_version": "four_module_alignment_contract_v2",
+  "total": 14,
+  "pass": 14,
+  "fail": 0,
+  "results": [
+    {
+      "id": "T01",
+      "name": "真实快照 = MISALIGNED + 闸门锁定 + 合同 v2",
+      "pass": true,
+      "detail": "global=MISALIGNED gate=false conditions=6"
+    },
+    {
+      "id": "T02",
+      "name": "sector_breadth 内部子日期不一致被内核识别；industry_leadership 质量降级被识别",
+      "pass": true,
+      "detail": "sector_breadth=MISALIGNED/sector_rps_date=20261227≠20261225+internal_date_consistent 非 true; leadership quality=DEGRADED"
+    },
+    {
+      "id": "T03",
+      "name": "六条件全通过 → ALIGNED 且闸门放行",
+      "pass": true,
+      "detail": "global=ALIGNED gate=true"
+    },
+    {
+      "id": "T04",
+      "name": "仅内部子日期错位（全部主日期=参考日且其余合同全 clean）仍关闭闸门",
+      "pass": true,
+      "detail": "gate=false global=MISALIGNED failing=internal_dates"
+    },
+    {
+      "id": "T05",
+      "name": "未来日期不得标 ALIGNED，且闸门锁定",
+      "pass": true,
+      "detail": "rrg_b=STALE validity=FUTURE"
+    },
+    {
+      "id": "T06",
+      "name": "非法/缺失/非数字日期一律 INVALID|MISSING 且闸门锁定",
+      "pass": true,
+      "detail": "20260230=INVALID empty=MISSING abc=INVALID"
+    },
+    {
+      "id": "T07",
+      "name": "缓存新鲜度超限 → STALE 且 freshness 条件 FAIL",
+      "pass": true,
+      "detail": "sector_breadth=STALE reason=缓存新鲜度/质量/合同不满足：freshness.status=EXPIRED；快照年龄超过窗口"
+    },
+    {
+      "id": "T08",
+      "name": "ok=false 即使主日期有效仍 STALE 且 complete 条件 FAIL",
+      "pass": true,
+      "detail": "status=STALE"
+    },
+    {
+      "id": "T09",
+      "name": "质量降级六维度逐项阻断闸门",
+      "pass": true,
+      "detail": "date_aligned=false=LOCKED; stocks_stale>0=LOCKED; stocks_missing>0=LOCKED; coverage<99%=LOCKED; unconfirmed_fill>0=LOCKED; degradation_reasons 非空=LOCKED"
+    },
+    {
+      "id": "T10",
+      "name": "模块缺失/重复/未知模块一律 fail-closed",
+      "pass": true,
+      "detail": "missing=industry_leadership dup=rrg_a unknown=unknown_mod"
+    },
+    {
+      "id": "T11",
+      "name": "日期+内部子日期+质量组合失败，全部失败项进入闸门理由",
+      "pass": true,
+      "detail": "failed=valid_same_date,ref_date,internal_dates,quality"
+    },
+    {
+      "id": "T12",
+      "name": "演示场景不污染真实快照（原始 PAYLOAD 与内嵌快照一致）",
+      "pass": true,
+      "detail": "payload_unchanged=true embedded_match=true"
+    },
+    {
+      "id": "T13",
+      "name": "独立审计展示完整 SHA/子日期/质量/来源/样本/降级原因",
+      "pass": true,
+      "detail": "audit_sections=9/9; sha256=64hex x4"
+    },
+    {
+      "id": "T14",
+      "name": "HTML 自包含、内联 JS 语法通过、状态色无红绿",
+      "pass": true,
+      "detail": "bytes=47134 js_syntax=true"
+    }
+  ],
+  "real_snapshot": {
+    "global_status": "MISALIGNED",
+    "gate_open": false,
+    "distinct_dates": [
+      "20261229",
+      "20261225"
+    ],
+    "reference_trade_date": "20261230",
+    "conditions": [
+      {
+        "key": "complete",
+        "label": "四模块集合完整且 ok=true",
+        "pass": true,
+        "detail": "ok=4/4"
+      },
+      {
+        "key": "valid_same_date",
+        "label": "主数据日合法且四模块完全一致",
+        "pass": false,
+        "detail": "日期=20261229 / 20261225 · 非法/未来/缺失="
+      },
+      {
+        "key": "ref_date",
+        "label": "主数据日等于参考交易日",
+        "pass": false,
+        "detail": "参考 20261230 · 实际 20261229/20261225"
+      },
+      {
+        "key": "internal_dates",
+        "label": "内部子日期一致（含 RPS/qbars/breadth/date_aligned）",
+        "pass": false,
+        "detail": "sector_breadth=sector_rps_date=20261227≠20261225+internal_date_consistent 非 true"
+      },
+      {
+        "key": "freshness",
+        "label": "缓存新鲜度在允许窗口内",
+        "pass": false,
+        "detail": "rrg_b=freshness.status=EXPIRED+快照年龄超过窗口；sector_breadth=freshness.status=EXPIRED+快照年龄超过窗口"
+      },
+      {
+        "key": "quality",
+        "label": "数据质量无降级（样本/覆盖率/未确认填充）",
+        "pass": false,
+        "detail": "rrg_b=quality.status=DEGRADED+存在降级原因；sector_breadth=quality.status=FAILED+存在降级原因+stocks_stale>0；industry_leadership=quality.status=DEGRADED+存在降级原因+stocks_missing>0+未确认疑似填充>0"
+      }
+    ],
+    "modules": [
+      {
+        "key": "rrg_a",
+        "date": "20261229",
+        "status": "STALE",
+        "date_validity": "VALID",
+        "internal_date_consistent": true,
+        "freshness_ok": true,
+        "quality_ok": true,
+        "contract_ok": true
+      },
+      {
+        "key": "rrg_b",
+        "date": "20261225",
+        "status": "MISALIGNED",
+        "date_validity": "VALID",
+        "internal_date_consistent": true,
+        "freshness_ok": false,
+        "quality_ok": false,
+        "contract_ok": false
+      },
+      {
+        "key": "sector_breadth",
+        "date": "20261225",
+        "status": "MISALIGNED",
+        "date_validity": "VALID",
+        "internal_date_consistent": false,
+        "freshness_ok": false,
+        "quality_ok": false,
+        "contract_ok": false
+      },
+      {
+        "key": "industry_leadership",
+        "date": "20261229",
+        "status": "STALE",
+        "date_validity": "VALID",
+        "internal_date_consistent": true,
+        "freshness_ok": true,
+        "quality_ok": false,
+        "contract_ok": false
+      }
+    ]
+  }
+}

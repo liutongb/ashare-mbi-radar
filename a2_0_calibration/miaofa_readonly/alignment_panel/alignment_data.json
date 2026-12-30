@@ -1,11 +1,16 @@
 {
-  "schema": "four_module_alignment_preview_v1",
+  "schema": "four_module_alignment_preview_v2",
+  "contract_version": "four_module_alignment_contract_v2",
+  "freshness_policy": {
+    "max_age_seconds": 86400,
+    "note": "隔离预览快照新鲜度窗口 24h，不替代生产 API 600s 内存缓存 TTL"
+  },
   "isolated": true,
   "production_written": false,
-  "built_at": "2026-12-30 19:15:28",
+  "built_at": "2026-12-30 20:01:54",
   "reference_trade_date": "20261230",
   "reference_source": "C:/new_tdx_mock/vipdoc/sh/lday/sh000300.day 最后一根日线",
-  "reference_note": "参考交易日来自基准指数日线末日；模块落后该日即标 STALE，模块间日期不同即标 MISALIGNED。",
+  "reference_note": "参考交易日来自基准指数日线末日；模块落后或晚于参考日、内部子日期不一致、缓存过期或质量降级均 fail-closed。",
   "modules": [
     {
       "key": "rrg_a",
@@ -15,9 +20,66 @@
       "ok": true,
       "date": "20261229",
       "generated_at": "2026-12-29 22:06:31",
-      "age_text": "21.1 小时",
-      "sha256": "d18856f680fb770661cf32bb5b0506fd6b13172f7da9c0f2a222c9420aec8e29",
+      "age_text": "21.9 小时",
       "mtime": "2026-12-29 22:06:31",
+      "sha256": "d18856f680fb770661cf32bb5b0506fd6b13172f7da9c0f2a222c9420aec8e29",
+      "contract_version": "four_module_alignment_contract_v2",
+      "sub_dates": [],
+      "internal_date_consistent": true,
+      "internal_date_mismatches": [],
+      "freshness": {
+        "generated_at": "2026-12-29 22:06:31",
+        "built_at": "2026-12-30 20:01:54",
+        "age_seconds": 78923.0,
+        "age_text": "21.9 小时",
+        "max_age_seconds": 86400,
+        "status": "FRESH",
+        "policy": "隔离预览快照新鲜度窗口 24h；主闸门仍要求数据日等于参考交易日"
+      },
+      "quality": {
+        "status": "VERIFIED",
+        "basis": [
+          "ok=true",
+          "主日期合法",
+          "全部子日期与主日期一致",
+          "date_aligned 非 false",
+          "缓存新鲜度 FRESH",
+          "无陈旧报价/缺失样本/覆盖率<99%/未确认疑似填充/质量告警"
+        ],
+        "reasons": [],
+        "date_aligned_field": null,
+        "warnings": []
+      },
+      "sources": {
+        "source": null,
+        "quote_source": null,
+        "bench": "000300",
+        "bench_name": "沪深300",
+        "cache_version": "1.16.1-input-sha256",
+        "cached": false,
+        "schema_version": null,
+        "source_version": null,
+        "engine_version": null,
+        "mode": "中线行业轮动",
+        "date_local": null,
+        "date_tq": null,
+        "sector_rps_date": null
+      },
+      "samples": {
+        "stocks_total": null,
+        "stocks_valid": null,
+        "stocks_quote": null,
+        "stocks_stale": null,
+        "stocks_suspended": null,
+        "stocks_missing": null,
+        "stocks_flat_traded": null,
+        "pool_n": 26,
+        "coverage_pct": null,
+        "coverage_basis": null,
+        "verdict_counts": null,
+        "fill_audit": null
+      },
+      "degradation_reasons": [],
       "preview": {
         "columns": [
           "板块",
@@ -68,16 +130,6 @@
           "Weakening": 6,
           "Lagging": 9,
           "Improving": 8
-        },
-        "extra": {
-          "基准": "000300",
-          "板块数": 26,
-          "缓存版本": "1.16.1-input-sha256",
-          "缓存命中": false,
-          "轮动进入/退出": {
-            "entered": [],
-            "exited": []
-          }
         }
       }
     },
@@ -90,8 +142,69 @@
       "date": "20261225",
       "generated_at": "2026-12-27 13:00:52",
       "age_text": "3.3 天",
-      "sha256": "7820bc5b2d6feb6e27ea76bb6f46b8e92f6f558482fe898f8e627c8f929583a0",
       "mtime": "2026-12-27 13:00:52",
+      "sha256": "7820bc5b2d6feb6e27ea76bb6f46b8e92f6f558482fe898f8e627c8f929583a0",
+      "contract_version": "four_module_alignment_contract_v2",
+      "sub_dates": [],
+      "internal_date_consistent": true,
+      "internal_date_mismatches": [],
+      "freshness": {
+        "generated_at": "2026-12-27 13:00:52",
+        "built_at": "2026-12-30 20:01:54",
+        "age_seconds": 284462.0,
+        "age_text": "3.3 天",
+        "max_age_seconds": 86400,
+        "status": "EXPIRED",
+        "policy": "隔离预览快照新鲜度窗口 24h；主闸门仍要求数据日等于参考交易日"
+      },
+      "quality": {
+        "status": "DEGRADED",
+        "basis": [
+          "ok=true",
+          "主日期合法",
+          "全部子日期与主日期一致",
+          "date_aligned 非 false",
+          "缓存新鲜度 FRESH",
+          "无陈旧报价/缺失样本/覆盖率<99%/未确认疑似填充/质量告警"
+        ],
+        "reasons": [
+          "缓存新鲜度=EXPIRED（3.3 天 > 24h 或时间非法）"
+        ],
+        "date_aligned_field": null,
+        "warnings": []
+      },
+      "sources": {
+        "source": null,
+        "quote_source": null,
+        "bench": "880008",
+        "bench_name": "全A综合(880008)",
+        "cache_version": "1.16.1-input-sha256",
+        "cached": false,
+        "schema_version": null,
+        "source_version": null,
+        "engine_version": null,
+        "mode": "短线题材主线",
+        "date_local": null,
+        "date_tq": null,
+        "sector_rps_date": null
+      },
+      "samples": {
+        "stocks_total": null,
+        "stocks_valid": null,
+        "stocks_quote": null,
+        "stocks_stale": null,
+        "stocks_suspended": null,
+        "stocks_missing": null,
+        "stocks_flat_traded": null,
+        "pool_n": 20,
+        "coverage_pct": null,
+        "coverage_basis": null,
+        "verdict_counts": null,
+        "fill_audit": null
+      },
+      "degradation_reasons": [
+        "缓存新鲜度=EXPIRED（3.3 天 > 24h 或时间非法）"
+      ],
       "preview": {
         "columns": [
           "板块",
@@ -142,16 +255,6 @@
           "Weakening": 11,
           "Lagging": 0,
           "Improving": 1
-        },
-        "extra": {
-          "基准": "880008",
-          "板块数": 20,
-          "缓存版本": "1.16.1-input-sha256",
-          "缓存命中": false,
-          "轮动进入/退出": {
-            "entered": [],
-            "exited": []
-          }
         }
       }
     },
@@ -164,8 +267,114 @@
       "date": "20261225",
       "generated_at": "2026-12-27 13:02:14",
       "age_text": "3.3 天",
-      "sha256": "6ed127c3fd1cc7595ef8dc9ebb18ef58addf3d475fbee49e6b104921f71aa497",
       "mtime": "2026-12-27 13:02:14",
+      "sha256": "6ed127c3fd1cc7595ef8dc9ebb18ef58addf3d475fbee49e6b104921f71aa497",
+      "contract_version": "four_module_alignment_contract_v2",
+      "sub_dates": [
+        {
+          "field": "date_local",
+          "label": "本地数据日",
+          "raw": 20261225,
+          "norm_date": "20261225",
+          "valid": true,
+          "matches_primary": true
+        },
+        {
+          "field": "date_tq",
+          "label": "TQ 行情日",
+          "raw": 20261225,
+          "norm_date": "20261225",
+          "valid": true,
+          "matches_primary": true
+        },
+        {
+          "field": "sector_rps_date",
+          "label": "行业 RPS 日",
+          "raw": "20261227",
+          "norm_date": "20261227",
+          "valid": true,
+          "matches_primary": false
+        }
+      ],
+      "internal_date_consistent": false,
+      "internal_date_mismatches": [
+        {
+          "field": "sector_rps_date",
+          "label": "行业 RPS 日",
+          "raw": "20261227",
+          "norm_date": "20261227",
+          "valid": true,
+          "matches_primary": false
+        }
+      ],
+      "freshness": {
+        "generated_at": "2026-12-27 13:02:14",
+        "built_at": "2026-12-30 20:01:54",
+        "age_seconds": 284380.0,
+        "age_text": "3.3 天",
+        "max_age_seconds": 86400,
+        "status": "EXPIRED",
+        "policy": "隔离预览快照新鲜度窗口 24h；主闸门仍要求数据日等于参考交易日"
+      },
+      "quality": {
+        "status": "FAILED",
+        "basis": [
+          "ok=true",
+          "主日期合法",
+          "全部子日期与主日期一致",
+          "date_aligned 非 false",
+          "缓存新鲜度 FRESH",
+          "无陈旧报价/缺失样本/覆盖率<99%/未确认疑似填充/质量告警"
+        ],
+        "reasons": [
+          "内部子数据日期与主日期不一致：sector_rps_date=20261227",
+          "缓存新鲜度=EXPIRED（3.3 天 > 24h 或时间非法）",
+          "存在 15 条陈旧报价 stocks_stale>0"
+        ],
+        "date_aligned_field": null,
+        "warnings": []
+      },
+      "sources": {
+        "source": "tq",
+        "quote_source": "tq_front",
+        "bench": null,
+        "bench_name": null,
+        "cache_version": null,
+        "cached": null,
+        "schema_version": null,
+        "source_version": null,
+        "engine_version": null,
+        "mode": null,
+        "date_local": 20261225,
+        "date_tq": 20261225,
+        "sector_rps_date": "20261227"
+      },
+      "samples": {
+        "stocks_total": 5578,
+        "stocks_valid": null,
+        "stocks_quote": 5555,
+        "stocks_stale": 15,
+        "stocks_suspended": null,
+        "stocks_missing": null,
+        "stocks_flat_traded": null,
+        "pool_n": null,
+        "coverage_pct": 99.59,
+        "coverage_basis": "stocks_quote/stocks_total",
+        "verdict_counts": {
+          "ok": 401,
+          "fake": 129,
+          "theme": 41,
+          "geo": 36,
+          "unsuit": 113,
+          "unknown": 0
+        },
+        "fill_audit": null
+      },
+      "degradation_reasons": [
+        "内部子数据日期与主日期不一致：sector_rps_date=20261227",
+        "缓存新鲜度=EXPIRED（3.3 天 > 24h 或时间非法）",
+        "存在 15 条陈旧报价 stocks_stale>0"
+      ],
       "preview": {
         "columns": [
           "板块",
@@ -218,15 +427,6 @@
           "geo": 36,
           "unsuit": 113,
           "unknown": 0
-        },
-        "extra": {
-          "来源": "tq",
-          "报价源": "tq_front",
-          "股票总数": 5578,
-          "有效报价": 5555,
-          "陈旧报价": 15,
-          "行业/概念数": "278 / 410",
-          "本地日 / TQ日 / 行业RPS日": "20261225 / 20261225 / 20261227"
         }
       }
     },
@@ -238,9 +438,152 @@
       "ok": true,
       "date": "20261229",
       "generated_at": "2026-12-29 22:07:03",
-      "age_text": "21.1 小时",
-      "sha256": "b0c4d909434dd700fbffc2d2383570f35f17ef4e6ca877a8139deb5f6eca9c0e",
+      "age_text": "21.9 小时",
       "mtime": "2026-12-29 22:07:03",
+      "sha256": "b0c4d909434dd700fbffc2d2383570f35f17ef4e6ca877a8139deb5f6eca9c0e",
+      "contract_version": "four_module_alignment_contract_v2",
+      "sub_dates": [
+        {
+          "field": "target_date",
+          "label": "目标日",
+          "raw": "20261229",
+          "norm_date": "20261229",
+          "valid": true,
+          "matches_primary": true
+        },
+        {
+          "field": "qbars_date",
+          "label": "Qbars 日",
+          "raw": "20261229",
+          "norm_date": "20261229",
+          "valid": true,
+          "matches_primary": true
+        },
+        {
+          "field": "rrg_date",
+          "label": "RRG 日",
+          "raw": "20261229",
+          "norm_date": "20261229",
+          "valid": true,
+          "matches_primary": true
+        },
+        {
+          "field": "breadth_date",
+          "label": "广度日",
+          "raw": "20261229",
+          "norm_date": "20261229",
+          "valid": true,
+          "matches_primary": true
+        },
+        {
+          "field": "data_quality.date",
+          "label": "质量块日期",
+          "raw": "20261229",
+          "norm_date": "20261229",
+          "valid": true,
+          "matches_primary": true
+        },
+        {
+          "field": "data_quality.rrg_date",
+          "label": "质量块 RRG 日",
+          "raw": "20261229",
+          "norm_date": "20261229",
+          "valid": true,
+          "matches_primary": true
+        },
+        {
+          "field": "data_quality.breadth_date",
+          "label": "质量块广度日",
+          "raw": "20261229",
+          "norm_date": "20261229",
+          "valid": true,
+          "matches_primary": true
+        },
+        {
+          "field": "fill_audit.audit_asof",
+          "label": "填充审计日",
+          "raw": 20261229,
+          "norm_date": "20261229",
+          "valid": true,
+          "matches_primary": true
+        }
+      ],
+      "internal_date_consistent": true,
+      "internal_date_mismatches": [],
+      "freshness": {
+        "generated_at": "2026-12-29 22:07:03",
+        "built_at": "2026-12-30 20:01:54",
+        "age_seconds": 78891.0,
+        "age_text": "21.9 小时",
+        "max_age_seconds": 86400,
+        "status": "FRESH",
+        "policy": "隔离预览快照新鲜度窗口 24h；主闸门仍要求数据日等于参考交易日"
+      },
+      "quality": {
+        "status": "DEGRADED",
+        "basis": [
+          "ok=true",
+          "主日期合法",
+          "全部子日期与主日期一致",
+          "date_aligned 非 false",
+          "缓存新鲜度 FRESH",
+          "无陈旧报价/缺失样本/覆盖率<99%/未确认疑似填充/质量告警"
+        ],
+        "reasons": [
+          "存在 20 条缺失样本 stocks_missing>0",
+          "TQ 前值填充疑似 1332 条未交叉验证（audit_status=suspected_only_not_cross_validated）",
+          "alerts.quality_warning 为真"
+        ],
+        "date_aligned_field": true,
+        "warnings": [
+          "有 5 只成分股当日停牌（成交额<=0 或 TQ 前值填充行），按停牌语义排除出当日参与度分母，不与整日缺失混淆",
+          "有 15 只成分股当日有成交（amount>0）但 OHLC 全部相同（flat_traded，一字板/涨跌停封死等），按正常交易计入参与度分母，不误判为停牌",
+          "有 20 只成分股无有效行情或历史不足 60 根，未参与本次横截面计算"
+        ]
+      },
+      "sources": {
+        "source": null,
+        "quote_source": "tq_front",
+        "bench": "000300",
+        "bench_name": "000300",
+        "cache_version": null,
+        "cached": null,
+        "schema_version": "industry_leadership_v2",
+        "source_version": "industry_leadership_v2",
+        "engine_version": "1.17.2.2",
+        "mode": null,
+        "date_local": null,
+        "date_tq": null,
+        "sector_rps_date": null
+      },
+      "samples": {
+        "stocks_total": 4301,
+        "stocks_valid": 4276,
+        "stocks_quote": null,
+        "stocks_stale": 0,
+        "stocks_suspended": 5,
+        "stocks_missing": 20,
+        "stocks_flat_traded": 15,
+        "pool_n": 26,
+        "coverage_pct": 99.42,
+        "coverage_basis": "stocks_valid/stocks_total",
+        "verdict_counts": null,
+        "fill_audit": {
+          "suspected_count": 1332,
+          "confirmed_count": 0,
+          "unconfirmed_count": 1332,
+          "excluded_count": 1332,
+          "affected_codes": 322,
+          "recognition_basis": "tq_fill_data_true_heuristic",
+          "verification_source": "none",
+          "audit_status": "suspected_only_not_cross_validated"
+        }
+      },
+      "degradation_reasons": [
+        "存在 20 条缺失样本 stocks_missing>0",
+        "TQ 前值填充疑似 1332 条未交叉验证（audit_status=suspected_only_not_cross_validated）",
+        "alerts.quality_warning 为真"
+      ],
       "preview": {
         "columns": [
           "板块",
@@ -292,15 +635,7 @@
             "风险监控"
           ]
         ],
-        "stats": {},
-        "extra": {
-          "基准": "000300",
-          "板块数": 26,
-          "目标日 / Qbars日 / RRG日 / 广度日": "20261229 / 20261229 / 20261229 / 20261229",
-          "内部 date_aligned": true,
-          "成分股总数/有效/停牌/缺失": "4301 / 4276 / 5 / 20",
-          "引擎版本": "1.17.2.2"
-        }
+        "stats": {}
       }
     }
   ],

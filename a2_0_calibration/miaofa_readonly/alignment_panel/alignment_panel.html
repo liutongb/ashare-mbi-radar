@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>四模块数据状态与日期对齐面板 · 隔离预览</title>
+<title>四模块数据状态与日期对齐面板 · F4.2 隔离预览</title>
 <style>
 /* 单一色源：状态仅用蓝/琥珀/紫/灰，红绿保留给价格涨跌方向（A股红涨绿跌） */
 :root{
@@ -69,19 +69,13 @@ body{margin:0;background:radial-gradient(1200px 600px at 15% -10%,#16263c 0%,var
 .strip{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:13px 16px}
 .strip-axis{display:flex;align-items:center;gap:14px;margin-bottom:10px;font-size:11px;color:var(--muted)}
 .strip-axis .ref{color:var(--strong);font-weight:600;font-family:var(--mono)}
-.track{display:flex;align-items:center;gap:0;position:relative;min-height:40px}
-.pill-row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
-.pill{font:11px var(--mono);padding:3px 8px;border-radius:5px;border:1px solid var(--border);background:var(--panel-2);color:var(--text)}
-.pill.ALIGNED{border-color:var(--aligned-bd);color:var(--aligned);background:var(--aligned-bg)}
-.pill.MISALIGNED{border-color:var(--misaligned-bd);color:var(--misaligned);background:var(--misaligned-bg)}
-.pill.STALE{border-color:var(--stale-bd);color:var(--stale);background:var(--stale-bg)}
 .timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:8px}
 .tl-col{border:1px solid var(--border);border-radius:8px;padding:9px 11px;background:var(--panel-2)}
 .tl-col .tl-d{font:600 13px var(--mono);color:var(--strong);display:flex;align-items:center;gap:6px}
 .tl-col .tl-lag{font-size:10px;color:var(--dim);margin-left:auto}
 .tl-col .tl-mods{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px}
 .tl-mod{font-size:11px;padding:2px 7px;border-radius:4px;border:1px solid var(--border);color:var(--text)}
-.cond-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.cond-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
 .cond{background:var(--panel-2);border:1px solid var(--border);border-radius:8px;padding:10px 12px}
 .cond .c-top{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--strong)}
 .cond .c-mark{font:11px var(--mono);padding:1px 6px;border-radius:4px;border:1px solid}
@@ -94,14 +88,27 @@ body{margin:0;background:radial-gradient(1200px 600px at 15% -10%,#16263c 0%,var
 .conclusion.open h3{color:var(--aligned)}
 .foot{margin-top:20px;padding-top:12px;border-top:1px solid var(--border);font-size:11px;color:var(--dim)}
 .foot code{font-family:var(--mono);color:var(--muted)}
-.modal-mask{position:fixed;inset:0;background:rgba(3,8,16,.75);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal-mask{position:fixed;inset:0;background:rgba(3,8,16,.78);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
 .modal-mask.show{display:flex}
-.modal{width:min(760px,100%);max-height:86vh;overflow:auto;background:var(--panel);border:1px solid var(--border);
+.modal{width:min(900px,100%);max-height:88vh;overflow:auto;background:var(--panel);border:1px solid var(--border);
   border-radius:12px;padding:18px 20px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
 .modal-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .modal-head h3{margin:0;font-size:16px;color:var(--strong)}
 .modal-head .x{margin-left:auto;background:transparent;border:1px solid var(--border);color:var(--muted);
   border-radius:5px;padding:2px 9px;cursor:pointer}
+.audit-sec{margin-top:14px;border-top:1px solid var(--border);padding-top:10px}
+.audit-sec h4{margin:0 0 7px;font-size:12px;color:var(--strong)}
+.audit-kv{display:grid;grid-template-columns:repeat(2,auto 1fr);gap:5px 10px;font-size:11px}
+.audit-kv span{color:var(--muted)} .audit-kv b{color:var(--text);font-weight:500;word-break:break-all;font-variant-numeric:tabular-nums}
+.audit-sha{font:10px var(--mono);color:var(--muted);background:var(--panel-2);border:1px solid var(--border);
+  border-radius:6px;padding:7px 9px;word-break:break-all}
+.subdate-row{display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid rgba(148,163,184,.1);font-size:11px}
+.subdate-row .f{font-family:var(--mono);color:var(--muted);min-width:190px}
+.subdate-row .v{font-family:var(--mono);color:var(--strong)}
+.subdate-row .m{margin-left:auto;font-size:10px;font-family:var(--mono)}
+.subdate-row .m.ok{color:var(--aligned)} .subdate-row .m.bad{color:var(--misaligned)}
+.reason-list{margin:6px 0 0;padding-left:18px;font-size:11px;color:var(--muted)}
+.reason-list li{margin:2px 0}
 table{width:100%;border-collapse:collapse;font-size:11px;font-variant-numeric:tabular-nums;margin-top:10px}
 th,td{padding:6px 8px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
 th{color:var(--muted);font-weight:600;background:rgba(30,41,59,.5)}
@@ -117,13 +124,15 @@ th{color:var(--muted);font-weight:600;background:rgba(30,41,59,.5)}
   <div class="top">
     <div class="title">四模块数据状态与日期对齐面板</div>
     <span id="globalBadge" class="badge">--</span>
-    <span class="badge iso">隔离预览 · 未接入生产</span>
+    <span class="badge iso">F4.2 隔离预览 · 未接入生产</span>
     <div class="spacer"></div>
     <div class="scen" id="scenBar">
       <button data-scen="real" class="on">真实快照</button>
       <button data-scen="aligned">演示：全部对齐</button>
       <button data-scen="stale">演示：全部过期</button>
       <button data-scen="partial">演示：单模块缺失</button>
+      <button data-scen="internal">演示：内部子日期错位</button>
+      <button data-scen="future">演示：未来日期</button>
     </div>
     <div class="sub" id="subline">--</div>
   </div>
@@ -134,20 +143,20 @@ th{color:var(--muted);font-weight:600;background:rgba(30,41,59,.5)}
     <div class="tag" id="gateTag">GATE: --</div>
   </div>
 
-  <div class="section-title"><b>模块数据状态</b><span>每模块独立展示数据日、状态、更新时间；单模块异常不阻断其余模块独立查看</span></div>
+  <div class="section-title"><b>模块数据状态</b><span>主日期 / 内部一致性 / 新鲜度 / 质量状态逐项判定；单模块异常不阻断其余模块独立审计</span></div>
   <div class="cards" id="cards"></div>
 
   <div class="section-title"><b>日期对齐轨道</b><span>同一数据日的模块归组；日期分歧一目了然</span></div>
   <div class="strip" id="strip"></div>
 
-  <div class="section-title"><b>综合行业结论闸门</b><span>四条件全部通过才允许放行综合结论；其余模块仍可独立使用</span></div>
+  <div class="section-title"><b>综合行业结论闸门（fail-closed）</b><span>六项数据合同全部通过才放行；否则仅保留各模块独立查看</span></div>
   <div class="cond-grid" id="conds"></div>
   <div class="conclusion" id="conclusion"></div>
 
   <div class="foot">
     <div id="footSrc">--</div>
-    <div style="margin-top:4px">状态语义：<code>ALIGNED</code> 四模块数据日一致且等于参考交易日 ·
-      <code>MISALIGNED</code> 模块间日期错位 · <code>STALE</code> 落后参考交易日或快照不可用。
+    <div style="margin-top:4px">状态语义：<code>ALIGNED</code> 主日期合法且等于参考交易日、子日期/新鲜度/质量全通过 ·
+      <code>MISALIGNED</code> 主日期分歧或内部子日期不一致 · <code>STALE</code> 落后参考日/未来日/非法日/缓存过期/质量降级/ok=false。
       状态徽章仅用蓝/琥珀/紫，红绿仅保留给价格涨跌方向（A股红涨绿跌）。</div>
     <div style="margin-top:4px">生产接入映射（只读说明，未启用）：<code id="apiMap"></code></div>
   </div>
@@ -162,15 +171,21 @@ th{color:var(--muted);font-weight:600;background:rgba(30,41,59,.5)}
 </div>
 
 <script>
-/* ==== AlignmentCore (inline) ==== */
-/* 四模块数据状态与日期对齐面板 — 纯判定内核（浏览器 / Node 双用）
+/* ==== AlignmentCore (inline, F4.2) ==== */
+/* F4.2 四模块数据状态与日期对齐面板 — 严格 fail-closed 判定内核（浏览器 / Node 双用）
  * 隔离预览专用：不写生产缓存、不触发重建、不重启 8899。
- * 状态口径（三态，与红涨绿跌完全隔离，不使用红/绿）：
- *   ALIGNED    : 模块 ok=true，数据日 == 四模块最大数据日 == 参考交易日
- *   MISALIGNED : 模块数据日 < 四模块最大数据日（模块间日期错位）
- *   STALE      : 与四模块最大数据日一致，但落后参考交易日；或 ok=false / 日期缺失
- * 全局状态优先级：MISALIGNED（存在日期分歧） > STALE（落后参考日或不可用） > ALIGNED
- * 综合结论闸门：仅当四模块全部 ALIGNED 且四条件全通过时才允许放行。
+ *
+ * 数据合同（four_module_alignment_contract_v2）：
+ *   ok / 主日期 date / 子日期 sub_dates + internal_date_consistent /
+ *   freshness(generated_at, age_seconds, max_age_seconds, status) /
+ *   quality(status, date_aligned_field, basis, reasons) / samples(覆盖率、缺失、陈旧、未确认填充) /
+ *   sources / sha256(64 hex) / contract_version
+ *
+ * 三态（与红涨绿跌隔离，不使用红/绿）：
+ *   ALIGNED    : 主日期合法且等于参考交易日、四模块一致、子日期/新鲜度/质量全部通过
+ *   MISALIGNED : 主日期分歧，或内部子日期/date_aligned 不一致
+ *   STALE      : 落后参考日 / 未来日 / 非法或缺失日 / 缓存过期 / 质量降级 / ok=false / 合同不完整
+ * 任何模块非法、未来日期、合同缺字段、新鲜度或质量不满足，闸门一律 fail-closed。
  */
 (function (root, factory) {
   var api = factory();
@@ -181,11 +196,13 @@ th{color:var(--muted);font-weight:600;background:rgba(30,41,59,.5)}
 
   var MODULE_KEYS = ['rrg_a', 'rrg_b', 'sector_breadth', 'industry_leadership'];
   var STATUS = { ALIGNED: 'ALIGNED', MISALIGNED: 'MISALIGNED', STALE: 'STALE' };
-  var STATUS_CN = { ALIGNED: '已对齐', MISALIGNED: '日期错位', STALE: '过期/不可用' };
+  var STATUS_CN = { ALIGNED: '已对齐', MISALIGNED: '日期错位', STALE: '过期/降级/不可用' };
+  var DATE_VALIDITY = { VALID: 'VALID', MISSING: 'MISSING', INVALID: 'INVALID', FUTURE: 'FUTURE' };
+  var CONTRACT_VERSION = 'four_module_alignment_contract_v2';
 
   function normDate(v) {
     if (v === null || v === undefined || typeof v === 'boolean') return '';
-    var s = String(v).trim().replace(/[-/]/g, '');
+    var s = String(v).trim().replace(/-/g, '').replace(/\//g, '');
     return /^\d{8}$/.test(s) ? s : '';
   }
 
@@ -201,7 +218,6 @@ th{color:var(--muted);font-weight:600;background:rgba(30,41,59,.5)}
   function tradeDaysBetween(a, b) {
     var ta = dateToUtcMs(a), tb = dateToUtcMs(b);
     if (!isFinite(ta) || !isFinite(tb) || tb < ta) return null;
-    // 日历日粗算用于展示（仅周末过滤，不含节假日表）；闸门判定不依赖此值。
     var days = 0, cur = ta;
     while (cur < tb) {
       cur += 86400000;
@@ -211,83 +227,213 @@ th{color:var(--muted);font-weight:600;background:rgba(30,41,59,.5)}
     return days;
   }
 
+  function dateValidity(d, ref, raw) {
+    var r = raw === undefined ? d : raw;
+    if (r === null || r === undefined || (typeof r === 'string' && r.trim() === '')) return DATE_VALIDITY.MISSING;
+    if (!d || !isFinite(dateToUtcMs(d))) return DATE_VALIDITY.INVALID;
+    if (ref && isFinite(dateToUtcMs(ref)) && d > ref) return DATE_VALIDITY.FUTURE;
+    return DATE_VALIDITY.VALID;
+  }
+
+  function parseGenTs(s) {
+    if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}/.test(s)) return NaN;
+    return Date.parse(s.slice(0, 19).replace(' ', 'T') + '+08:00');
+  }
+
+  function deriveInternal(m, primary) {
+    var bad = [];
+    if (!Array.isArray(m.sub_dates)) {
+      bad.push('sub_dates 字段缺失');
+    } else {
+      m.sub_dates.forEach(function (x) {
+        if (!x || typeof x !== 'object') { bad.push('子日期项非法'); return; }
+        var nd = normDate(x.norm_date === undefined ? x.raw : x.norm_date);
+        if (!nd || !isFinite(dateToUtcMs(nd))) bad.push((x.field || '?') + '=非法日期');
+        else if (!primary || nd !== primary) bad.push((x.field || '?') + '=' + nd + '≠' + (primary || '--'));
+        else if (x.matches_primary === false || x.valid === false) bad.push((x.field || '?') + '=标记不一致');
+      });
+    }
+    if (m.internal_date_consistent !== true) bad.push('internal_date_consistent 非 true');
+    var da = m.quality && m.quality.date_aligned_field;
+    if (da === false) bad.push('模块内部 date_aligned=false');
+    return { consistent: bad.length === 0, reasons: bad };
+  }
+
+  function deriveFreshness(m) {
+    var f = m.freshness || {};
+    var reasons = [];
+    if (f.status !== 'FRESH') reasons.push('freshness.status=' + (f.status || '缺失'));
+    if (!(f.max_age_seconds > 0)) reasons.push('max_age_seconds 缺失或非法');
+    var gt = parseGenTs(f.generated_at || m.generated_at);
+    if (!isFinite(gt)) reasons.push('generated_at 缺失或非法');
+    var age = f.age_seconds;
+    if (typeof age !== 'number' || !isFinite(age) || age < 0) reasons.push('age_seconds 非法');
+    else if (f.max_age_seconds > 0 && age > f.max_age_seconds) reasons.push('快照年龄超过窗口');
+    return { ok: reasons.length === 0, reasons: reasons };
+  }
+
+  function deriveQuality(m) {
+    var q = m.quality || {};
+    var s = m.samples || {};
+    var reasons = [];
+    if (q.status !== 'VERIFIED') reasons.push('quality.status=' + (q.status || '缺失'));
+    if (!Array.isArray(m.degradation_reasons) || m.degradation_reasons.length > 0) {
+      reasons.push('存在降级原因');
+    }
+    if (typeof s.coverage_pct === 'number' && s.coverage_pct < 99) reasons.push('有效覆盖率<99%');
+    if (typeof s.stocks_stale === 'number' && s.stocks_stale > 0) reasons.push('stocks_stale>0');
+    if (typeof s.stocks_missing === 'number' && s.stocks_missing > 0) reasons.push('stocks_missing>0');
+    if (s.fill_audit && s.fill_audit.unconfirmed_count > 0) reasons.push('未确认疑似填充>0');
+    return { ok: reasons.length === 0, reasons: reasons };
+  }
+
   function compute(payload) {
     var p = payload || {};
     var ref = normDate(p.reference_trade_date);
     var mods = Array.isArray(p.modules) ? p.modules : [];
-    var byKey = {};
-    mods.forEach(function (m) { byKey[m.key] = m; });
 
-    var validDates = mods.map(function (m) { return normDate(m.date); })
+    // 模块集合完整性：缺失、重复、未知模块一律 fail-closed
+    var seen = {}, dup = [], unknown = [];
+    mods.forEach(function (m) {
+      var k = m && m.key;
+      if (MODULE_KEYS.indexOf(k) < 0) { unknown.push(String(k)); return; }
+      if (seen[k]) dup.push(k);
+      seen[k] = true;
+    });
+    var missing = MODULE_KEYS.filter(function (k) { return !seen[k]; });
+    var setOk = missing.length === 0 && dup.length === 0 && unknown.length === 0 && mods.length === MODULE_KEYS.length;
+
+    var validDates = mods.map(function (m) { return normDate(m && m.date); })
       .filter(function (d) { return !!d && isFinite(dateToUtcMs(d)); });
     var maxDate = validDates.length ? validDates.reduce(function (a, b) { return a > b ? a : b; }) : '';
     var minDate = validDates.length ? validDates.reduce(function (a, b) { return a < b ? a : b; }) : '';
 
     var evaluated = mods.map(function (m) {
+      m = m || {};
       var d = normDate(m.date);
-      var ok = m.ok === true && !!d && isFinite(dateToUtcMs(d));
-      var status;
-      var reason;
-      if (!ok) {
+      var dv = dateValidity(d, ref, m.date);
+      var internal = deriveInternal(m, d);
+      var fresh = deriveFreshness(m);
+      var qual = deriveQuality(m);
+      var shaOk = typeof m.sha256 === 'string' && /^[0-9a-f]{64}$/.test(m.sha256);
+      var contractVersionOk = m.contract_version === CONTRACT_VERSION;
+      var contractOk = m.ok === true && dv === DATE_VALIDITY.VALID &&
+        internal.consistent && fresh.ok && qual.ok && shaOk && contractVersionOk;
+
+      var status, reason;
+      if (m.ok !== true) {
         status = STATUS.STALE;
-        reason = m.ok === false ? '模块 ok=false，快照不可用' : '模块数据日缺失或非法';
+        reason = 'ok 非 true，快照不可用';
+      } else if (dv !== DATE_VALIDITY.VALID) {
+        status = STATUS.STALE;
+        reason = dv === DATE_VALIDITY.FUTURE
+          ? ('数据日 ' + d + ' 晚于参考交易日 ' + ref + '（未来日期，非法）')
+          : (dv === DATE_VALIDITY.MISSING ? '主数据日缺失' : ('主数据日 ' + d + ' 非法'));
+      } else if (!internal.consistent) {
+        status = STATUS.MISALIGNED;
+        reason = '内部子数据日期不一致：' + internal.reasons.join('；');
       } else if (maxDate && d < maxDate) {
         status = STATUS.MISALIGNED;
-        reason = '落后模块最新数据日 ' + maxDate;
+        reason = '落后模块最大数据日 ' + maxDate;
+      } else if (!fresh.ok || !qual.ok || !shaOk || !contractVersionOk) {
+        status = STATUS.STALE;
+        reason = '缓存新鲜度/质量/合同不满足：' +
+          fresh.reasons.concat(qual.reasons).concat(
+            shaOk ? [] : ['sha256 非 64 位 hex'],
+            contractVersionOk ? [] : ['contract_version 不符']).join('；');
       } else if (ref && d < ref) {
         status = STATUS.STALE;
         reason = '落后参考交易日 ' + ref;
       } else {
         status = STATUS.ALIGNED;
-        reason = '数据日与参考交易日一致';
+        reason = '数据日与参考交易日一致，子日期/新鲜度/质量全部通过';
       }
+
       var out = {};
       Object.keys(m).forEach(function (k) { out[k] = m[k]; });
       out.norm_date = d;
+      out.date_validity = dv;
+      out.internal_date_consistent = internal.consistent;
+      out.internal_reasons = internal.reasons;
+      out.freshness_ok = fresh.ok;
+      out.freshness_reasons = fresh.reasons;
+      out.quality_ok = qual.ok;
+      out.quality_reasons = qual.reasons;
+      out.contract_ok = contractOk;
       out.status = status;
       out.status_cn = STATUS_CN[status];
       out.reason = reason;
-      out.days_behind_ref = (ok && ref) ? tradeDaysBetween(d, ref) : null;
-      out.days_behind_max = (ok && maxDate) ? tradeDaysBetween(d, maxDate) : null;
+      out.days_behind_ref = (dv === DATE_VALIDITY.VALID && ref) ? tradeDaysBetween(d, ref) : null;
+      out.days_behind_max = (dv === DATE_VALIDITY.VALID && maxDate) ? tradeDaysBetween(d, maxDate) : null;
       return out;
     });
 
     var distinctDates = validDates.filter(function (v, i, arr) { return arr.indexOf(v) === i; });
-    var allOk = evaluated.length === MODULE_KEYS.length &&
-      MODULE_KEYS.every(function (k) { return byKey[k] && byKey[k].ok === true; });
+    var allOk = setOk && evaluated.length === MODULE_KEYS.length &&
+      evaluated.every(function (x) { return x.ok === true; });
+    var allValidDates = evaluated.length === MODULE_KEYS.length &&
+      evaluated.every(function (x) { return x.date_validity === DATE_VALIDITY.VALID; });
+    var allSameDate = distinctDates.length === 1 && allValidDates;
+    var sameAsRef = !!(ref && distinctDates.length === 1 && distinctDates[0] === ref && allValidDates);
+    var allInternal = evaluated.length === MODULE_KEYS.length &&
+      evaluated.every(function (x) { return x.internal_date_consistent; });
+    var allFresh = evaluated.length === MODULE_KEYS.length &&
+      evaluated.every(function (x) { return x.freshness_ok; });
+    var allQuality = evaluated.length === MODULE_KEYS.length &&
+      evaluated.every(function (x) { return x.quality_ok; });
+    var allContract = evaluated.length === MODULE_KEYS.length &&
+      evaluated.every(function (x) { return x.contract_ok; });
     var allAligned = evaluated.length === MODULE_KEYS.length &&
       evaluated.every(function (x) { return x.status === STATUS.ALIGNED; });
-    var allSameDate = distinctDates.length === 1;
-    var sameAsRef = !!(ref && distinctDates.length === 1 && distinctDates[0] === ref);
 
     var globalStatus;
-    if (distinctDates.length > 1) globalStatus = STATUS.MISALIGNED;
-    else if (!allOk || !sameAsRef || !ref) globalStatus = STATUS.STALE;
-    else globalStatus = STATUS.ALIGNED;
+    if (!setOk || evaluated.some(function (x) { return x.date_validity !== DATE_VALIDITY.VALID; })) {
+      globalStatus = STATUS.STALE;
+    } else if (distinctDates.length > 1 || !allInternal) {
+      globalStatus = STATUS.MISALIGNED;
+    } else if (!allOk || !allFresh || !allQuality || !allContract || !sameAsRef) {
+      globalStatus = STATUS.STALE;
+    } else {
+      globalStatus = STATUS.ALIGNED;
+    }
 
     var conditions = [
-      { key: 'complete', label: '四模块数据齐全且 ok=true', pass: allOk,
-        detail: allOk ? '4/4 可用' : '存在不可用模块' },
-      { key: 'same_date', label: '四模块数据日完全一致', pass: allSameDate,
-        detail: distinctDates.length ? distinctDates.join(' / ') : '无有效日期' },
-      { key: 'ref_date', label: '数据日等于参考交易日', pass: sameAsRef,
+      { key: 'complete', label: '四模块集合完整且 ok=true', pass: allOk,
+        detail: setOk ? ('ok=' + evaluated.filter(function (x) { return x.ok; }).length + '/4') :
+          ('模块异常：missing=' + missing.join(',') + ' dup=' + dup.join(',') + ' unknown=' + unknown.join(',')) },
+      { key: 'valid_same_date', label: '主数据日合法且四模块完全一致', pass: allSameDate,
+        detail: '日期=' + (distinctDates.length ? distinctDates.join(' / ') : '无有效日期') +
+          ' · 非法/未来/缺失=' + evaluated.filter(function (x) { return x.date_validity !== DATE_VALIDITY.VALID; })
+            .map(function (x) { return x.key + ':' + x.date_validity; }).join(',') },
+      { key: 'ref_date', label: '主数据日等于参考交易日', pass: sameAsRef,
         detail: '参考 ' + (ref || '--') + ' · 实际 ' + (distinctDates.length ? distinctDates.join('/') : '--') },
-      { key: 'no_stale', label: '无模块处于 MISALIGNED / STALE', pass: allAligned,
-        detail: allAligned ? '全部 ALIGNED' : evaluated.filter(function (x) { return x.status !== STATUS.ALIGNED; })
-          .map(function (x) { return x.name + '=' + x.status; }).join('；') }
+      { key: 'internal_dates', label: '内部子日期一致（含 RPS/qbars/breadth/date_aligned）', pass: allInternal,
+        detail: allInternal ? '4/4 一致' : evaluated.filter(function (x) { return !x.internal_date_consistent; })
+          .map(function (x) { return x.key + '=' + x.internal_reasons.join('+'); }).join('；') },
+      { key: 'freshness', label: '缓存新鲜度在允许窗口内', pass: allFresh,
+        detail: allFresh ? '4/4 FRESH (≤24h)' : evaluated.filter(function (x) { return !x.freshness_ok; })
+          .map(function (x) { return x.key + '=' + x.freshness_reasons.join('+'); }).join('；') },
+      { key: 'quality', label: '数据质量无降级（样本/覆盖率/未确认填充）', pass: allQuality,
+        detail: allQuality ? '4/4 VERIFIED' : evaluated.filter(function (x) { return !x.quality_ok; })
+          .map(function (x) { return x.key + '=' + x.quality_reasons.join('+'); }).join('；') }
     ];
-    var gateOpen = globalStatus === STATUS.ALIGNED && allOk && allAligned && conditions.every(function (c) { return c.pass; });
+
+    var gateOpen = conditions.every(function (c) { return c.pass; }) &&
+      globalStatus === STATUS.ALIGNED && allAligned && allContract;
+    var failKeys = conditions.filter(function (c) { return !c.pass; }).map(function (c) { return c.key; });
     var gateReason = gateOpen
-      ? '四模块数据日全部对齐至参考交易日，允许展示综合行业结论。'
-      : '综合结论暂不可用：' + (globalStatus === STATUS.MISALIGNED
-        ? '四模块数据日不一致（' + distinctDates.join(' / ') + '），禁止合并输出行业综合结论。'
-        : '模块数据落后参考交易日或不可用，禁止合并输出行业综合结论。');
+      ? '四模块完整数据合同全部通过且数据日对齐至参考交易日 ' + ref + '，允许展示综合行业结论。'
+      : '综合结论暂不可用（fail-closed）：未通过 ' + failKeys.join(', ') +
+        '；全局状态 ' + globalStatus + '，禁止合并输出行业综合结论。';
 
     return {
+      contract_version: CONTRACT_VERSION,
       reference_trade_date: ref,
       max_date: maxDate,
       min_date: minDate,
       distinct_dates: distinctDates,
+      set_ok: setOk,
+      set_issues: { missing: missing, duplicate: dup, unknown: unknown },
       global_status: globalStatus,
       global_status_cn: STATUS_CN[globalStatus],
       gate_open: gateOpen,
@@ -301,15 +447,19 @@ th{color:var(--muted);font-weight:600;background:rgba(30,41,59,.5)}
     MODULE_KEYS: MODULE_KEYS,
     STATUS: STATUS,
     STATUS_CN: STATUS_CN,
+    DATE_VALIDITY: DATE_VALIDITY,
+    CONTRACT_VERSION: CONTRACT_VERSION,
     normDate: normDate,
     dateToUtcMs: dateToUtcMs,
     tradeDaysBetween: tradeDaysBetween,
+    dateValidity: dateValidity,
     compute: compute
   };
 });
 
 /* ==== Payload ==== */
-var PAYLOAD = {"schema":"four_module_alignment_preview_v1","isolated":true,"production_written":false,"built_at":"2026-12-30 19:15:28","reference_trade_date":"20261230","reference_source":"C:/new_tdx_mock/vipdoc/sh/lday/sh000300.day 最后一根日线","reference_note":"参考交易日来自基准指数日线末日；模块落后该日即标 STALE，模块间日期不同即标 MISALIGNED。","modules":[{"key":"rrg_a","name":"RRG A","file":"data/rrg_a_000300.json","api":"/api/rrg?mode=a&bench=000300","ok":true,"date":"20261229","generated_at":"2026-12-29 22:06:31","age_text":"21.1 小时","sha256":"d18856f680fb770661cf32bb5b0506fd6b13172f7da9c0f2a222c9420aec8e29","mtime":"2026-12-29 22:06:31","preview":{"columns":["板块","组","RR","RM","象限"],"rows":[["煤炭","周期资源",120.61,105.95,"领先"],["酿酒","消费",115.8,91.31,"走弱"],["银行","金融地产",113.55,102.38,"领先"],["食品饮料","消费",111.78,83.08,"走弱"],["电力","公用/防御",110.34,94.26,"走弱"]],"stats":{"Leading":3,"Weakening":6,"Lagging":9,"Improving":8},"extra":{"基准":"000300","板块数":26,"缓存版本":"1.16.1-input-sha256","缓存命中":false,"轮动进入/退出":{"entered":[],"exited":[]}}}},{"key":"rrg_b","name":"RRG B","file":"data/rrg_b_880008.json","api":"/api/rrg?mode=b&bench=880008","ok":true,"date":"20261225","generated_at":"2026-12-27 13:00:52","age_text":"3.3 天","sha256":"7820bc5b2d6feb6e27ea76bb6f46b8e92f6f558482fe898f8e627c8f929583a0","mtime":"2026-12-27 13:00:52","preview":{"columns":["板块","组","RR","RM","象限"],"rows":[["减速器","--",125.51,117.5,"领先"],["工业母机","--",125.4,114.28,"领先"],["电子身份证","--",122.57,101.19,"领先"],["跨境支付CIPS","--",121.84,99.59,"走弱"],["数字货币","--",121.28,99.56,"走弱"]],"stats":{"Leading":8,"Weakening":11,"Lagging":0,"Improving":1},"extra":{"基准":"880008","板块数":20,"缓存版本":"1.16.1-input-sha256","缓存命中":false,"轮动进入/退出":{"entered":[],"exited":[]}}}},{"key":"sector_breadth","name":"行业广度","file":"data/sector_breadth.json","api":"/api/sector/breadth","ok":true,"date":"20261225","generated_at":"2026-12-27 13:02:14","age_text":"3.3 天","sha256":"6ed127c3fd1cc7595ef8dc9ebb18ef58addf3d475fbee49e6b104921f71aa497","mtime":"2026-12-27 13:02:14","preview":{"columns":["板块","涨/跌","RPS20","Stage2占比","判定"],"rows":[["证券","30 / 10",32.3,0.0,"ok"],["中小银行","19 / 5",77.1,28.6,"ok"],["高速公路","15 / 4",70.8,26.3,"ok"],["港口","13 / 2",94.7,25.0,"ok"],["城商行","13 / 4",77.9,41.2,"ok"]],"stats":{"ok":401,"fake":129,"theme":41,"geo":36,"unsuit":113,"unknown":0},"extra":{"来源":"tq","报价源":"tq_front","股票总数":5578,"有效报价":5555,"陈旧报价":15,"行业/概念数":"278 / 410","本地日 / TQ日 / 行业RPS日":"20261225 / 20261225 / 20261227"}}},{"key":"industry_leadership","name":"行业领导力","file":"data/industry_leadership.json","api":"/api/industry/leadership?read_only=1","ok":true,"date":"20261229","generated_at":"2026-12-29 22:07:03","age_text":"21.1 小时","sha256":"b0c4d909434dd700fbffc2d2383570f35f17ef4e6ca877a8139deb5f6eca9c0e","mtime":"2026-12-29 22:07:03","preview":{"columns":["板块","排名","RR","RM","象限","矩阵"],"rows":[["银行",1,113.55,102.38,"领先","优先研究"],["CXO",2,99.83,109.09,"改善","修复待确认"],["保险",3,110.13,99.5,"走弱","高位蓄势"],["软件服务",4,107.48,99.7,"走弱","警惕分化"],["煤炭",5,120.61,105.95,"领先","风险监控"]],"stats":{},"extra":{"基准":"000300","板块数":26,"目标日 / Qbars日 / RRG日 / 广度日":"20261229 / 20261229 / 20261229 / 20261229","内部 date_aligned":true,"成分股总数/有效/停牌/缺失":"4301 / 4276 / 5 / 20","引擎版本":"1.17.2.2"}}}],"read_only_sha256":{"rrg_a_000300.json":"d18856f680fb770661cf32bb5b0506fd6b13172f7da9c0f2a222c9420aec8e29","rrg_b_880008.json":"7820bc5b2d6feb6e27ea76bb6f46b8e92f6f558482fe898f8e627c8f929583a0","sector_breadth.json":"6ed127c3fd1cc7595ef8dc9ebb18ef58addf3d475fbee49e6b104921f71aa497","industry_leadership.json":"b0c4d909434dd700fbffc2d2383570f35f17ef4e6ca877a8139deb5f6eca9c0e"}};
+var PAYLOAD = {"schema":"four_module_alignment_preview_v2","contract_version":"four_module_alignment_contract_v2","freshness_policy":{"max_age_seconds":86400,"note":"隔离预览快照新鲜度窗口 24h，不替代生产 API 600s 内存缓存 TTL"},"isolated":true,"production_written":false,"built_at":"2026-12-30 20:01:54","reference_trade_date":"20261230","reference_source":"C:/new_tdx_mock/vipdoc/sh/lday/sh000300.day 最后一根日线","reference_note":"参考交易日来自基准指数日线末日；模块落后或晚于参考日、内部子日期不一致、缓存过期或质量降级均 fail-closed。","modules":[{"key":"rrg_a","name":"RRG A","file":"data/rrg_a_000300.json","api":"/api/rrg?mode=a&bench=000300","ok":true,"date":"20261229","generated_at":"2026-12-29 22:06:31","age_text":"21.9 小时","mtime":"2026-12-29 22:06:31","sha256":"d18856f680fb770661cf32bb5b0506fd6b13172f7da9c0f2a222c9420aec8e29","contract_version":"four_module_alignment_contract_v2","sub_dates":[],"internal_date_consistent":true,"internal_date_mismatches":[],"freshness":{"generated_at":"2026-12-29 22:06:31","built_at":"2026-12-30 20:01:54","age_seconds":78923.0,"age_text":"21.9 小时","max_age_seconds":86400,"status":"FRESH","policy":"隔离预览快照新鲜度窗口 24h；主闸门仍要求数据日等于参考交易日"},"quality":{"status":"VERIFIED","basis":["ok=true","主日期合法","全部子日期与主日期一致","date_aligned 非 false","缓存新鲜度 FRESH","无陈旧报价/缺失样本/覆盖率<99%/未确认疑似填充/质量告警"],"reasons":[],"date_aligned_field":null,"warnings":[]},"sources":{"source":null,"quote_source":null,"bench":"000300","bench_name":"沪深300","cache_version":"1.16.1-input-sha256","cached":false,"schema_version":null,"source_version":null,"engine_version":null,"mode":"中线行业轮动","date_local":null,"date_tq":null,"sector_rps_date":null},"samples":{"stocks_total":null,"stocks_valid":null,"stocks_quote":null,"stocks_stale":null,"stocks_suspended":null,"stocks_missing":null,"stocks_flat_traded":null,"pool_n":26,"coverage_pct":null,"coverage_basis":null,"verdict_counts":null,"fill_audit":null},"degradation_reasons":[],"preview":{"columns":["板块","组","RR","RM","象限"],"rows":[["煤炭","周期资源",120.61,105.95,"领先"],["酿酒","消费",115.8,91.31,"走弱"],["银行","金融地产",113.55,102.38,"领先"],["食品饮料","消费",111.78,83.08,"走弱"],["电力","公用/防御",110.34,94.26,"走弱"]],"stats":{"Leading":3,"Weakening":6,"Lagging":9,"Improving":8}}},{"key":"rrg_b","name":"RRG B","file":"data/rrg_b_880008.json","api":"/api/rrg?mode=b&bench=880008","ok":true,"date":"20261225","generated_at":"2026-12-27 13:00:52","age_text":"3.3 天","mtime":"2026-12-27 13:00:52","sha256":"7820bc5b2d6feb6e27ea76bb6f46b8e92f6f558482fe898f8e627c8f929583a0","contract_version":"four_module_alignment_contract_v2","sub_dates":[],"internal_date_consistent":true,"internal_date_mismatches":[],"freshness":{"generated_at":"2026-12-27 13:00:52","built_at":"2026-12-30 20:01:54","age_seconds":284462.0,"age_text":"3.3 天","max_age_seconds":86400,"status":"EXPIRED","policy":"隔离预览快照新鲜度窗口 24h；主闸门仍要求数据日等于参考交易日"},"quality":{"status":"DEGRADED","basis":["ok=true","主日期合法","全部子日期与主日期一致","date_aligned 非 false","缓存新鲜度 FRESH","无陈旧报价/缺失样本/覆盖率<99%/未确认疑似填充/质量告警"],"reasons":["缓存新鲜度=EXPIRED（3.3 天 > 24h 或时间非法）"],"date_aligned_field":null,"warnings":[]},"sources":{"source":null,"quote_source":null,"bench":"880008","bench_name":"全A综合(880008)","cache_version":"1.16.1-input-sha256","cached":false,"schema_version":null,"source_version":null,"engine_version":null,"mode":"短线题材主线","date_local":null,"date_tq":null,"sector_rps_date":null},"samples":{"stocks_total":null,"stocks_valid":null,"stocks_quote":null,"stocks_stale":null,"stocks_suspended":null,"stocks_missing":null,"stocks_flat_traded":null,"pool_n":20,"coverage_pct":null,"coverage_basis":null,"verdict_counts":null,"fill_audit":null},"degradation_reasons":["缓存新鲜度=EXPIRED（3.3 天 > 24h 或时间非法）"],"preview":{"columns":["板块","组","RR","RM","象限"],"rows":[["减速器","--",125.51,117.5,"领先"],["工业母机","--",125.4,114.28,"领先"],["电子身份证","--",122.57,101.19,"领先"],["跨境支付CIPS","--",121.84,99.59,"走弱"],["数字货币","--",121.28,99.56,"走弱"]],"stats":{"Leading":8,"Weakening":11,"Lagging":0,"Improving":1}}},{"key":"sector_breadth","name":"行业广度","file":"data/sector_breadth.json","api":"/api/sector/breadth","ok":true,"date":"20261225","generated_at":"2026-12-27 13:02:14","age_text":"3.3 天","mtime":"2026-12-27 13:02:14","sha256":"6ed127c3fd1cc7595ef8dc9ebb18ef58addf3d475fbee49e6b104921f71aa497","contract_version":"four_module_alignment_contract_v2","sub_dates":[{"field":"date_local","label":"本地数据日","raw":20261225,"norm_date":"20261225","valid":true,"matches_primary":true},{"field":"date_tq","label":"TQ 行情日","raw":20261225,"norm_date":"20261225","valid":true,"matches_primary":true},{"field":"sector_rps_date","label":"行业 RPS 日","raw":"20261227","norm_date":"20261227","valid":true,"matches_primary":false}],"internal_date_consistent":false,"internal_date_mismatches":[{"field":"sector_rps_date","label":"行业 RPS 日","raw":"20261227","norm_date":"20261227","valid":true,"matches_primary":false}],"freshness":{"generated_at":"2026-12-27 13:02:14","built_at":"2026-12-30 20:01:54","age_seconds":284380.0,"age_text":"3.3 天","max_age_seconds":86400,"status":"EXPIRED","policy":"隔离预览快照新鲜度窗口 24h；主闸门仍要求数据日等于参考交易日"},"quality":{"status":"FAILED","basis":["ok=true","主日期合法","全部子日期与主日期一致","date_aligned 非 false","缓存新鲜度 FRESH","无陈旧报价/缺失样本/覆盖率<99%/未确认疑似填充/质量告警"],"reasons":["内部子数据日期与主日期不一致：sector_rps_date=20261227","缓存新鲜度=EXPIRED（3.3 天 > 24h 或时间非法）","存在 15 条陈旧报价 stocks_stale>0"],"date_aligned_field":null,"warnings":[]},"sources":{"source":"tq","quote_source":"tq_front","bench":null,"bench_name":null,"cache_version":null,"cached":null,"schema_version":null,"source_version":null,"engine_version":null,"mode":null,"date_local":20261225,"date_tq":20261225,"sector_rps_date":"20261227"},"samples":{"stocks_total":5578,"stocks_valid":null,"stocks_quote":5555,"stocks_stale":15,"stocks_suspended":null,"stocks_missing":null,"stocks_flat_traded":null,"pool_n":null,"coverage_pct":99.59,"coverage_basis":"stocks_quote/stocks_total","verdict_counts":{"ok":401,"fake":129,"theme":41,"geo":36,"unsuit":113,"unknown":0},"fill_audit":null},"degradation_reasons":["内部子数据日期与主日期不一致：sector_rps_date=20261227","缓存新鲜度=EXPIRED（3.3 天 > 24h 或时间非法）","存在 15 条陈旧报价 stocks_stale>0"],"preview":{"columns":["板块","涨/跌","RPS20","Stage2占比","判定"],"rows":[["证券","30 / 10",32.3,0.0,"ok"],["中小银行","19 / 5",77.1,28.6,"ok"],["高速公路","15 / 4",70.8,26.3,"ok"],["港口","13 / 2",94.7,25.0,"ok"],["城商行","13 / 4",77.9,41.2,"ok"]],"stats":{"ok":401,"fake":129,"theme":41,"geo":36,"unsuit":113,"unknown":0}}},{"key":"industry_leadership","name":"行业领导力","file":"data/industry_leadership.json","api":"/api/industry/leadership?read_only=1","ok":true,"date":"20261229","generated_at":"2026-12-29 22:07:03","age_text":"21.9 小时","mtime":"2026-12-29 22:07:03","sha256":"b0c4d909434dd700fbffc2d2383570f35f17ef4e6ca877a8139deb5f6eca9c0e","contract_version":"four_module_alignment_contract_v2","sub_dates":[{"field":"target_date","label":"目标日","raw":"20261229","norm_date":"20261229","valid":true,"matches_primary":true},{"field":"qbars_date","label":"Qbars 日","raw":"20261229","norm_date":"20261229","valid":true,"matches_primary":true},{"field":"rrg_date","label":"RRG 日","raw":"20261229","norm_date":"20261229","valid":true,"matches_primary":true},{"field":"breadth_date","label":"广度日","raw":"20261229","norm_date":"20261229","valid":true,"matches_primary":true},{"field":"data_quality.date","label":"质量块日期","raw":"20261229","norm_date":"20261229","valid":true,"matches_primary":true},{"field":"data_quality.rrg_date","label":"质量块 RRG 日","raw":"20261229","norm_date":"20261229","valid":true,"matches_primary":true},{"field":"data_quality.breadth_date","label":"质量块广度日","raw":"20261229","norm_date":"20261229","valid":true,"matches_primary":true},{"field":"fill_audit.audit_asof","label":"填充审计日","raw":20261229,"norm_date":"20261229","valid":true,"matches_primary":true}],"internal_date_consistent":true,"internal_date_mismatches":[],"freshness":{"generated_at":"2026-12-29 22:07:03","built_at":"2026-12-30 20:01:54","age_seconds":78891.0,"age_text":"21.9 小时","max_age_seconds":86400,"status":"FRESH","policy":"隔离预览快照新鲜度窗口 24h；主闸门仍要求数据日等于参考交易日"},"quality":{"status":"DEGRADED","basis":["ok=true","主日期合法","全部子日期与主日期一致","date_aligned 非 false","缓存新鲜度 FRESH","无陈旧报价/缺失样本/覆盖率<99%/未确认疑似填充/质量告警"],"reasons":["存在 20 条缺失样本 stocks_missing>0","TQ 前值填充疑似 1332 条未交叉验证（audit_status=suspected_only_not_cross_validated）","alerts.quality_warning 为真"],"date_aligned_field":true,"warnings":["有 5 只成分股当日停牌（成交额<=0 或 TQ 前值填充行），按停牌语义排除出当日参与度分母，不与整日缺失混淆","有 15 只成分股当日有成交（amount>0）但 OHLC 全部相同（flat_traded，一字板/涨跌停封死等），按正常交易计入参与度分母，不误判为停牌","有 20 只成分股无有效行情或历史不足 60 根，未参与本次横截面计算"]},"sources":{"source":null,"quote_source":"tq_front","bench":"000300","bench_name":"000300","cache_version":null,"cached":null,"schema_version":"industry_leadership_v2","source_version":"industry_leadership_v2","engine_version":"1.17.2.2","mode":null,"date_local":null,"date_tq":null,"sector_rps_date":null},"samples":{"stocks_total":4301,"stocks_valid":4276,"stocks_quote":null,"stocks_stale":0,"stocks_suspended":5,"stocks_missing":20,"stocks_flat_traded":15,"pool_n":26,"coverage_pct":99.42,"coverage_basis":"stocks_valid/stocks_total","verdict_counts":null,"fill_audit":{"suspected_count":1332,"confirmed_count":0,"unconfirmed_count":1332,"excluded_count":1332,"affected_codes":322,"recognition_basis":"tq_fill_data_true_heuristic","verification_source":"none","audit_status":"suspected_only_not_cross_validated"}},"degradation_reasons":["存在 20 条缺失样本 stocks_missing>0","TQ 前值填充疑似 1332 条未交叉验证（audit_status=suspected_only_not_cross_validated）","alerts.quality_warning 为真"],"preview":{"columns":["板块","排名","RR","RM","象限","矩阵"],"rows":[["银行",1,113.55,102.38,"领先","优先研究"],["CXO",2,99.83,109.09,"改善","修复待确认"],["保险",3,110.13,99.5,"走弱","高位蓄势"],["软件服务",4,107.48,99.7,"走弱","警惕分化"],["煤炭",5,120.61,105.95,"领先","风险监控"]],"stats":{}}}],"read_only_sha256":{"rrg_a_000300.json":"d18856f680fb770661cf32bb5b0506fd6b13172f7da9c0f2a222c9420aec8e29","rrg_b_880008.json":"7820bc5b2d6feb6e27ea76bb6f46b8e92f6f558482fe898f8e627c8f929583a0","sector_breadth.json":"6ed127c3fd1cc7595ef8dc9ebb18ef58addf3d475fbee49e6b104921f71aa497","industry_leadership.json":"b0c4d909434dd700fbffc2d2383570f35f17ef4e6ca877a8139deb5f6eca9c0e"}};
+var ORIGINAL_PAYLOAD_SNAPSHOT = JSON.stringify(PAYLOAD);
 </script>
 <script>
 (function(){
@@ -324,15 +474,34 @@ var PAYLOAD = {"schema":"four_module_alignment_preview_v1","isolated":true,"prod
     var n=Number(v); if(!isFinite(n)) return String(v);
     return (n>0?'+':'')+n.toFixed(2);
   }
+  function show(v){ return v===null||v===undefined||v===''?'--':String(v); }
   function scenarioPayload(name){
-    var p = JSON.parse(JSON.stringify(PAYLOAD));
+    var p = JSON.parse(ORIGINAL_PAYLOAD_SNAPSHOT);
     if(name==='aligned'){
       var d = p.reference_trade_date;
-      p.modules.forEach(function(m){ m.date=d; m.generated_at=p.built_at+' (演示)'; });
+      p.modules.forEach(function(m){
+        m.date=d; m.ok=true; m.generated_at=p.built_at+' (演示)';
+        m.freshness.generated_at=m.generated_at; m.freshness.age_seconds=0; m.freshness.status='FRESH';
+        m.sub_dates.forEach(function(x){ x.raw=d; x.norm_date=d; x.valid=true; x.matches_primary=true; });
+        m.internal_date_consistent=true; m.internal_date_mismatches=[];
+        m.quality.status='VERIFIED'; m.quality.reasons=[];
+        m.degradation_reasons=[];
+        if(m.samples.stocks_stale!=null) m.samples.stocks_stale=0;
+        if(m.samples.stocks_missing!=null) m.samples.stocks_missing=0;
+        if(m.samples.fill_audit) m.samples.fill_audit.unconfirmed_count=0;
+      });
     } else if(name==='stale'){
       p.modules.forEach(function(m){ m.date='20261222'; });
     } else if(name==='partial'){
       p.modules[2].ok=false; p.modules[2].date=''; p.modules[2].generated_at='';
+    } else if(name==='internal'){
+      p.modules.forEach(function(m){ m.date=p.reference_trade_date; });
+      p.modules[2].sub_dates.forEach(function(x){ if(x.field==='sector_rps_date'){ x.raw='20261227'; x.norm_date='20261227'; x.valid=true; x.matches_primary=false; } });
+      p.modules[2].internal_date_consistent=false;
+      p.modules[2].internal_date_mismatches=[p.modules[2].sub_dates.filter(function(x){return x.field==='sector_rps_date';})[0]];
+    } else if(name==='future'){
+      p.modules.forEach(function(m){ m.date=p.reference_trade_date; });
+      p.modules[1].date='20261231';
     }
     return p;
   }
@@ -340,16 +509,17 @@ var PAYLOAD = {"schema":"four_module_alignment_preview_v1","isolated":true,"prod
     var p = scenarioPayload(S);
     var r = C.compute(p);
     window.__ALIGNMENT_RESULT__ = r;
+    window.__PAYLOAD_ISOLATED__ = (JSON.stringify(PAYLOAD)===ORIGINAL_PAYLOAD_SNAPSHOT);
     var demo = S!=='real';
     $('globalBadge').className = 'badge '+r.global_status;
     $('globalBadge').innerHTML = '<span class="dot"></span>'+r.global_status+' · '+r.global_status_cn;
     $('subline').textContent = '参考交易日 '+r.reference_trade_date+'（'+p.reference_source+'） · 构建于 '+p.built_at+
-      ' · 四模块数据日 '+r.distinct_dates.join(' / ')+
-      (demo?' · 当前为演示场景，非真实生产快照':' · 真实只读快照');
+      ' · 合同 '+p.contract_version+' · 新鲜度窗口 '+p.freshness_policy.max_age_seconds+'s'+
+      (demo?' · 当前为演示场景（内存克隆，真实快照未改动）':' · 真实只读快照');
     var open = r.gate_open;
     $('gateBox').className = 'gate'+(open?' open':'');
     $('gateIcon').textContent = open?'✓':'!';
-    $('gateTitle').textContent = open?'四模块对齐 · 综合行业结论已解锁':'综合结论暂不可用';
+    $('gateTitle').textContent = open?'四模块数据合同全通过 · 综合行业结论已解锁':'综合结论暂不可用';
     $('gateReason').textContent = r.gate_reason;
     $('gateTag').textContent = 'GATE: '+(open?'OPEN':'LOCKED')+' / '+r.global_status;
 
@@ -360,17 +530,17 @@ var PAYLOAD = {"schema":"four_module_alignment_preview_v1","isolated":true,"prod
         '<div class="card-head"><span class="card-name">'+esc(m.name)+'</span>' +
         '<span class="card-key">'+esc(m.key)+'</span>' +
         '<span class="badge '+m.status+'" style="margin-left:auto"><span class="dot"></span>'+m.status+'</span></div>' +
-        '<div class="card-date"><span class="d">'+esc(d)+'</span><span class="u">数据日</span></div>' +
-        '<div class="kv"><span>更新时间</span><b>'+esc(m.generated_at||'--')+'</b>' +
-        '<span>快照年龄</span><b>'+esc(m.age_text||'--')+'</b>' +
-        '<span>参考日差</span><b>'+esc(lag)+'</b>' +
-        '<span>缓存文件</span><b>'+esc(m.file)+'</b></div>' +
+        '<div class="card-date"><span class="d">'+esc(d)+'</span><span class="u">数据日 · '+esc(m.date_validity)+'</span></div>' +
+        '<div class="kv"><span>更新日期</span><b>'+esc(m.generated_at||'--')+'</b>' +
+        '<span>新鲜度</span><b>'+esc(m.freshness&&m.freshness.status||'--')+' · '+esc(m.age_text||'--')+'</b>' +
+        '<span>内部子日期</span><b>'+esc(m.internal_date_consistent?'一致':'不一致')+'</b>' +
+        '<span>质量状态</span><b>'+esc(m.quality&&m.quality.status||'--')+'</b>' +
+        '<span>参考日差</span><b>'+esc(lag)+'</b></div>' +
         '<div class="reason">'+esc(m.reason)+'</div>' +
-        '<div class="card-foot"><button type="button" class="view-btn" data-view="'+esc(m.key)+'">独立查看</button>' +
+        '<div class="card-foot"><button type="button" class="view-btn" data-view="'+esc(m.key)+'">独立审计</button>' +
         '<span class="sha">sha '+esc((m.sha256||'').slice(0,10))+'</span></div></div>';
     }).join('');
 
-    // 日期轨道
     var groups = {};
     r.modules.forEach(function(m){
       var k = m.norm_date || 'MISSING';
@@ -401,44 +571,84 @@ var PAYLOAD = {"schema":"four_module_alignment_preview_v1","isolated":true,"prod
 
     $('conclusion').className = 'conclusion'+(open?' open':'');
     $('conclusion').innerHTML = open
-      ? '<h3>综合行业结论 · 允许展示</h3><div>四模块数据日已全部对齐至 '+esc(r.reference_trade_date)+
-        '，且均通过 ok / 日期一致性 / 新鲜度条件。此处可接入行业综合结论视图（本隔离面板不生成交易结论）。</div>'
-      : '<h3>综合行业结论 · 暂不可用（硬闸门已锁定）</h3><div>禁止把 '+
+      ? '<h3>综合行业结论 · 允许展示</h3><div>四模块完整数据合同已全部通过且数据日对齐至 '+esc(r.reference_trade_date)+
+        '，允许接入综合结论视图（本隔离面板不生成交易结论）。</div>'
+      : '<h3>综合行业结论 · 暂不可用（fail-closed 硬闸门已锁定）</h3><div>禁止把 '+
         esc(r.distinct_dates.length ? r.distinct_dates.join(' / ') : '--')+
-        ' 的不同数据日模块合并成看似完整的行业综合结论。四个模块仍可分别点击「独立查看」使用各自快照。</div>';
+        ' 的不同数据日或内部口径不一致的模块合并成看似完整的行业综合结论。四个模块仍可分别点击「独立审计」查看真实数据。</div>';
 
     $('footSrc').textContent = '只读来源：'+p.modules.map(function(m){return m.file;}).join(' · ');
     $('apiMap').textContent = p.modules.map(function(m){return m.name+' → '+m.api;}).join(' | ');
+  }
+
+  function kvRows(obj){
+    return Object.keys(obj||{}).map(function(k){
+      return '<span>'+esc(k)+'</span><b>'+esc(show(obj[k]))+'</b>';
+    }).join('');
   }
   function openModal(key){
     var p = scenarioPayload(S);
     var m = p.modules.filter(function(x){return x.key===key;})[0];
     if(!m) return;
     var ev = C.compute(p).modules.filter(function(x){return x.key===key;})[0];
-    $('mTitle').textContent = m.name+' · 独立快照查看';
+    $('mTitle').textContent = m.name+' · 完整数据审计';
     $('mBadge').className = 'badge '+ev.status;
     $('mBadge').textContent = ev.status+' · '+ev.status_cn;
+    var h = '<div class="audit-sec" style="border-top:none;padding-top:0;margin-top:0"><h4>1. 主日期与判定</h4>'+
+      '<div class="audit-kv"><span>主数据日期</span><b>'+esc(ev.norm_date||'--')+'</b>'+
+      '<span>日期合法性</span><b>'+esc(ev.date_validity)+'</b>'+
+      '<span>ok</span><b>'+esc(m.ok)+'</b>'+
+      '<span>模块状态 / 理由</span><b>'+esc(ev.status)+' · '+esc(ev.reason)+'</b>'+
+      '<span>参考交易日</span><b>'+esc(p.reference_trade_date)+'</b>'+
+      '<span>缓存文件</span><b>'+esc(m.file)+'</b></div></div>';
+
+    h += '<div class="audit-sec"><h4>2. 内部子日期 · internal_date_consistent = '+esc(ev.internal_date_consistent)+'</h4>'+
+      ((m.sub_dates||[]).length ? m.sub_dates.map(function(x){
+        return '<div class="subdate-row"><span class="f">'+esc(x.field)+' ('+esc(x.label)+')</span>'+
+          '<span class="v">'+esc(show(x.raw))+'</span>'+
+          '<span class="m '+(x.valid&&x.matches_primary?'ok':'bad')+'">'+
+          (x.valid?(x.matches_primary?'MATCH':'MISMATCH'):'INVALID')+'</span></div>';
+      }).join('') : '<div class="note">该模块快照无独立子日期字段（仅顶层 date）。</div>')+
+      '<div class="audit-kv" style="margin-top:8px"><span>date_aligned 字段</span><b>'+esc(show(m.quality&&m.quality.date_aligned_field))+'</b></div></div>';
+
+    h += '<div class="audit-sec"><h4>3. 质量状态与降级原因（'+esc(m.quality&&m.quality.status||'--')+'）</h4>'+
+      '<div class="audit-kv"><span>判定依据</span><b>'+esc((m.quality&&m.quality.basis||[]).join('；'))+'</b></div>'+
+      '<ul class="reason-list">'+(m.degradation_reasons||[]).length
+        ? (m.degradation_reasons||[]).map(function(r){return '<li>'+esc(r)+'</li>';}).join('')
+        : '<li>无质量降级原因</li>'+'</ul>'+
+      ((m.quality&&m.quality.warnings||[]).length
+        ? '<div class="note">快照自带 warnings：<ul class="reason-list">'+
+          m.quality.warnings.map(function(w){return '<li>'+esc(w)+'</li>';}).join('')+'</ul></div>' : '')+
+      '</div>';
+
+    h += '<div class="audit-sec"><h4>4. 新鲜度与来源</h4><div class="audit-kv">'+
+      kvRows(m.freshness)+kvRows(m.sources)+'</div></div>';
+
+    h += '<div class="audit-sec"><h4>5. 实际样本数与覆盖率</h4><div class="audit-kv">'+
+      Object.keys(m.samples||{}).filter(function(k){return k!=='fill_audit'&&k!=='verdict_counts';})
+        .map(function(k){return '<span>'+esc(k)+'</span><b>'+esc(show(m.samples[k]))+'</b>';}).join('')+
+      '</div>'+
+      (m.samples&&m.samples.fill_audit ? '<div class="note">fill_audit：'+
+        Object.keys(m.samples.fill_audit).map(function(k){return esc(k)+'='+esc(show(m.samples.fill_audit[k]));}).join(' · ')+'</div>' : '')+
+      (m.samples&&m.samples.verdict_counts ? '<div class="note">verdict_counts：'+
+        Object.keys(m.samples.verdict_counts).map(function(k){return esc(k)+'='+esc(show(m.samples.verdict_counts[k]));}).join(' · ')+'</div>' : '')+
+      '</div>';
+
+    h += '<div class="audit-sec"><h4>6. 缓存文件完整 SHA256</h4><div class="audit-sha">'+esc(m.sha256||'--')+'</div></div>';
+
     var pv = m.preview||{};
-    var h = '<div class="note">数据日 '+esc(ev.norm_date||'--')+' · 更新时间 '+esc(m.generated_at||'--')+
-      ' · 文件 '+esc(m.file)+' · 相对状态：'+esc(ev.reason)+
-      (S!=='real'?'（演示场景，非真实生产数据）':'')+'</div>';
-    h += '<div class="kv" style="grid-template-columns:repeat(2,auto 1fr);gap:6px 10px;margin-top:10px">'+
-      Object.keys(pv.extra||{}).map(function(k){return '<span>'+esc(k)+'</span><b>'+esc(pv.extra[k])+'</b>';}).join('')+'</div>';
-    if(pv.stats && Object.keys(pv.stats).length){
-      h += '<div class="note">快照内统计：'+Object.keys(pv.stats).map(function(k){
-        return esc(k)+' <b>'+esc(typeof pv.stats[k]==='object'?JSON.stringify(pv.stats[k]):pv.stats[k])+'</b>';
-      }).join(' · ')+'</div>';
-    }
     if((pv.rows||[]).length){
-      h += '<table><thead><tr>'+(pv.columns||[]).map(function(c){return '<th>'+esc(c)+'</th>';}).join('')+
+      h += '<div class="audit-sec"><h4>7. 快照示例行（只读，不构成综合结论）</h4>'+
+        '<table><thead><tr>'+(pv.columns||[]).map(function(c){return '<th>'+esc(c)+'</th>';}).join('')+
         '</tr></thead><tbody>'+pv.rows.map(function(row){
           return '<tr>'+row.map(function(v){
             var cls = (typeof v==='number' && v!==0)?(v>0?'up':'down'):'';
             return '<td class="'+cls+'">'+esc(typeof v==='number'?fmtNum(v):v)+'</td>';
           }).join('')+'</tr>';
-        }).join('')+'</tbody></table>';
-      h += '<div class="note">上表仅取该模块快照已有字段做示例展示，不代表跨模块综合结论；数值颜色按 A 股红涨绿跌。</div>';
+        }).join('')+'</tbody></table>'+
+        '<div class="note">数值颜色按 A 股红涨绿跌；仅取该模块快照已有字段。</div></div>';
     }
+    if(S!=='real') h += '<div class="note">当前为演示场景（'+esc(S)+'），以上日期/质量字段为内存克隆，非真实生产数据；完整 SHA256 仍是原始只读快照的 SHA。</div>';
     $('mBody').innerHTML = h;
     $('modalMask').classList.add('show');
   }
