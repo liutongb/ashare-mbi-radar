@@ -1,0 +1,97 @@
+{
+  "phase": "F4-alignment-panel-frontend-acceptance",
+  "total": 9,
+  "pass": 9,
+  "fail": 0,
+  "results": [
+    {
+      "id": "T01",
+      "name": "真实快照 = MISALIGNED 且闸门锁定",
+      "pass": true,
+      "detail": "global=MISALIGNED gate=false dates=20261229/20261225"
+    },
+    {
+      "id": "T02",
+      "name": "四模块状态逐项正确",
+      "pass": true,
+      "detail": "{\"rrg_a\":\"STALE\",\"rrg_b\":\"MISALIGNED\",\"sector_breadth\":\"MISALIGNED\",\"industry_leadership\":\"STALE\"}"
+    },
+    {
+      "id": "T03",
+      "name": "参考交易日与四模块数据日来自真实快照",
+      "pass": true,
+      "detail": "ref=20261230 dates=20261229/20261225"
+    },
+    {
+      "id": "T04",
+      "name": "全部对齐 → ALIGNED 且四条件全 PASS 且闸门放行",
+      "pass": true,
+      "detail": "global=ALIGNED gate=true"
+    },
+    {
+      "id": "T05",
+      "name": "全部过期 → STALE 且闸门锁定",
+      "pass": true,
+      "detail": "global=STALE gate=false"
+    },
+    {
+      "id": "T06",
+      "name": "单模块缺失 → 闸门锁定且其余三模块独立可用",
+      "pass": true,
+      "detail": "gate=false failed=rrg_a,sector_breadth,industry_leadership"
+    },
+    {
+      "id": "T07",
+      "name": "HTML 自包含（无外链脚本）且含四模块与三态文案",
+      "pass": true,
+      "detail": "bytes=28074"
+    },
+    {
+      "id": "T08",
+      "name": "状态徽章配色无红绿（红绿仅保留给价格涨跌）",
+      "pass": true,
+      "detail": "status=cyan/amber/purple; price=red/green"
+    },
+    {
+      "id": "T09",
+      "name": "四模块均有独立查看数据与演示场景切换",
+      "pass": true,
+      "detail": "preview rows=rrg_a:5,rrg_b:5,sector_breadth:5,industry_leadership:5"
+    }
+  ],
+  "real_snapshot": {
+    "global_status": "MISALIGNED",
+    "gate_open": false,
+    "distinct_dates": [
+      "20261229",
+      "20261225"
+    ],
+    "reference_trade_date": "20261230",
+    "conditions": [
+      {
+        "key": "complete",
+        "label": "四模块数据齐全且 ok=true",
+        "pass": true,
+        "detail": "4/4 可用"
+      },
+      {
+        "key": "same_date",
+        "label": "四模块数据日完全一致",
+        "pass": false,
+        "detail": "20261229 / 20261225"
+      },
+      {
+        "key": "ref_date",
+        "label": "数据日等于参考交易日",
+        "pass": false,
+        "detail": "参考 20261230 · 实际 20261229/20261225"
+      },
+      {
+        "key": "no_stale",
+        "label": "无模块处于 MISALIGNED / STALE",
+        "pass": false,
+        "detail": "RRG A=STALE；RRG B=MISALIGNED；行业广度=MISALIGNED；行业领导力=STALE"
+      }
+    ]
+  }
+}

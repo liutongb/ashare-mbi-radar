@@ -1,0 +1,313 @@
+{
+  "schema": "four_module_alignment_preview_v1",
+  "isolated": true,
+  "production_written": false,
+  "built_at": "2026-12-30 19:15:28",
+  "reference_trade_date": "20261230",
+  "reference_source": "C:/new_tdx_mock/vipdoc/sh/lday/sh000300.day 最后一根日线",
+  "reference_note": "参考交易日来自基准指数日线末日；模块落后该日即标 STALE，模块间日期不同即标 MISALIGNED。",
+  "modules": [
+    {
+      "key": "rrg_a",
+      "name": "RRG A",
+      "file": "data/rrg_a_000300.json",
+      "api": "/api/rrg?mode=a&bench=000300",
+      "ok": true,
+      "date": "20261229",
+      "generated_at": "2026-12-29 22:06:31",
+      "age_text": "21.1 小时",
+      "sha256": "d18856f680fb770661cf32bb5b0506fd6b13172f7da9c0f2a222c9420aec8e29",
+      "mtime": "2026-12-29 22:06:31",
+      "preview": {
+        "columns": [
+          "板块",
+          "组",
+          "RR",
+          "RM",
+          "象限"
+        ],
+        "rows": [
+          [
+            "煤炭",
+            "周期资源",
+            120.61,
+            105.95,
+            "领先"
+          ],
+          [
+            "酿酒",
+            "消费",
+            115.8,
+            91.31,
+            "走弱"
+          ],
+          [
+            "银行",
+            "金融地产",
+            113.55,
+            102.38,
+            "领先"
+          ],
+          [
+            "食品饮料",
+            "消费",
+            111.78,
+            83.08,
+            "走弱"
+          ],
+          [
+            "电力",
+            "公用/防御",
+            110.34,
+            94.26,
+            "走弱"
+          ]
+        ],
+        "stats": {
+          "Leading": 3,
+          "Weakening": 6,
+          "Lagging": 9,
+          "Improving": 8
+        },
+        "extra": {
+          "基准": "000300",
+          "板块数": 26,
+          "缓存版本": "1.16.1-input-sha256",
+          "缓存命中": false,
+          "轮动进入/退出": {
+            "entered": [],
+            "exited": []
+          }
+        }
+      }
+    },
+    {
+      "key": "rrg_b",
+      "name": "RRG B",
+      "file": "data/rrg_b_880008.json",
+      "api": "/api/rrg?mode=b&bench=880008",
+      "ok": true,
+      "date": "20261225",
+      "generated_at": "2026-12-27 13:00:52",
+      "age_text": "3.3 天",
+      "sha256": "7820bc5b2d6feb6e27ea76bb6f46b8e92f6f558482fe898f8e627c8f929583a0",
+      "mtime": "2026-12-27 13:00:52",
+      "preview": {
+        "columns": [
+          "板块",
+          "组",
+          "RR",
+          "RM",
+          "象限"
+        ],
+        "rows": [
+          [
+            "减速器",
+            "--",
+            125.51,
+            117.5,
+            "领先"
+          ],
+          [
+            "工业母机",
+            "--",
+            125.4,
+            114.28,
+            "领先"
+          ],
+          [
+            "电子身份证",
+            "--",
+            122.57,
+            101.19,
+            "领先"
+          ],
+          [
+            "跨境支付CIPS",
+            "--",
+            121.84,
+            99.59,
+            "走弱"
+          ],
+          [
+            "数字货币",
+            "--",
+            121.28,
+            99.56,
+            "走弱"
+          ]
+        ],
+        "stats": {
+          "Leading": 8,
+          "Weakening": 11,
+          "Lagging": 0,
+          "Improving": 1
+        },
+        "extra": {
+          "基准": "880008",
+          "板块数": 20,
+          "缓存版本": "1.16.1-input-sha256",
+          "缓存命中": false,
+          "轮动进入/退出": {
+            "entered": [],
+            "exited": []
+          }
+        }
+      }
+    },
+    {
+      "key": "sector_breadth",
+      "name": "行业广度",
+      "file": "data/sector_breadth.json",
+      "api": "/api/sector/breadth",
+      "ok": true,
+      "date": "20261225",
+      "generated_at": "2026-12-27 13:02:14",
+      "age_text": "3.3 天",
+      "sha256": "6ed127c3fd1cc7595ef8dc9ebb18ef58addf3d475fbee49e6b104921f71aa497",
+      "mtime": "2026-12-27 13:02:14",
+      "preview": {
+        "columns": [
+          "板块",
+          "涨/跌",
+          "RPS20",
+          "Stage2占比",
+          "判定"
+        ],
+        "rows": [
+          [
+            "证券",
+            "30 / 10",
+            32.3,
+            0.0,
+            "ok"
+          ],
+          [
+            "中小银行",
+            "19 / 5",
+            77.1,
+            28.6,
+            "ok"
+          ],
+          [
+            "高速公路",
+            "15 / 4",
+            70.8,
+            26.3,
+            "ok"
+          ],
+          [
+            "港口",
+            "13 / 2",
+            94.7,
+            25.0,
+            "ok"
+          ],
+          [
+            "城商行",
+            "13 / 4",
+            77.9,
+            41.2,
+            "ok"
+          ]
+        ],
+        "stats": {
+          "ok": 401,
+          "fake": 129,
+          "theme": 41,
+          "geo": 36,
+          "unsuit": 113,
+          "unknown": 0
+        },
+        "extra": {
+          "来源": "tq",
+          "报价源": "tq_front",
+          "股票总数": 5578,
+          "有效报价": 5555,
+          "陈旧报价": 15,
+          "行业/概念数": "278 / 410",
+          "本地日 / TQ日 / 行业RPS日": "20261225 / 20261225 / 20261227"
+        }
+      }
+    },
+    {
+      "key": "industry_leadership",
+      "name": "行业领导力",
+      "file": "data/industry_leadership.json",
+      "api": "/api/industry/leadership?read_only=1",
+      "ok": true,
+      "date": "20261229",
+      "generated_at": "2026-12-29 22:07:03",
+      "age_text": "21.1 小时",
+      "sha256": "b0c4d909434dd700fbffc2d2383570f35f17ef4e6ca877a8139deb5f6eca9c0e",
+      "mtime": "2026-12-29 22:07:03",
+      "preview": {
+        "columns": [
+          "板块",
+          "排名",
+          "RR",
+          "RM",
+          "象限",
+          "矩阵"
+        ],
+        "rows": [
+          [
+            "银行",
+            1,
+            113.55,
+            102.38,
+            "领先",
+            "优先研究"
+          ],
+          [
+            "CXO",
+            2,
+            99.83,
+            109.09,
+            "改善",
+            "修复待确认"
+          ],
+          [
+            "保险",
+            3,
+            110.13,
+            99.5,
+            "走弱",
+            "高位蓄势"
+          ],
+          [
+            "软件服务",
+            4,
+            107.48,
+            99.7,
+            "走弱",
+            "警惕分化"
+          ],
+          [
+            "煤炭",
+            5,
+            120.61,
+            105.95,
+            "领先",
+            "风险监控"
+          ]
+        ],
+        "stats": {},
+        "extra": {
+          "基准": "000300",
+          "板块数": 26,
+          "目标日 / Qbars日 / RRG日 / 广度日": "20261229 / 20261229 / 20261229 / 20261229",
+          "内部 date_aligned": true,
+          "成分股总数/有效/停牌/缺失": "4301 / 4276 / 5 / 20",
+          "引擎版本": "1.17.2.2"
+        }
+      }
+    }
+  ],
+  "read_only_sha256": {
+    "rrg_a_000300.json": "d18856f680fb770661cf32bb5b0506fd6b13172f7da9c0f2a222c9420aec8e29",
+    "rrg_b_880008.json": "7820bc5b2d6feb6e27ea76bb6f46b8e92f6f558482fe898f8e627c8f929583a0",
+    "sector_breadth.json": "6ed127c3fd1cc7595ef8dc9ebb18ef58addf3d475fbee49e6b104921f71aa497",
+    "industry_leadership.json": "b0c4d909434dd700fbffc2d2383570f35f17ef4e6ca877a8139deb5f6eca9c0e"
+  }
+}
