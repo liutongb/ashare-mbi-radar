@@ -52,14 +52,16 @@ def static_tdxhy_pool():
                     codes.add(parts[1].strip().zfill(6))
     except OSError:
         pass
+    # M1.2 修正：统一走妙法权威代码规范化入口 symbol_norm，避免
+    # 「9 开头 → .SH」先匹配把 920xxx 北交所代码误标成 .SH（并同步修正
+    # 43/83/87/82/5 开头边界）。仅影响行业映射集合与覆盖统计，不改变
+    # 1836 条 .day 逐条匹配（匹配使用原始面板代码）。
     out = set()
     for c6 in codes:
-        if c6.startswith(("6", "9")):
-            out.add(c6 + ".SH")
-        elif c6.startswith(("0", "2", "3")):
-            out.add(c6 + ".SZ")
-        elif c6.startswith(("4", "8", "920")):
-            out.add(c6 + ".BJ")
+        try:
+            out.add(symbol_norm.normalize_stock_symbol(c6))
+        except ValueError:
+            continue
     return out
 
 

@@ -1,0 +1,41 @@
+{
+  "stage": "M1.2 isolated boundary test",
+  "fix": "static_tdxhy_pool() 由手工前缀顺序判断改为 symbol_norm.normalize_stock_symbol()",
+  "archived_m1_1_evidence_untouched": true,
+  "tests": [
+    {
+      "name": "T01_920_not_SH",
+      "pass": true,
+      "detail": "symbol_norm -> 920139.BJ；920139.SH 不在映射集合"
+    },
+    {
+      "name": "T02_exchange_boundaries",
+      "pass": true,
+      "detail": "bad={}"
+    },
+    {
+      "name": "T03_1836_classification_unchanged",
+      "pass": true,
+      "detail": "records=1836, classification={'无行情记录但原因未确认': 1836}"
+    },
+    {
+      "name": "T04_920_reclassified_and_1836_unchanged",
+      "pass": true,
+      "detail": "920xxx.SH->.BJ 362 条；总集合 5676->5676；1836 条沪深面板 in_pool 注解差 0"
+    }
+  ],
+  "pass": 4,
+  "fail": 0,
+  "corrected_coverage": {
+    "static_tdxhy_pool_codes_before": 5676,
+    "static_tdxhy_pool_codes_after": 5676,
+    "reclassified_920_sh_to_bj": 362,
+    "regenerated_in_static_tdxhy_pool_before": 1836,
+    "regenerated_in_static_tdxhy_pool_after": 1836,
+    "regenerated_records": 1836,
+    "classification_counts": {
+      "无行情记录但原因未确认": 1836
+    },
+    "confirmed_suspension_count": 0
+  }
+}

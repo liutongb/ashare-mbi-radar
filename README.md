@@ -114,3 +114,9 @@
 - **M2.1**：`close_pipeline_industry.py` 在隔离目录中实现 `rrg_a → rrg_b → sector_breadth → industry_leadership` 四阶段串行重建、逐阶段六要素审计（计划日/实际数据日/起止时间/结果/文件 SHA/失败原因）、append-only journal、原子写与幂等复用、单模块失败仅 WARN 不阻断核心扫描、统一日期闸门与页面展示一致性闸门。`test_m2_1.py` **21 PASS / 0 FAIL**（覆盖全成功、单模块失败、两模块日期不一致、旧缓存、重复执行、中途退出恢复、下一交易日恢复、页面/后台日期不一致及 C3 源码硬闸门）。
 - **M1.1**：原 1332 条 `fill_audit` 明细从未落盘，无法逐条 ID 精确对应；`m1_1_audit.py` 直接复用生产 `_mark_duplicate_fill_rows()` 在 `_mbi_raw.npz` 260 日窗口确定性重生成 **1836 条 / 442 只**逐条清单（`M1_1_audit_records.jsonl`，含代码/日期/字段/依据/源文件 SHA/独立 `.day` 文件 SHA），逐条精确匹配独立 `.day`：**1836/1836 目标日无 bar、0 条真实成交、0 UNKNOWN**。按「不得仅凭无 `.day` 记录认定停牌」严格分类为 `无行情记录但原因未确认 = 1836`、**`确认停牌 = 0`**，生产 `confirmed_count=0` / `audit_status=suspected_only_not_cross_validated` 未改（对 M1 报告中「停牌无 bar」表述的证据边界收口）。`verify_m1_1.py` **8 PASS / 0 FAIL**。
 - 保留项：Radar A2 的 **D1（`prec` 全轴无有效值却列必需字段）仍为未解 P0 阻断项**；A2.0 的 **98%/95%/0.90 仅为候选阈值，非生产批准标准**。
+
+## 妙法 M2.2 真实模块隔离集成 + M1.2 后缀修正（2026-12-30，待评审，未部署）
+
+- 交付位于 `a2_0_calibration/miaofa_readonly/m2_2_isolated/` 与 `m1_2_isolated/`，以及更新后的 `m1_1_isolated/m1_1_audit.py`。**隔离验证通过不等于生产部署授权**；妙法生产代码/缓存/8899/前端未改，未连接真实 TQ 会话、未触碰生产 `.tq.lock`，Radar 与妙法严格分离、未合并。
+- **M2.2**：在隔离 TDX（322 指数 + 500 个股 `.day`，截断至 20261229）与 TQ 前复权 fixture（来自真实 `_mbi_raw.npz`）上，通过 `real_module_adapters.py` 直接调用 `rrg.load`、`sector_breadth.load`、`industry_leadership.load` 三个真实模块的全部构建入口；保留 `CACHE_VERSION=1.16.1-input-sha256` + `input_fingerprints`、`_sig()+TTL`、`schema_version+load_readonly()` 与隔离 `tq_mutex` 锁；`m2_2_orchestrator.py` 补齐进程锁/临时文件 PID 归属判断并避免双写。`test_m2_2.py` **13 PASS / 0 FAIL**（真实全成功 26/20/100/16 且四模块对齐、原生缓存复用、重复执行幂等、单模块失败、两模块日期不一致、旧交易日缓存、TQ 锁被占用降级、真实 `close_pipeline.run_pipeline` 核心扫描+Regime 不被行业失败阻断、进程锁与孤儿 tmp、页面日期闸门、18 个生产文件 SHA 不变）。
+- **M1.2**：`static_tdxhy_pool()` 改为统一调用 `symbol_norm.normalize_stock_symbol()`，修正 `920xxx` 被 `9→.SH` 误归类；实测 362 条 `920xxx.SH → .BJ`，1836 条逐条清单与分类（无行情记录但原因未确认=1836、确认停牌=0）不变，M1.1 归档证据未改写；`test_m1_2.py` **4 PASS / 0 FAIL**。

@@ -1,0 +1,552 @@
+{
+  "stage": "M2.2 real module isolated integration",
+  "target_date": "20261229",
+  "tests": [
+    {
+      "name": "S1_four_real_modules_built_aligned",
+      "pass": true,
+      "detail": {
+        "rrg_a": [
+          "20261229",
+          "rrg.load(mode=a, bench=000300, refresh=True)",
+          true
+        ],
+        "rrg_b": [
+          "20261229",
+          "rrg.load(mode=b, bench=880008, refresh=True)",
+          true
+        ],
+        "sector_breadth": [
+          "20261229",
+          "sector_breadth.load(refresh=True, intraday=False)",
+          true
+        ],
+        "industry_leadership": [
+          "20261229",
+          "industry_leadership.load(refresh=True, bench=000300) + load_readonly()",
+          true
+        ]
+      }
+    },
+    {
+      "name": "S1_real_payloads_nonempty",
+      "pass": true,
+      "detail": "RRG A=26 / RRG B=20 / sector_breadth rows>=50 / leadership date_aligned=True"
+    },
+    {
+      "name": "S2_native_cache_reuse_preserved",
+      "pass": true,
+      "detail": {
+        "rrg_a": {
+          "cached": true,
+          "mtime_unchanged": true,
+          "date": "20261229",
+          "cache_version": "1.16.1-input-sha256"
+        },
+        "rrg_b": {
+          "cached": true,
+          "mtime_unchanged": true,
+          "date": "20261229",
+          "cache_version": "1.16.1-input-sha256"
+        },
+        "sector_breadth": {
+          "ok": true,
+          "date": "20261229",
+          "mtime_unchanged": true,
+          "sig_popped": true,
+          "sig_matches": true
+        },
+        "industry_leadership": {
+          "status": "VERIFIED",
+          "ok": true,
+          "build_called": false,
+          "date": "20261229",
+          "breadth_date": "20261229"
+        }
+      }
+    },
+    {
+      "name": "S3_idempotent_reuse",
+      "pass": true,
+      "detail": {
+        "results": [
+          "reused",
+          "reused",
+          "reused",
+          "reused"
+        ],
+        "sha_equal": true
+      }
+    },
+    {
+      "name": "S4_single_module_failure_warn_only",
+      "pass": true,
+      "detail": {
+        "rrg_b": "RuntimeError: injected: rrg_b 构建失败",
+        "alignment": "MISALIGNED"
+      }
+    },
+    {
+      "name": "S5_two_modules_date_mismatch",
+      "pass": true,
+      "detail": {
+        "rrg_a": "20261229",
+        "rrg_b": "20261225",
+        "sector_breadth": "20261225",
+        "industry_leadership": "20261229"
+      }
+    },
+    {
+      "name": "S6_old_trading_day_cache_detected",
+      "pass": true,
+      "detail": "数据日不一致：计划交易日 20261230；实际 rrg_a=20261229 / rrg_b=20261229 / sector_breadth=20261229 / industry_leadership=20261229；禁止跨模块包装为同一交易日的综合结论"
+    },
+    {
+      "name": "S7_tq_lock_busy_degrades_without_blocking",
+      "pass": true,
+      "detail": {
+        "sector_breadth": [
+          "SUCCESS",
+          "local_day",
+          0
+        ],
+        "industry_leadership": "RuntimeError: TQ 前复权日线不可用，广度指标不伪造；确认通达信客户端已登录"
+      }
+    },
+    {
+      "name": "S8_core_scan_and_regime_not_blocked",
+      "pass": true,
+      "detail": {
+        "core_ok": true,
+        "sok": true,
+        "rok": true,
+        "industry_warn": [
+          "rrg_a",
+          "industry_leadership"
+        ]
+      }
+    },
+    {
+      "name": "S9_stage_lock_and_tmp_ownership",
+      "pass": true,
+      "detail": {
+        "busy_error": "stage_lock_busy",
+        "removed_while_locked": []
+      }
+    },
+    {
+      "name": "S9_only_dead_pid_tmp_removed",
+      "pass": true,
+      "detail": {
+        "removed": [
+          {
+            "file": "sector_breadth.json.tmp.999999",
+            "pid": 999999
+          }
+        ]
+      }
+    },
+    {
+      "name": "S10_display_date_consistency_gate",
+      "pass": true,
+      "detail": {
+        "good": "VERIFIED",
+        "bad": "STALE"
+      }
+    },
+    {
+      "name": "S11_miaofa_production_unchanged",
+      "pass": true,
+      "detail": {
+        "files_checked": 18,
+        "diff": []
+      }
+    }
+  ],
+  "pass": 13,
+  "fail": 0,
+  "scenario_summaries": {
+    "s1_stages": [
+      {
+        "module": "rrg_a",
+        "stage_index": 1,
+        "planned_trade_date": "20261229",
+        "actual_data_date": "20261229",
+        "started_at": "2026-12-30 18:09:22",
+        "ended_at": "2026-12-30 18:09:22",
+        "elapsed_s": 0.166357,
+        "result": "built",
+        "status": "SUCCESS",
+        "cache_file": "rrg_a_000300.json",
+        "cache_sha256": "9f5ceebb55df3f71afce98df222ff12b1caff85511e86399685722f1ba47c715",
+        "data_sha256": "e7711ff3ccd9fec07fafa74320275cf8278b3aaa645df36b0809b515dde5daaa",
+        "error": null,
+        "native_entry": "rrg.load(mode=a, bench=000300, refresh=True)",
+        "native_fingerprint_ok": true,
+        "persisted_by_module": true
+      },
+      {
+        "module": "rrg_b",
+        "stage_index": 2,
+        "planned_trade_date": "20261229",
+        "actual_data_date": "20261229",
+        "started_at": "2026-12-30 18:09:22",
+        "ended_at": "2026-12-30 18:09:24",
+        "elapsed_s": 1.644108,
+        "result": "built",
+        "status": "SUCCESS",
+        "cache_file": "rrg_b_880008.json",
+        "cache_sha256": "5554548e77f8def15101d2cc030e05210c27b56a6367b1a0f926993841b19127",
+        "data_sha256": "010698afe24f5e425d0a17d1da05ab479af471d93ddd075f7535ca64e413d68f",
+        "error": null,
+        "native_entry": "rrg.load(mode=b, bench=880008, refresh=True)",
+        "native_fingerprint_ok": true,
+        "persisted_by_module": true
+      },
+      {
+        "module": "sector_breadth",
+        "stage_index": 3,
+        "planned_trade_date": "20261229",
+        "actual_data_date": "20261229",
+        "started_at": "2026-12-30 18:09:24",
+        "ended_at": "2026-12-30 18:09:25",
+        "elapsed_s": 1.21061,
+        "result": "built",
+        "status": "SUCCESS",
+        "cache_file": "sector_breadth.json",
+        "cache_sha256": "df90ad476184dfc8a8d7f914ef7fd7244cd30b16b773eb01e5c42282824cc3e9",
+        "data_sha256": "34e5ac946fa502a0f45e51e8ef1a3171d838b663ed0d145f225869c1e33437e2",
+        "error": null,
+        "native_entry": "sector_breadth.load(refresh=True, intraday=False)",
+        "native_fingerprint_ok": true,
+        "persisted_by_module": true
+      },
+      {
+        "module": "industry_leadership",
+        "stage_index": 4,
+        "planned_trade_date": "20261229",
+        "actual_data_date": "20261229",
+        "started_at": "2026-12-30 18:09:25",
+        "ended_at": "2026-12-30 18:09:25",
+        "elapsed_s": 0.634058,
+        "result": "built",
+        "status": "SUCCESS",
+        "cache_file": "industry_leadership.json",
+        "cache_sha256": "a0949cb6f22f5be19e77140a7162a167a7ac663f9fd40a31f2b05111fe2abbce",
+        "data_sha256": "2c594e69eccd0d602c2e8d8b37e5fe22f88d76ee33cc2aa5f8e12c2919ed2ea7",
+        "error": null,
+        "native_entry": "industry_leadership.load(refresh=True, bench=000300) + load_readonly()",
+        "native_fingerprint_ok": true,
+        "persisted_by_module": true
+      }
+    ],
+    "s2_native_reuse": {
+      "rrg_a": {
+        "cached": true,
+        "mtime_unchanged": true,
+        "date": "20261229",
+        "cache_version": "1.16.1-input-sha256"
+      },
+      "rrg_b": {
+        "cached": true,
+        "mtime_unchanged": true,
+        "date": "20261229",
+        "cache_version": "1.16.1-input-sha256"
+      },
+      "sector_breadth": {
+        "ok": true,
+        "date": "20261229",
+        "mtime_unchanged": true,
+        "sig_popped": true,
+        "sig_matches": true
+      },
+      "industry_leadership": {
+        "status": "VERIFIED",
+        "ok": true,
+        "build_called": false,
+        "date": "20261229",
+        "breadth_date": "20261229"
+      }
+    },
+    "s3_results": [
+      "reused",
+      "reused",
+      "reused",
+      "reused"
+    ],
+    "s4_alignment": {
+      "planned_trade_date": "20261229",
+      "module_asof": {
+        "rrg_a": "20261229",
+        "rrg_b": null,
+        "sector_breadth": "20261229",
+        "industry_leadership": "20261229"
+      },
+      "aligned": false,
+      "aligned_with_plan": false,
+      "missing": [
+        "rrg_b"
+      ],
+      "stale": [],
+      "distinct_dates": [
+        "20261229"
+      ],
+      "composite_conclusion_allowed": false,
+      "display_banner": "数据日不一致：计划交易日 20261229；实际 rrg_a=20261229 / rrg_b=无 / sector_breadth=20261229 / industry_leadership=20261229；禁止跨模块包装为同一交易日的综合结论",
+      "status": "MISALIGNED"
+    },
+    "s5_alignment": {
+      "planned_trade_date": "20261229",
+      "module_asof": {
+        "rrg_a": "20261229",
+        "rrg_b": "20261225",
+        "sector_breadth": "20261225",
+        "industry_leadership": "20261229"
+      },
+      "aligned": false,
+      "aligned_with_plan": false,
+      "missing": [],
+      "stale": [
+        "rrg_b",
+        "sector_breadth"
+      ],
+      "distinct_dates": [
+        "20261225",
+        "20261229"
+      ],
+      "composite_conclusion_allowed": false,
+      "display_banner": "数据日不一致：计划交易日 20261229；实际 rrg_a=20261229 / rrg_b=20261225 / sector_breadth=20261225 / industry_leadership=20261229；禁止跨模块包装为同一交易日的综合结论",
+      "status": "MISALIGNED"
+    },
+    "s6_alignment": {
+      "planned_trade_date": "20261230",
+      "module_asof": {
+        "rrg_a": "20261229",
+        "rrg_b": "20261229",
+        "sector_breadth": "20261229",
+        "industry_leadership": "20261229"
+      },
+      "aligned": false,
+      "aligned_with_plan": false,
+      "missing": [],
+      "stale": [
+        "rrg_a",
+        "rrg_b",
+        "sector_breadth",
+        "industry_leadership"
+      ],
+      "distinct_dates": [
+        "20261229"
+      ],
+      "composite_conclusion_allowed": false,
+      "display_banner": "数据日不一致：计划交易日 20261230；实际 rrg_a=20261229 / rrg_b=20261229 / sector_breadth=20261229 / industry_leadership=20261229；禁止跨模块包装为同一交易日的综合结论",
+      "status": "MISALIGNED"
+    },
+    "s7_stages": [
+      {
+        "module": "rrg_a",
+        "stage_index": 1,
+        "planned_trade_date": "20261229",
+        "actual_data_date": "20261229",
+        "started_at": "2026-12-30 18:09:32",
+        "ended_at": "2026-12-30 18:09:32",
+        "elapsed_s": 0.006885,
+        "result": "reused",
+        "status": "SUCCESS",
+        "cache_file": "rrg_a_000300.json",
+        "cache_sha256": "66d9d4a7213ff2685685b28b649f261e8de164c3b034c049c507e4453003df17",
+        "data_sha256": "e7711ff3ccd9fec07fafa74320275cf8278b3aaa645df36b0809b515dde5daaa",
+        "error": null,
+        "native_entry": null,
+        "native_fingerprint_ok": true,
+        "persisted_by_module": false
+      },
+      {
+        "module": "rrg_b",
+        "stage_index": 2,
+        "planned_trade_date": "20261229",
+        "actual_data_date": "20261229",
+        "started_at": "2026-12-30 18:09:32",
+        "ended_at": "2026-12-30 18:09:32",
+        "elapsed_s": 0.005273,
+        "result": "reused",
+        "status": "SUCCESS",
+        "cache_file": "rrg_b_880008.json",
+        "cache_sha256": "a234d84e42abb28522aa3e08a6a6500c3abba650ecb69ffc59340c62371b3740",
+        "data_sha256": "15d6fc854caba5936204a1a314a12ce3bae0b2d7d9100c6b7070e473fdc438a1",
+        "error": null,
+        "native_entry": null,
+        "native_fingerprint_ok": true,
+        "persisted_by_module": false
+      },
+      {
+        "module": "sector_breadth",
+        "stage_index": 3,
+        "planned_trade_date": "20261229",
+        "actual_data_date": "20261229",
+        "started_at": "2026-12-30 18:09:32",
+        "ended_at": "2026-12-30 18:09:32",
+        "elapsed_s": 0.538629,
+        "result": "built",
+        "status": "SUCCESS",
+        "cache_file": "sector_breadth.json",
+        "cache_sha256": "c041425d92a2d51853ca90658c2e270c6fd0d0d014e43b7c27d510f2f9eed7ec",
+        "data_sha256": "e79adaeba2436c828e5bad252b76e3d8fe66cf72c56f8034bf41cb02e0392fd4",
+        "error": null,
+        "native_entry": "sector_breadth.load(refresh=True, intraday=False)",
+        "native_fingerprint_ok": true,
+        "persisted_by_module": true
+      },
+      {
+        "module": "industry_leadership",
+        "stage_index": 4,
+        "planned_trade_date": "20261229",
+        "actual_data_date": null,
+        "started_at": "2026-12-30 18:09:32",
+        "ended_at": "2026-12-30 18:09:33",
+        "elapsed_s": 0.995174,
+        "result": "skipped",
+        "status": "WARN",
+        "cache_file": "industry_leadership.json",
+        "cache_sha256": "",
+        "data_sha256": "",
+        "error": "RuntimeError: TQ 前复权日线不可用，广度指标不伪造；确认通达信客户端已登录",
+        "native_entry": null,
+        "native_fingerprint_ok": null,
+        "persisted_by_module": false
+      }
+    ],
+    "s8_core_stages": [
+      {
+        "stage": "wait_calendar",
+        "ok": true,
+        "status": "ready",
+        "today": "20261229",
+        "calendar_last": "20261229",
+        "waited_s": 8.344650268554688e-06
+      },
+      {
+        "stage": "breadth",
+        "code": 0,
+        "date": "20261229",
+        "status": "built",
+        "ok": true
+      },
+      {
+        "stage": "scan",
+        "code": 0,
+        "date": "20261229",
+        "freshness": "FRESH",
+        "score_date": "20261229",
+        "ok": true
+      },
+      {
+        "stage": "regime_check",
+        "asof": "2026-12-29",
+        "expected": "2026-12-29",
+        "data_valid": true,
+        "ok": true
+      },
+      {
+        "stage": "mbi",
+        "code": 0,
+        "ok": true
+      }
+    ],
+    "s8_industry_stages": [
+      {
+        "module": "rrg_a",
+        "stage_index": 1,
+        "planned_trade_date": "20261229",
+        "actual_data_date": "20261229",
+        "started_at": "2026-12-30 18:09:33",
+        "ended_at": "2026-12-30 18:09:33",
+        "elapsed_s": 0.001346,
+        "result": "skipped",
+        "status": "WARN",
+        "cache_file": "rrg_a_000300.json",
+        "cache_sha256": "8da71f41cf534648e0050c82dfe05b33a4bc348e450d57ea91779ced0bbc0464",
+        "data_sha256": "e7711ff3ccd9fec07fafa74320275cf8278b3aaa645df36b0809b515dde5daaa",
+        "error": "RuntimeError: injected: rrg_a 构建失败",
+        "native_entry": null,
+        "native_fingerprint_ok": null,
+        "persisted_by_module": false
+      },
+      {
+        "module": "rrg_b",
+        "stage_index": 2,
+        "planned_trade_date": "20261229",
+        "actual_data_date": "20261229",
+        "started_at": "2026-12-30 18:09:33",
+        "ended_at": "2026-12-30 18:09:35",
+        "elapsed_s": 1.645043,
+        "result": "built",
+        "status": "SUCCESS",
+        "cache_file": "rrg_b_880008.json",
+        "cache_sha256": "58cd58ad7bb0431b262645419899139cb3d92283875db7d4354cb15f96011295",
+        "data_sha256": "010698afe24f5e425d0a17d1da05ab479af471d93ddd075f7535ca64e413d68f",
+        "error": null,
+        "native_entry": "rrg.load(mode=b, bench=880008, refresh=True)",
+        "native_fingerprint_ok": true,
+        "persisted_by_module": true
+      },
+      {
+        "module": "sector_breadth",
+        "stage_index": 3,
+        "planned_trade_date": "20261229",
+        "actual_data_date": "20261229",
+        "started_at": "2026-12-30 18:09:35",
+        "ended_at": "2026-12-30 18:09:36",
+        "elapsed_s": 0.920362,
+        "result": "built",
+        "status": "SUCCESS",
+        "cache_file": "sector_breadth.json",
+        "cache_sha256": "3f66f870b817316f7bcc441b87fecffd7f70f7d104ba95fb77e48b234bae407f",
+        "data_sha256": "855c6ba5cc2e9b25d2addc940749db8719b7157fa25dcc1f222dfa8d8748ab44",
+        "error": null,
+        "native_entry": "sector_breadth.load(refresh=True, intraday=False)",
+        "native_fingerprint_ok": true,
+        "persisted_by_module": true
+      },
+      {
+        "module": "industry_leadership",
+        "stage_index": 4,
+        "planned_trade_date": "20261229",
+        "actual_data_date": "20261229",
+        "started_at": "2026-12-30 18:09:36",
+        "ended_at": "2026-12-30 18:09:36",
+        "elapsed_s": 0.001099,
+        "result": "skipped",
+        "status": "WARN",
+        "cache_file": "industry_leadership.json",
+        "cache_sha256": "a0949cb6f22f5be19e77140a7162a167a7ac663f9fd40a31f2b05111fe2abbce",
+        "data_sha256": "2c594e69eccd0d602c2e8d8b37e5fe22f88d76ee33cc2aa5f8e12c2919ed2ea7",
+        "error": "RuntimeError: injected: industry_leadership 构建失败",
+        "native_entry": null,
+        "native_fingerprint_ok": null,
+        "persisted_by_module": false
+      }
+    ],
+    "s10_bad_banner": "数据日未验证 · 页面展示日期与后台数据日期不符：[{\"module\": \"rrg_b\", \"page_date\": \"20261225\", \"backend_date\": \"20261229\"}] · 不下跨模块综合结论"
+  },
+  "production_fingerprints": {
+    "data\\rrg_a_000300.json": "d18856f680fb770661cf32bb5b0506fd6b13172f7da9c0f2a222c9420aec8e29",
+    "data\\rrg_b_880008.json": "7820bc5b2d6feb6e27ea76bb6f46b8e92f6f558482fe898f8e627c8f929583a0",
+    "data\\sector_breadth.json": "6ed127c3fd1cc7595ef8dc9ebb18ef58addf3d475fbee49e6b104921f71aa497",
+    "data\\industry_leadership.json": "b0c4d909434dd700fbffc2d2383570f35f17ef4e6ca877a8139deb5f6eca9c0e",
+    "python\\close_pipeline.py": "d6caf43ec71dd57b1292834297576e8d82dc577912a8d74393f485cd4a920f7e",
+    "python\\rrg.py": "773f836baf52d28f04809433e3ae979eb89fda21608aaf01e5bccf2a2c5c2b03",
+    "python\\sector_breadth.py": "23de166d8b8f1116463e7493ca99d4ec5cd507a9fdbf6144e0e967273310e987",
+    "python\\industry_leadership.py": "bf1a710a39147bb9bc67df6b7521f6091be9c2f33b61024666ecf5c57a5f4f03",
+    "python\\serve.py": "e1ad65799ad708eba720a0958a1095c7276587bfa2128bf5296dc65ec5d828c0",
+    "python\\tq_feed.py": "5939f7ddd4c1c94375614b6771244b3c0a1b22cdb58211068998b5b77af59e95",
+    "python\\tq_mutex.py": "bb74a4cc32b33ce99e37247e5c102647743a66ef9d349204cb64eb41855cd0bf",
+    "web\\rrg.js": "09d5bc28e87d3483caab385d5dbab1c5e530f557c1a561b85e67f911b855444b",
+    "web\\industry.js": "6f20bc83d09dd501d7510ca87d18c791268cdfae89574d0da38cc4e1241fd891",
+    "web\\c3_rrg_deck.js": "e0802c960a238900f77218949837440d690c537d988dcb508cac9df2cf076225",
+    "web\\c3_industry_breadth.js": "3444c0bd42230e4e5c109e59ab6d900d4a7366ce437ec13392a2fbbbe8e02ae8",
+    "web\\env.js": "641318ebf682bd96073c93dbdd5b583fc68c22ef8aefc1b544fcbf36c0536f9c",
+    "data\\sector_rs.json": "45bcb3cf337e44e870f089c103a3087b51193f3a751a24d5f61de9cf061b050f",
+    "data\\_mbi_raw.npz": "b6affc65b0035c146bca0530a0e68d6b12fb265ffc6774c7b90b63c879432c27"
+  }
+}

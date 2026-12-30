@@ -1,0 +1,15 @@
+{
+  "target_date": 20261229,
+  "bars_per_day": 320,
+  "isolated_tdx": "C:\\Users\\Jerry\\WorkBuddy\\2026-12-24-19-15-46\\a2_0_calibration\\miaofa_readonly\\m2_2_isolated\\isolated_tdx",
+  "isolated_cache": "C:\\Users\\Jerry\\WorkBuddy\\2026-12-24-19-15-46\\a2_0_calibration\\miaofa_readonly\\m2_2_isolated\\isolated_cache",
+  "fixture_sha256": "2b9bb7b196a37a654028b2c9c1a03e1dbc4f4c51a015f0f6a46a4220a5714a90",
+  "index_day_files": 322,
+  "stock_day_files": 500,
+  "tq_front_stock_codes": 500,
+  "tq_front_bars": 260,
+  "cfg_sha256": {
+    "tdxzs.cfg": "a33983fc8bb15c97db93fe9b60394b326b71a91e99e33b8b54700415442074da",
+    "tdxhy.cfg": "430fae01b638d58a01f9ac8694ab5f1da1afaa1bb8d699eea136091edf6533a0"
+  }
+}
