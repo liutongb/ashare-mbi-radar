@@ -93,3 +93,11 @@
 - 历史 PIT 成分两边共同缺失：妙法 `pit_membership.py` + `pit_membership.sqlite` 已建 PIT 契约但仅 2 条当期口径观察、`events_ingested=0`，`membership_audit.json` 判定 `history_pit_ready=false`、面板内历史 PIT 覆盖率 0%、D 级探索性。
 - RRG 相对强度/动量计算已经过 `test_rrg.py`(38)、`test_rrg_p1.py`(15)、`test_rrg_cache.py`(8)、`test_industry_leadership.py`(32)、`test_pit_membership.py`(95) 等测试覆盖；本轮仅只读审查，未执行会写缓存的测试。
 - 结论：仅接口缺失（当期静态映射适配、`check_industry` 切换）；真正需新增的是权威历史 PIT 成分源、映射版本冻结审计与行业口径数据质量分级；**不与 A1 混合开发**。
+
+## A2.0：历史回放与阈值标定（只读归档，未批准生产接入）
+
+- 完整交付位于 `a2_0_calibration/`（7 个文件）：`A2_0_archival_notes.md`、`A2_0_threshold_calibration_report.md`、`A2_0_task_spec.md`、`A2_0_test_report.json`、`a2_0_replay_results.json`、`replay_history.py`、`verify_a2_0.py`。
+- 对 387 个交易日（2025-06-03 ~ 2026-12-30，5220 股）只读回放 A1 契约 v0.1：原样口径 **387/387 `INCOMPLETE`**，根因是 **P0 阻断项 D1**（`prec` 全轴 0 有效值却被列为必需字段）。`patched_d1_removed` 仅为隔离对照，不代表 D1 已修复。
+- 剔除 D1 后的对照分布为 334 `COMPLETE` / 53 `PARTIAL`，旧 `need_days()` 50% 阈值漏判全部 53 天 `PARTIAL`；99.0% 阈值过严（182/387 COMPLETE）、97.0% 过松（387/387 COMPLETE），**98.0% / 95.0% / 0.90 仅为候选初值，不是生产批准阈值**。
+- 另有 D2（无外部标记时缺少显式 `attribution_status`）、D3（`long_window_250d` 名义 250 日窗口、实现仅单日）、D4（无每日冻结快照，历史当日质量不可复现）三项缺陷，连同 D1 均为 A2.1 必修项。
+- 自检 `A2_0_test_report.json` **10 PASS / 0 FAIL**；T02 校验 v95.3 第 3 日冻结的 12 个生产输入 SHA 未变。**A2.0 不代表 A2.1 或生产接入已经通过**，v95.3 验收基线不变。

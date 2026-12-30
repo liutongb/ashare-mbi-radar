@@ -1,0 +1,238 @@
+{
+  "phase": "A2.0",
+  "readonly": true,
+  "production_written": false,
+  "checked_at": "2026-12-30T16:53:10+08:00",
+  "total": 10,
+  "passed": 10,
+  "failed": 0,
+  "tests": [
+    {
+      "id": "T01",
+      "name": "replay_input_sha256_matches_production",
+      "status": "PASS",
+      "detail": {
+        "arr.npy": "122b99d304540eb77b9644bf39ad5b6cc3dae7cb38a982c98fd74fc61fe45c35",
+        "ext.npy": "b96f9c1cc630fda21e9a2ab8b0838d3777263582c500f3cd27bb08ba2c71e508",
+        "raw_close.npy": "895ffe0466834049b80b0fe891a1e286ad0a41d42c62e3412812ff17e7b64040",
+        "meta.json": "244a82bfb2b7c799f41d6f67796c00522d05d580c942820c525263ffdb2f65bd"
+      }
+    },
+    {
+      "id": "T02",
+      "name": "v95_3_day3_frozen_production_inputs_unchanged",
+      "status": "PASS",
+      "detail": {
+        "changed": {},
+        "checked_files": 10
+      }
+    },
+    {
+      "id": "T03",
+      "name": "contract_v01_prec_defect_detected",
+      "status": "PASS",
+      "detail": {
+        "grade_counts": {
+          "COMPLETE": 0,
+          "PARTIAL": 0,
+          "INCOMPLETE": 387,
+          "UNKNOWN": 0
+        },
+        "prec_valid_total": "ext[:,:,3] prec 全轴有效值=0/2020140，但契约字段列表包含 prec"
+      }
+    },
+    {
+      "id": "T04",
+      "name": "patched_d1_grade_distribution",
+      "status": "PASS",
+      "detail": {
+        "COMPLETE": 334,
+        "PARTIAL": 53,
+        "INCOMPLETE": 0,
+        "UNKNOWN": 0
+      }
+    },
+    {
+      "id": "T05",
+      "name": "legacy_need_days_missed_partial_days",
+      "status": "PASS",
+      "detail": {
+        "legacy_rule": "radar_update_v2.py:131 amount_nan_fraction > 0.5",
+        "days_total": 387,
+        "days_legacy_would_fetch": 0,
+        "days_missed_by_legacy": 53,
+        "missed_samples": [
+          {
+            "date": "2025-06-03",
+            "grade_patched_d1": "PARTIAL",
+            "amount_coverage_pct": 97.529,
+            "raw_close_coverage_pct": 0.0
+          },
+          {
+            "date": "2025-06-04",
+            "grade_patched_d1": "PARTIAL",
+            "amount_coverage_pct": 97.644,
+            "raw_close_coverage_pct": 0.0
+          },
+          {
+            "date": "2025-06-05",
+            "grade_patched_d1": "PARTIAL",
+            "amount_coverage_pct": 97.682,
+            "raw_close_coverage_pct": 0.0
+          },
+          {
+            "date": "2025-06-06",
+            "grade_patched_d1": "PARTIAL",
+            "amount_coverage_pct": 97.72,
+            "raw_close_coverage_pct": 0.0
+          },
+          {
+            "date": "2025-06-09",
+            "grade_patched_d1": "PARTIAL",
+            "amount_coverage_pct": 97.644,
+            "raw_close_coverage_pct": 0.0
+          },
+          {
+            "date": "2025-06-10",
+            "grade_patched_d1": "PARTIAL",
+            "amount_coverage_pct": 97.72,
+            "raw_close_coverage_pct": 0.0
+          },
+          {
+            "date": "2025-06-11",
+            "grade_patched_d1": "PARTIAL",
+            "amount_coverage_pct": 97.778,
+            "raw_close_coverage_pct": 0.0
+          },
+          {
+            "date": "2025-06-12",
+            "grade_patched_d1": "PARTIAL",
+            "amount_coverage_pct": 97.778,
+            "raw_close_coverage_pct": 0.0
+          },
+          {
+            "date": "2025-06-13",
+            "grade_patched_d1": "PARTIAL",
+            "amount_coverage_pct": 97.759,
+            "raw_close_coverage_pct": 0.0
+          },
+          {
+            "date": "2025-06-16",
+            "grade_patched_d1": "PARTIAL",
+            "amount_coverage_pct": 97.797,
+            "raw_close_coverage_pct": 0.0
+          },
+          {
+            "date": "2025-06-17",
+            "grade_patched_d1": "PARTIAL",
+            "amount_coverage_pct": 97.893,
+            "raw_close_coverage_pct": 0.0
+          },
+          {
+            "date": "2025-06-18",
+            "grade_patched_d1": "PARTIAL",
+            "amount_coverage_pct": 97.893,
+            "raw_close_coverage_pct": 0.0
+          },
+          {
+            "date": "2025-06-19",
+            "grade_patched_d1": "PARTIAL",
+            "amount_coverage_pct": 97.874,
+            "raw_close_coverage_pct": 0.0
+          },
+          {
+            "date": "2025-06-20",
+            "grade_patched_d1": "PARTIAL",
+            "amount_coverage_pct": 97.893,
+            "raw_close_coverage_pct": 0.0
+          },
+          {
+            "date": "2025-06-23",
+            "grade_patched_d1": "PARTIAL",
+            "amount_coverage_pct": 97.797,
+            "raw_close_coverage_pct": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "T06",
+      "name": "threshold_monotonicity",
+      "status": "PASS",
+      "detail": "complete 阈值升序时 COMPLETE 天数单调不增"
+    },
+    {
+      "id": "T07",
+      "name": "global_99pct_rejected_by_history_distribution",
+      "status": "PASS",
+      "detail": {
+        "complete_days_at_99pct": 182,
+        "total_days": 387
+      }
+    },
+    {
+      "id": "T08",
+      "name": "synthetic_stress_blocks_validation_day_scale_missing",
+      "status": "PASS",
+      "detail": [
+        {
+          "date": "2026-12-28",
+          "synthetic_grade_patched_d1": "INCOMPLETE",
+          "synthetic_coverage_pct_patched_d1": {
+            "price_ma_breadth": 99.31,
+            "amount_breadth": 75.881,
+            "volume_turn": 75.881,
+            "limit_and_raw_price": 77.854,
+            "long_window_250d": 99.31,
+            "portfolio_simulation": 59.272
+          }
+        },
+        {
+          "date": "2026-12-29",
+          "synthetic_grade_patched_d1": "INCOMPLETE",
+          "synthetic_coverage_pct_patched_d1": {
+            "price_ma_breadth": 99.349,
+            "amount_breadth": 73.046,
+            "volume_turn": 73.046,
+            "limit_and_raw_price": 75.077,
+            "long_window_250d": 99.349,
+            "portfolio_simulation": 54.962
+          }
+        }
+      ]
+    },
+    {
+      "id": "T09",
+      "name": "validation_day_vs_backfilled_cache_distinction",
+      "status": "PASS",
+      "detail": [
+        {
+          "date": "2026-12-28",
+          "partial_evidence_grade": "INCOMPLETE",
+          "current_cache_grade": "COMPLETE"
+        },
+        {
+          "date": "2026-12-29",
+          "partial_evidence_grade": "INCOMPLETE",
+          "current_cache_grade": "COMPLETE"
+        },
+        {
+          "date": "2026-12-30",
+          "partial_evidence_grade": "COMPLETE",
+          "current_cache_grade": "COMPLETE"
+        }
+      ]
+    },
+    {
+      "id": "T10",
+      "name": "contract_defect_register_complete",
+      "status": "PASS",
+      "detail": [
+        "D1_PREC_REQUIRED_BUT_ALL_NAN",
+        "D2_NO_EXPLICIT_ATTRIBUTION_STATUS",
+        "D3_LONG_WINDOW_250D_NOT_WINDOWED",
+        "D4_NO_FROZEN_DAILY_SNAPSHOT"
+      ]
+    }
+  ]
+}
